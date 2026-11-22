@@ -1,0 +1,73 @@
+{
+  "id": "wicklow",
+  "name": "Wicklow",
+  "country": "Ireland",
+  "isDemo": true,
+  "crags": [
+    {
+      "id": "glendalough",
+      "name": "Glendalough",
+      "description": "The valley of two lakes, with granite crags and boulder fields around the Upper Lake.",
+      "latitude": 53.002, "longitude": -6.369,
+      "sectors": [
+        {
+          "id": "miners-boulders", "name": "Miners’ Boulders", "latitude": 53.003, "longitude": -6.376,
+          "climbs": [
+            {"id":"quartz-step","name":"Quartz Step","grade":"4A","gradeSystem":"Font","type":"Boulder","feature":"Quartz boulder","start":"Stand with both hands on the low horizontal edge.","line":"Follow the quartz seam right, then rock over onto the slab."},
+            {"id":"valley-floor","name":"Valley Floor","grade":"5C","gradeSystem":"Font","type":"Boulder","feature":"Quartz boulder","start":"Sit with your left hand on the sidepull and right on the low edge.","line":"Climb straight through the rounded lip and finish directly above the start."},
+            {"id":"miners-arete","name":"Miner’s Arête","grade":"6B+","gradeSystem":"Font","type":"Boulder","feature":"Arête boulder","start":"Stand with your left hand on the arête and right hand on the small edge.","line":"Follow the arête to its highest point."}
+          ]
+        },
+        {
+          "id": "upper-lake-slabs", "name": "Upper Lake Slabs", "latitude": 53.001, "longitude": -6.357,
+          "climbs": [
+            {"id":"silver-ripple","name":"Silver Ripple","grade":"5A","gradeSystem":"Font","type":"Boulder","feature":"Ripple slab","start":"Stand on the flat stone with hands matched on the seam.","line":"Move left onto the slab and finish on the rounded top."},
+            {"id":"the-grey-corner","name":"The Grey Corner","grade":"VS 4c","gradeSystem":"UK trad","type":"Trad","feature":"Corner wall","start":"Start at the base of the shallow corner, right of the ledge.","line":"Follow the corner crack to the ledge, then continue directly up the face."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glendasan", "name": "Glendasan",
+      "description": "An open valley between Laragh and the Wicklow Gap, with old mining sites along the glen.",
+      "latitude": 53.026, "longitude": -6.379,
+      "sectors": [
+        {
+          "id": "heather-bank", "name": "Heather Bank", "latitude": 53.027, "longitude": -6.383,
+          "climbs": [
+            {"id":"heather-edge","name":"Heather Edge","grade":"4C","gradeSystem":"Font","type":"Boulder","feature":"Bank block","start":"Stand at the right end of the face on two positive edges.","line":"Climb up beside the arête and finish over the right shoulder."},
+            {"id":"rust-and-rain","name":"Rust and Rain","grade":"6A","gradeSystem":"Font","type":"Boulder","feature":"Bank block","start":"Sit with both hands on the sloping rail.","line":"Move up through the middle of the steep face and top out directly."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glenmacnass", "name": "Glenmacnass",
+      "description": "An upland glen north of Laragh, below the waterfall on the Old Military Road.",
+      "latitude": 53.062, "longitude": -6.344,
+      "sectors": [
+        {
+          "id": "waterfall-blocks", "name": "Waterfall Blocks", "latitude": 53.061, "longitude": -6.344,
+          "climbs": [
+            {"id":"high-water","name":"High Water","grade":"5B","gradeSystem":"Font","type":"Boulder","feature":"River block","start":"Stand on the downhill side with hands on the obvious break.","line":"Climb the centre of the face to the flat top."},
+            {"id":"white-noise","name":"White Noise","grade":"7A","gradeSystem":"Font","type":"Boulder","feature":"River block","start":"Sit beneath the lip with a left undercut and a right sidepull.","line":"Pull through the bulge and finish over the left edge."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glenmalure", "name": "Glenmalure",
+      "description": "A long glacial valley south of Glendalough, with steep slopes rising above the Avonbeg.",
+      "latitude": 52.974, "longitude": -6.405,
+      "sectors": [
+        {
+          "id": "avonbeg-shoulder", "name": "Avonbeg Shoulder", "latitude": 52.976, "longitude": -6.410,
+          "climbs": [
+            {"id":"soft-landing","name":"Soft Landing","grade":"5A","gradeSystem":"Font","type":"Boulder","feature":"Shoulder boulder","start":"Stand with hands on the two jugs beneath the lip.","line":"Follow spaced edges to the centre of the slab."},
+            {"id":"long-shadow","name":"Long Shadow","grade":"HVS 5a","gradeSystem":"UK trad","type":"Trad","feature":"Shoulder wall","start":"Start below the diagonal crack at the left of the wall.","line":"Follow the diagonal crack right and climb the upper wall above it."}
+          ]
+        }
+      ]
+    }
+  ]
+}
