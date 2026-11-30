@@ -27,7 +27,7 @@ function TopoCanvas({ size, points }) {
       context.strokeStyle = '#182523b3';
       context.lineWidth = 3 * unit;
       context.stroke();
-      context.strokeStyle = '#fffdf5';
+      context.strokeStyle = '#ff4747';
       context.lineWidth = 1.5 * unit;
       context.stroke();
     }

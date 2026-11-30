@@ -21,7 +21,7 @@ function Overlay({ topo, width, height }) {
         return <React.Fragment key={index}>
           <Polyline points={line} fill="none" stroke="#182523" strokeOpacity={0.7} strokeWidth={3 * unit}
             strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-          <Polyline points={line} fill="none" stroke="#fffdf5" strokeWidth={1.5 * unit}
+          <Polyline points={line} fill="none" stroke="#ff4747" strokeWidth={1.5 * unit}
             strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
         </React.Fragment>;
       })}
