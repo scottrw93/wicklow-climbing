@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Image as NativeImage, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import Svg, { Polyline, Text as SvgText } from 'react-native-svg';
-import { topoArrowhead, topoNumberPlacement } from '../generated/topoGeometry.js';
+import { topoNumberPlacement } from '../generated/topoGeometry.js';
 import { bundledPhotos, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 
@@ -11,21 +11,17 @@ function Overlay({ topo, width, height, routeNumber }) {
   if (!points?.length) return null;
   const scaled = points.map(([x, y]) => [x * width, y * height]);
   const unit = width / 300;
-  const arrowhead = topoArrowhead(scaled, unit);
+  const line = scaled.map(point => point.join(',')).join(' ');
+  const dash = [6 * unit, 3 * unit];
   const label = routeNumber == null ? null : topoNumberPlacement(scaled[0], width, height, routeNumber);
   return (
     <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${width} ${height}`}>
-      {[scaled, arrowhead].map((vertices, index) => {
-        if (vertices.length < 2) return null;
-        const line = vertices.map(point => point.join(',')).join(' ');
-        const dash = index === 0 ? [6 * unit, 3 * unit] : undefined;
-        return <React.Fragment key={index}>
-          <Polyline points={line} fill="none" stroke="#182523" strokeOpacity={0.7} strokeWidth={3 * unit}
-            strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-          <Polyline points={line} fill="none" stroke="#ff4747" strokeWidth={1.5 * unit}
-            strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-        </React.Fragment>;
-      })}
+      {scaled.length > 1 && <>
+        <Polyline points={line} fill="none" stroke="#182523" strokeOpacity={0.7} strokeWidth={3 * unit}
+          strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
+        <Polyline points={line} fill="none" stroke="#fffdf5" strokeWidth={1.5 * unit}
+          strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
+      </>}
       {label && <>
         <SvgText {...label} textAnchor="middle" fontWeight="700" stroke="#182523" strokeWidth={2 * unit}
           strokeLinejoin="round">{String(routeNumber)}</SvgText>

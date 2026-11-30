@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { topoArrowhead, topoNumberPlacement } from './topoGeometry.js';
+import { topoNumberPlacement } from './topoGeometry.js';
 
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue as a draft.';
@@ -18,22 +18,20 @@ function TopoCanvas({ size, points, routeNumber }) {
     context.lineJoin = 'round';
     context.lineCap = 'round';
 
-    function drawLine(vertices, dash) {
-      if (vertices.length < 2) return;
+    if (scaled.length > 1) {
       context.beginPath();
-      context.moveTo(...vertices[0]);
-      for (const vertex of vertices.slice(1)) context.lineTo(...vertex);
-      context.setLineDash(dash);
+      context.moveTo(...scaled[0]);
+      for (const vertex of scaled.slice(1)) context.lineTo(...vertex);
+      context.setLineDash([6 * unit, 3 * unit]);
       context.strokeStyle = '#182523b3';
       context.lineWidth = 3 * unit;
       context.stroke();
-      context.strokeStyle = '#ff4747';
+      context.strokeStyle = '#fffdf5';
       context.lineWidth = 1.5 * unit;
       context.stroke();
+      context.setLineDash([]);
     }
 
-    drawLine(scaled, [6 * unit, 3 * unit]);
-    drawLine(topoArrowhead(scaled, unit), []);
     if (routeNumber != null) {
       const { x, y, fontSize } = topoNumberPlacement(scaled[0], width, height, routeNumber);
       context.font = `700 ${fontSize}px system-ui, sans-serif`;
