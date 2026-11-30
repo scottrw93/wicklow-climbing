@@ -1,12 +1,12 @@
 # Wicklow Climbing
 
-A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an illustrated map, filter by name, discipline or grade, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
+A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, filter by name, discipline or grade, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
-The demo uses real crag names with fictional sectors and climbs. The map is an illustration with approximate pins. Replace the demo catalogue and map with verified data before publishing it as a guide.
+The catalogue includes sample entries, Original Route, St Kevin’s Slab, and the North Gully sport routes from the supplied Luggala guide. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
-Requires JDK 17+ and Node.js 22+ with npm. The first frontend build downloads dependencies from the npm registry.
+Requires JDK 17+, Node.js 22+ with npm, and curl. The first frontend build downloads npm dependencies. The first backend start downloads and verifies Gson from Maven Central.
 
 ```sh
 ./scripts/build
@@ -19,16 +19,70 @@ For frontend development, run `./scripts/start` in one terminal and `npm --prefi
 
 ## Edit the guide
 
-Edit [backend/data/wicklow.json](backend/data/wicklow.json) and restart Java. Entries are nested as **region → crag → sector → climb**. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. Keep IDs stable and unique within each parent, using lowercase letters, digits and hyphens. The IDs form shareable links such as `/#glendalough/miners-boulders/quartz-step`.
+Entries are nested as **region → crag → sector**, with boulders, cliffs and individual climbs within a sector. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#glendalough/miners-boulders/quartz-step`.
 
-Crag and sector coordinates place pins. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The supplied grades use Fontainebleau for boulders and UK trad for cliff routes. The illustrated map covers central Wicklow. If you expand the guide outside that area, update the map bounds in `frontend/src/Terrain.jsx`.
+Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The supplied grades use Fontainebleau for boulders and UK trad for cliff routes. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
+
+Open an entry in the local guide and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
+
+**Save changes** writes directly to [backend/data/wicklow.json](backend/data/wicklow.json) or the file selected by `GUIDE_FILE`. Use the map tools below for pins and outlines. Editing is enabled by `./scripts/start` on localhost and disabled by `TOPO_EDIT=false ./scripts/start`. The hosted container serves the guide in read-only mode.
+
+### Photos and topos
+
+Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTP(S) image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
+
+Use **Draw topo** on a photo to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`). Local saving is enabled by `./scripts/start` on localhost. Use `TOPO_EDIT=false ./scripts/start` for a read-only local guide. The hosted container starts in read-only mode.
+
+The editor also shows the generated JSON for manual copying. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines are visible when you reopen the climb and drafts are dashed. Set `draft` to `false` after verifying a line. Use `hiddenByDefault: true` to require readers to select **Show topo**, and `note` to explain an overlay.
 
 - `GET /api/guide` returns the catalogue as JSON.
 - `GET /api/health` checks that the Java process is responding.
 
+## iOS and Android app
+
+The read-only Expo React Native app lives in [mobile](mobile/). It includes searchable crags, sectors, boulders and climbs, photos with route overlays, and a map that shows more detail as you zoom. The catalogue, local photos, map pins and outlines are bundled for offline use. The OpenStreetMap basemap requires an internet connection.
+
+```sh
+cd mobile
+npm ci
+npm start
+```
+
+Scan the Metro QR code with an Expo Go build that supports SDK 58 on a phone on the same network. The mobile app uses Node.js 22.13+ or 24.3+. With the native tools installed, use `npm run ios` or `npm run android` to open a simulator or emulator. `npm run export -- --platform ios --platform android` checks the production JavaScript bundles for both platforms.
+
+The app bundles the current `backend/data/wicklow.json` and its local photo files each time it starts or exports. Set `EXPO_PUBLIC_GUIDE_URL=https://your-guide.example` in `mobile/.env.local` before starting or building to let the app refresh from the hosted guide. It reads `/api/guide` and falls back to the bundled guide when offline. There are no editing controls or write requests in the app.
+
+The `preview` EAS build profile is for internal distribution and `production` builds for the stores. Signed builds require your Expo account and platform signing credentials.
+
+## Map
+
+The map uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) with [OpenFreeMap](https://openfreemap.org/quick_start/) for the vector basemap and [OpenTopoMap](https://opentopomap.org/about) for the contour layer. Pan and zoom to explore, use **Fit Wicklow**, **Fit crag** or **Fit sector** to return to the guide area, and use the location control to show your position where supported. The guide list remains available when the map or its tiles cannot load.
+
+The basemaps require internet access. Set `VITE_MAP_STYLE_URL` before building to use a different MapLibre style. The contour tile URL and attribution are defined in `frontend/src/Terrain.jsx`.
+
+Map detail changes as you zoom anywhere in Wicklow. Crag pins appear below zoom 13, sector pins from zoom 13 to below 17, and mapped boulder outlines and numbered climb pins from zoom 17. Select a pin to open its entry in the guide.
+
+### Add or move a map pin
+
+Open the climb, sector or crag you want to place. On a phone, select **Show map**. Select **Add location** or **Edit location** for that entry in the map toolbar.
+
+Click or tap the map to place the pin, or enter latitude and longitude in decimal degrees. Select **Save location** to write the coordinates to `backend/data/wicklow.json` or your configured `GUIDE_FILE`. The editor uses the local `TOPO_EDIT` setting.
+
+Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. An individual pin inside or within 12 m of a mapped rock in the sector snaps to the nearest outline edge on the map. The saved coordinates keep the position you entered. Clicking the pin opens the climb and lists other climbs matched to that rock. Routes with only a shared sector position, such as the Luggala North Gully routes, show the location’s precision in the climb details. Saving a new pin replaces the shared position for that climb.
+
+### Draw map outlines
+
+Open a crag or sector in the local guide. On a phone, select **Show map**. Then select **Edit map outlines**.
+
+1. Under **Shape**, choose the crag or sector boundary. On a sector page you can also choose **Add a boulder or cliff** and name the rock.
+2. Select **Draw outline** and tap around the outside of the area or rock in order. You can pan and zoom between corners. Use **Undo** to remove the last corner.
+3. Select **Save outline**. The editor closes the polygon and saves it directly to the catalogue. To change a saved shape, select it, choose **Edit outline**, then adjust by undoing corners or choosing **Redraw**.
+
+Crag boundaries appear from zoom 11 to below 13, and sector boundaries appear from zoom 13 to below 17. The selected boundary stays visible while the outline editor is open. The editor stores GeoJSON polygons in longitude/latitude order. Local editing uses the same `TOPO_EDIT` setting as topo saving.
+
 ## Host later
 
-The Docker build packages the frontend, Java backend and catalogue into one image. The running app needs one process and no database, map service or API keys.
+The Docker build packages the frontend, Java backend and catalogue into one image. The running app needs one process and no database or API keys. The browser requests tiles directly from the map providers.
 
 ```sh
 docker build -t wicklow-climbing .

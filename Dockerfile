@@ -7,15 +7,17 @@ RUN npm run build
 
 FROM eclipse-temurin:21-jdk AS backend
 WORKDIR /app
-COPY backend/src/ ./src/
-RUN javac --release 17 -d classes src/GuideServer.java
+COPY backend/src/ ./backend/src/
+COPY scripts/compile-backend ./scripts/compile-backend
+RUN ./scripts/compile-backend
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=backend /app/classes ./classes
+COPY --from=backend /app/build/classes ./classes
+COPY --from=backend /app/build/lib ./lib
 COPY --from=frontend /app/dist ./frontend/dist
 COPY backend/data/ ./backend/data/
 ENV HOST=0.0.0.0 PORT=8080
 USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=50", "-cp", "classes", "GuideServer"]
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=50", "-cp", "classes:lib/*", "GuideServer"]

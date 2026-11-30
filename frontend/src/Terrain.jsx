@@ -1,115 +1,278 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AttributionControl, GeolocateControl, Map as MapLibreMap, Marker, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import MapOutlineEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
+import MapLocationEditor from './MapLocationEditor.jsx';
+import { climbMapPosition, climbNumber, hasCoordinates, rockMapPosition } from './climbMarkers.js';
+import { rockZoom, sectorZoom } from './mapZoom.js';
 
-const width = 880;
-const height = 780;
-const project = (latitude, longitude) => ({
-  x: (longitude + 6.51) / 0.26 * width,
-  y: (53.111 - latitude) / 0.181 * height,
-});
+setWorkerUrl(workerUrl);
 
-const hills = [
-  [106, 92, 230, 160, 2], [332, 63, 205, 133, 8], [622, 105, 248, 144, 3],
-  [105, 365, 250, 193, 4], [299, 294, 157, 124, 2], [690, 323, 208, 165, 5],
-  [223, 553, 205, 145, 1], [531, 594, 231, 168, 6], [794, 613, 175, 143, 7],
-  [86, 747, 178, 132, 2], [399, 807, 227, 119, 5],
-];
+const wicklowCenter = [-6.37, 53.02];
+const streetStyle = import.meta.env.VITE_MAP_STYLE_URL || 'https://tiles.openfreemap.org/styles/liberty';
+const topoStyle = {
+  version: 8,
+  sources: {
+    topo: {
+      type: 'raster',
+      tiles: ['https://tile.opentopomap.org/{z}/{x}/{y}.png'],
+      maxzoom: 17,
+      tileSize: 256,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM · © <a href="https://opentopomap.org/about">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>)',
+    },
+  },
+  layers: [
+    { id: 'background', type: 'background', paint: { 'background-color': '#e7e9dc' } },
+    { id: 'topo', type: 'raster', source: 'topo' },
+  ],
+};
 
-function drawTerrain(canvas) {
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#e9ead9';
-  ctx.fillRect(0, 0, width, height);
+const coordinates = item => [item.longitude, item.latitude];
 
-  for (const [x, y, rx, ry, phase] of hills) {
-    for (let ring = 0; ring < 18; ring++) {
-      const scale = 1 - ring * 0.049;
-      ctx.beginPath();
-      for (let step = 0; step <= 100; step++) {
-        const angle = step * Math.PI / 50;
-        const ripple = 1 + 0.14 * Math.sin(3 * angle + phase + scale) + 0.075 * Math.cos(5 * angle - phase);
-        const px = x + Math.cos(angle) * rx * scale * ripple;
-        const py = y + Math.sin(angle) * ry * scale * ripple;
-        if (step === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+function addMarker(map, item, category, selected, onSelect, number, offset = 0) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `map-pin map-pin-${category} ${category === 'climb' ? 'numbered-map-pin' : ''} ${selected ? 'selected' : ''}`;
+  if (category !== 'crag') button.setAttribute('aria-pressed', String(selected));
+
+  const dot = document.createElement('span');
+  dot.className = 'pin-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  dot.textContent = category === 'crag' ? item.sectors.length : category === 'climb' ? number : '•';
+
+  const label = document.createElement('span');
+  label.className = 'pin-name';
+  label.textContent = item.name;
+
+  if (category !== 'rock') button.append(dot);
+  if (category === 'climb') {
+    const name = `${number}. ${item.name}`;
+    button.setAttribute('aria-label', name);
+    button.title = item.locationNote ? `${name} — ${item.locationNote}` : name;
+  } else {
+    button.append(label);
+    if (item.locationNote) button.title = item.locationNote;
+  }
+  button.addEventListener('click', () => onSelect(item));
+  const placement = category === 'rock' ? { anchor: 'bottom', offset: [0, -16] }
+    : category === 'climb' ? { anchor: 'center', offset: [offset, 0] } : { anchor: 'left', offset: [-15, 0] };
+  return new Marker({ element: button, ...placement })
+    .setLngLat(coordinates(item))
+    .addTo(map);
+}
+
+export default function Terrain({ allCrags, groups, crag, sector, climb, rock, onHideMap, onCrag, onSector, onClimb, onRock, onSaveOutline, onSaveLocation }) {
+  const element = useRef(null);
+  const map = useRef(null);
+  const pendingFit = useRef(false);
+  const fit = useRef(null);
+  const fittedScope = useRef(null);
+  const [basemap, setBasemap] = useState('map');
+  const [status, setStatus] = useState('loading');
+  const [mapDetail, setMapDetail] = useState('crag');
+  const [editor, setEditor] = useState(null);
+  const entry = climb ?? rock ?? sector ?? crag;
+  const sectorScope = crag ? `${crag.id}/${sector?.id ?? ''}` : `region:${allCrags.length}`;
+  const fitScope = rock ? `${sectorScope}/rock/${rock.id}` : sectorScope;
+  const editorScope = climb ? `${fitScope}/${climb.id}` : fitScope;
+  const openEditor = editor?.scope === editorScope ? editor.mode : null;
+  const editingArea = openEditor === 'outline' ? sector ?? crag : null;
+  const outlines = useMemo(() => outlineFeatures(groups, editingArea), [groups, editingArea]);
+  const locationLabel = climb ? 'climb' : rock ? 'boulder' : sector ? 'sector' : 'crag';
+
+  useEffect(() => {
+    let instance;
+    try {
+      instance = new MapLibreMap({
+        container: element.current,
+        style: streetStyle,
+        center: wicklowCenter,
+        zoom: 10,
+        maxZoom: 20,
+        maxPitch: 0,
+        dragRotate: false,
+        attributionControl: false,
+      });
+    } catch {
+      setStatus('unsupported');
+      return;
+    }
+
+    map.current = instance;
+    instance.on('zoom', () => {
+      const zoom = instance.getZoom();
+      setMapDetail(zoom < sectorZoom ? 'crag' : zoom < rockZoom ? 'sector' : 'rock');
+    });
+    instance.touchZoomRotate.disableRotation();
+    instance.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+    instance.addControl(new GeolocateControl({ positionOptions: { enableHighAccuracy: true } }), 'top-right');
+    instance.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-left');
+    instance.addControl(new AttributionControl({ compact: false }), 'bottom-right');
+    instance.on('style.load', () => setStatus('ready'));
+    instance.on('error', event => {
+      if (!instance.getStyle()?.layers?.length || event.sourceId === 'topo') setStatus('error');
+    });
+    instance.on('sourcedata', event => {
+      if (event.sourceId === 'topo' && event.tile && event.sourceDataType === 'content') {
+        setStatus('ready');
       }
-      ctx.closePath();
-      if (ring % 5 === 0) {
-        ctx.fillStyle = 'rgba(119, 146, 107, 0.09)';
-        ctx.fill();
+    });
+
+    const observer = new ResizeObserver(() => {
+      if (!element.current.clientWidth) return;
+      instance.resize();
+      if (pendingFit.current) fit.current?.();
+    });
+    observer.observe(element.current);
+
+    return () => {
+      observer.disconnect();
+      instance.remove();
+      map.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    fit.current = () => {
+      const instance = map.current;
+      if (!instance || !element.current.clientWidth) {
+        pendingFit.current = true;
+        return;
       }
-      ctx.strokeStyle = ring % 5 === 0 ? '#9da98b' : '#b7bea5';
-      ctx.lineWidth = ring % 5 === 0 ? 1.1 : 0.65;
-      ctx.stroke();
+
+      pendingFit.current = false;
+      const points = crag ? [crag, ...crag.sectors] : allCrags;
+      const rockPoints = (sector?.rocks ?? []).map(rockMapPosition).filter(Boolean);
+      const sectorPoints = sector ? [sector, ...sector.climbs].filter(hasCoordinates).map(coordinates).concat(rockPoints) : [];
+      const boundary = (rock ?? sector ?? crag)?.outline?.coordinates?.[0];
+      const rockPoint = rockMapPosition(rock);
+      const mapped = boundary?.length ? boundary : rockPoint ? [rockPoint]
+        : sectorPoints.length ? sectorPoints : points.filter(hasCoordinates).map(coordinates);
+      if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
+        const hasRockDetail = rockPoints.length || sector?.climbs.some(hasCoordinates);
+        const zoom = hasRockDetail ? rockZoom + 1 : crag ? 15 : 10;
+        instance.jumpTo({ center: mapped[0] ?? wicklowCenter, zoom });
+        return;
+      }
+
+      const longitudes = mapped.map(([longitude]) => longitude);
+      const latitudes = mapped.map(([, latitude]) => latitude);
+      instance.fitBounds([
+        [Math.min(...longitudes), Math.min(...latitudes)],
+        [Math.max(...longitudes), Math.max(...latitudes)],
+      ], { padding: { top: 88, bottom: 72, left: 64, right: 132 }, maxZoom: sector ? 18 : crag ? 15 : 12, animate: false });
+    };
+    if (fittedScope.current !== fitScope) {
+      fittedScope.current = fitScope;
+      fit.current();
+    }
+  }, [allCrags, crag, sector, rock, fitScope]);
+
+  useOutlineLayers(map.current, 'guide-outlines', outlines, outlineLayers);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance) return;
+
+    function openClimb(item, group, area) {
+      fittedScope.current = `${area.id}/${group.id}`;
+      onClimb(item, group, area);
+    }
+
+    const markers = [];
+    const coincident = new Map();
+    for (const { crag: area, sectors } of groups) {
+      if (mapDetail === 'crag') {
+        if (hasCoordinates(area)) markers.push(addMarker(instance, area, 'crag', area === crag, onCrag));
+        continue;
+      }
+      for (const { sector: group, climbs } of sectors) {
+        if (hasCoordinates(group) && (mapDetail === 'sector' || !climbs.some(hasCoordinates))) {
+          markers.push(addMarker(instance, group, 'sector', group === sector, () => onSector(group, area)));
+        }
+        if (mapDetail === 'sector') continue;
+
+        for (const point of climbs) {
+          const placement = climbMapPosition(point, group);
+          if (!placement) continue;
+          const key = placement.position.map(value => value.toFixed(6)).join(',');
+          const stack = coincident.get(key) ?? [];
+          stack.push({ point, group, area, position: placement.position });
+          coincident.set(key, stack);
+        }
+        for (const item of group.rocks ?? []) {
+          const position = rockMapPosition(item);
+          if (!position) continue;
+          const [longitude, latitude] = position;
+          markers.push(addMarker(instance, { ...item, longitude, latitude }, 'rock', item === rock, () => {
+            fittedScope.current = `${area.id}/${group.id}/rock/${item.id}`;
+            onRock(item, group, area);
+          }));
+        }
+      }
+    }
+    for (const stack of coincident.values()) {
+      stack.forEach(({ point, group, area, position: [longitude, latitude] }, index) => {
+        markers.push(addMarker(instance, { ...point, longitude, latitude }, 'climb', point === climb,
+          () => openClimb(point, group, area), climbNumber(point, group), (index - (stack.length - 1) / 2) * 28));
+      });
+    }
+    return () => markers.forEach(marker => marker.remove());
+  }, [groups, crag, sector, climb, rock, onCrag, onSector, onClimb, onRock, mapDetail]);
+
+  function changeBasemap(value) {
+    if (!map.current || (basemap === value && status !== 'error')) return;
+    setBasemap(value);
+    setStatus('loading');
+    map.current.setStyle(value === 'terrain' ? topoStyle : streetStyle, { diff: false });
+  }
+
+  function toggleEditor(mode) {
+    if (openEditor === mode) {
+      setEditor(null);
+      return;
+    }
+    setEditor({ scope: editorScope, mode });
+    if (mode === 'location' && map.current && hasCoordinates(entry)) {
+      map.current.jumpTo({ center: coordinates(entry), zoom: Math.max(map.current.getZoom(), sector ? 17 : 14) });
     }
   }
 
-  function strokePath(points, color, size, dash = []) {
-    ctx.beginPath();
-    points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    ctx.strokeStyle = color;
-    ctx.lineWidth = size;
-    ctx.lineJoin = 'round';
-    ctx.setLineDash(dash);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  strokePath([[60, 231], [163, 253], [275, 312], [338, 334], [443, 350], [544, 408], [623, 424], [759, 420], [880, 437]], '#bab7a0', 3, [5, 5]);
-  strokePath([[588, 0], [546, 96], [556, 177], [568, 263], [605, 356], [623, 424], [649, 485], [721, 545], [744, 616], [778, 780]], '#fcfaf0', 5);
-  strokePath([[588, 0], [546, 96], [556, 177], [568, 263], [605, 356], [623, 424], [649, 485], [721, 545], [744, 616], [778, 780]], '#c3bea3', 1.1);
-  strokePath([[0, 651], [117, 641], [207, 606], [338, 618], [444, 678], [582, 696], [683, 735], [758, 780]], '#fcfaf0', 4);
-
-  ctx.fillStyle = '#a5c9c3';
-  ctx.beginPath();
-  ctx.moveTo(455, 492);
-  ctx.bezierCurveTo(479, 475, 506, 475, 526, 471);
-  ctx.bezierCurveTo(549, 461, 579, 459, 588, 466);
-  ctx.bezierCurveTo(580, 475, 553, 478, 534, 487);
-  ctx.bezierCurveTo(498, 500, 474, 501, 455, 492);
-  ctx.fill();
-  strokePath([[589, 468], [617, 462], [648, 447], [664, 442]], '#a5c9c3', 3);
-}
-
-export default function Terrain({ crags, crag, sector, onCrag, onSector }) {
-  const canvas = useRef(null);
-  const [zoom, setZoom] = useState(1);
-  useEffect(() => drawTerrain(canvas.current), []);
-
-  const view = crag ? project(crag.latitude, crag.longitude) : { x: width / 2, y: height / 2 };
-  const points = crag ? crag.sectors : crags;
-
   return (
-    <section className="map" aria-label="Climbing overview map">
-      <div className="map-plane" style={{
-        transformOrigin: `${view.x / width * 100}% ${view.y / height * 100}%`,
-        transform: `scale(${(crag ? 1.65 : 1) * zoom})`,
-      }}>
-        <canvas ref={canvas} width={width} height={height} aria-hidden="true" />
-        <span className="terrain-label mountains" aria-hidden="true">Wicklow Mountains</span>
-        <span className="terrain-label laragh" aria-hidden="true">Laragh</span>
-        <span className="terrain-label lake" aria-hidden="true">Upper Lake</span>
-        {points.map(point => {
-          const { x, y } = project(point.latitude, point.longitude);
-          const selected = point.id === sector?.id;
-          return (
-            <button key={point.id} type="button"
-              className={`map-pin ${selected ? 'selected' : ''}`}
-              style={{ left: `${x / width * 100}%`, top: `${y / height * 100}%` }}
-              aria-pressed={crag ? selected : undefined}
-              onClick={() => crag ? onSector(point) : onCrag(point)}>
-              <span className="pin-dot" aria-hidden="true">{crag ? '•' : point.sectors.length}</span>
-              <span className="pin-name">{point.name}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="map-caption"><span className="map-key" />{crag ? 'Sector map' : 'Crag map'}</div>
-      <div className="compass" aria-hidden="true"><span>▲</span>N</div>
-      <div className="map-controls">
-        <button type="button" aria-label="Zoom in" disabled={zoom >= 1.4} onClick={() => setZoom(Math.min(1.4, zoom + 0.2))}>+</button>
-        <button type="button" aria-label="Zoom out" disabled={zoom <= 0.8} onClick={() => setZoom(Math.max(0.8, zoom - 0.2))}>−</button>
-        <button type="button" aria-label="Reset map zoom" onClick={() => setZoom(1)}>↺</button>
-      </div>
-      <div className="map-credit">Illustrated map · Approximate locations</div>
+    <section className={onHideMap ? 'map map-can-hide' : 'map'} aria-label="Climbing overview map">
+      <div className="map-viewport" ref={element} />
+      {onHideMap && <button type="button" className="map-fit map-hide" onClick={onHideMap}>Hide map</button>}
+      {(status !== 'unsupported' || onSaveLocation) && <div className="map-toolbar">
+        {status !== 'unsupported' && <>
+          <div className="map-layers" role="group" aria-label="Basemap">
+            <button type="button" disabled={status === 'loading'} aria-pressed={basemap === 'map'} onClick={() => changeBasemap('map')}>Map</button>
+            <button type="button" disabled={status === 'loading'} aria-pressed={basemap === 'terrain'} onClick={() => changeBasemap('terrain')}>Terrain</button>
+          </div>
+          <button type="button" className="map-fit" onClick={() => fit.current?.()}>
+            {rock ? 'Fit boulder' : sector ? 'Fit sector' : crag ? 'Fit crag' : 'Fit Wicklow'}
+          </button>
+          {onSaveOutline && <button type="button" className="map-fit" aria-expanded={openEditor === 'outline'}
+            disabled={status !== 'ready' && openEditor !== 'outline'} onClick={() => toggleEditor('outline')}>
+            {openEditor === 'outline' ? 'Close outlines' : 'Edit map outlines'}
+          </button>}
+        </>}
+        {onSaveLocation && <button type="button" className="map-fit" aria-expanded={openEditor === 'location'}
+          onClick={() => toggleEditor('location')}>
+          {openEditor === 'location' ? 'Close location editor' : `${hasCoordinates(entry) ? 'Edit' : 'Add'} ${locationLabel} location`}
+        </button>}
+        {openEditor === 'outline' && onSaveOutline && <MapOutlineEditor key={editorScope} map={map.current}
+          crag={crag} sector={sector} rockId={rock?.id} onSave={onSaveOutline} ready={status === 'ready'} />}
+        {openEditor === 'location' && onSaveLocation && <MapLocationEditor key={editorScope}
+          map={map.current} entry={entry} onSave={onSaveLocation} />}
+      </div>}
+      {status !== 'ready' && !openEditor && <p className="map-status" role="status">{
+        status === 'unsupported' ? 'The map needs a browser with WebGL. Browse locations in the guide.'
+          : status === 'error' ? 'The basemap couldn’t load. Choose a layer to retry.' : 'Loading basemap…'
+      }</p>}
+      {status === 'ready' && <span className="map-note">
+        {{ crag: 'Crags', sector: 'Sectors', rock: 'Boulders & climbs' }[mapDetail]} · Approximate pins
+      </span>}
     </section>
   );
 }

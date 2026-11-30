@@ -1,0 +1,199 @@
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
+const savedMessage = 'Topo saved to the local catalogue as a draft.';
+
+function TopoCanvas({ size, points, isDraft }) {
+  const canvas = useRef(null);
+  useEffect(() => {
+    const context = canvas.current.getContext('2d');
+    if (!context) return;
+    const { width, height } = size;
+    context.clearRect(0, 0, width, height);
+    if (!points?.length) return;
+
+    const unit = width / 300;
+    context.beginPath();
+    points.forEach(([x, y], index) => {
+      if (index === 0) context.moveTo(x * width, y * height);
+      else context.lineTo(x * width, y * height);
+    });
+    context.lineJoin = 'round';
+    context.lineCap = 'round';
+    context.setLineDash(isDraft ? [7 * unit, 5 * unit] : []);
+    context.strokeStyle = '#182523';
+    context.lineWidth = 6 * unit;
+    context.stroke();
+    context.strokeStyle = '#ffdc73';
+    context.lineWidth = 3 * unit;
+    context.stroke();
+    context.setLineDash([]);
+
+    for (const [x, y] of [points[0], points.at(-1)]) {
+      context.beginPath();
+      context.arc(x * width, y * height, 4 * unit, 0, Math.PI * 2);
+      context.fillStyle = '#ffdc73';
+      context.fill();
+      context.strokeStyle = '#182523';
+      context.lineWidth = 2 * unit;
+      context.stroke();
+    }
+  }, [size, points, isDraft]);
+
+  return <canvas ref={canvas} width={size.width} height={size.height} aria-hidden="true" />;
+}
+
+function TopoViewer({ photo, size, points, onClose }) {
+  const dialog = useRef(null);
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => { dialog.current.showModal(); }, []);
+  return (
+    <dialog ref={dialog} className="topo-viewer" aria-label="Expanded topo" onClose={onClose}>
+      <div className="topo-viewer-bar">
+        <strong>Topo</strong>
+        <div className="topo-actions">
+          <button type="button" onClick={() => setZoom(zoom - 0.5)} disabled={zoom <= 1}>Zoom out</button>
+          <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit image</button>
+          <button type="button" onClick={() => setZoom(zoom + 0.5)} disabled={zoom >= 4}>Zoom in</button>
+          <a href={photo.src} target="_blank" rel="noreferrer">Original image</a>
+          <button type="button" onClick={() => dialog.current.close()}>Close</button>
+        </div>
+      </div>
+      <div className="topo-stage" tabIndex={0} aria-label="Scrollable topo">
+        <div className="photo-frame" style={{ '--topo-aspect': size.width / size.height, '--topo-zoom': zoom }}>
+          <img src={photo.src} alt={photo.alt} draggable="false" />
+          {points?.length > 0 && <TopoCanvas size={size} points={points} isDraft={photo.topo?.draft} />}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function ClimbPhoto({ photo, onSave, fitOnScreen }) {
+  const frame = useRef(null);
+  const [expanded, setExpanded] = useState(false);
+  const [size, setSize] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [showTopo, setShowTopo] = useState(Boolean(photo.topo && !photo.topo.hiddenByDefault));
+  const [draft, setDraft] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+  const editing = draft !== null;
+  const points = draft ?? (showTopo ? photo.topo?.points : null);
+  const isDraft = editing || photo.topo?.draft;
+  const note = photo.topo?.note || (photo.topo?.draft ? 'Draft topo' : null);
+
+  useLayoutEffect(() => {
+    const preview = frame.current;
+    if (!fitOnScreen || !size || !preview) return;
+
+    function fit() {
+      const top = preview.getBoundingClientRect().top + window.scrollY;
+      const height = Math.max(120, Math.floor(window.innerHeight - top - 12));
+      preview.style.setProperty('--topo-available-height', `${height}px`);
+    }
+
+    const observer = new ResizeObserver(fit);
+    const sidebar = preview.closest('.sidebar');
+    if (sidebar) observer.observe(sidebar);
+    window.addEventListener('resize', fit);
+    fit();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, [fitOnScreen, size, editing]);
+
+  function addPoint(event) {
+    if (!editing || saving || draft.length >= 512) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    setDraft(previous => [...previous, [Number(x.toFixed(4)), Number(y.toFixed(4))]]);
+  }
+
+  async function save() {
+    setSaving(true);
+    setMessage('');
+    try {
+      await onSave(photo.src, draft);
+      setDraft(null);
+      setShowTopo(true);
+      setMessage(savedMessage);
+    } catch (error) {
+      setMessage(error.message || 'Could not save the topo. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <figure className="climb-photo">
+      {failed ? <figcaption role="status">Photo unavailable.</figcaption> : (
+        <>
+          <div ref={frame} className={fitOnScreen ? 'photo-frame topo-fit-frame' : 'photo-frame'}
+            style={size && fitOnScreen ? { '--topo-aspect': size.width / size.height } : undefined}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" draggable="false" onError={() => setFailed(true)}
+              onLoad={event => {
+                const { naturalWidth, naturalHeight } = event.currentTarget;
+                const scale = 900 / naturalWidth;
+                setSize({ width: 900, height: Math.round(naturalHeight * scale) });
+              }} />
+            {size && <TopoCanvas size={size} points={points} isDraft={isDraft} />}
+            {size && isTopoPhoto(photo) && !editing && <button className="topo-photo-trigger" type="button"
+              aria-label="Expand topo" title="Expand topo" onClick={() => setExpanded(true)} />}
+            {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
+          </div>
+          <figcaption>{photo.caption}</figcaption>
+          {size && <div className="topo-actions">
+            {photo.topo && !editing && <button type="button" aria-pressed={showTopo}
+              onClick={() => setShowTopo(!showTopo)}>{showTopo ? 'Hide topo' : 'Show topo'}</button>}
+            {onSave && <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
+              {editing ? 'Close drawing' : 'Draw topo'}
+            </button>}
+            {editing && <button type="button" disabled={saving || !draft.length}
+              onClick={() => setDraft(draft.slice(0, -1))}>Undo point</button>}
+            {editing && onSave && <button type="button" disabled={saving || draft.length < 2} onClick={save}>
+              {saving ? 'Saving…' : 'Save topo'}
+            </button>}
+          </div>}
+          {showTopo && !editing && note && <p className="topo-note">{note}</p>}
+          {editing && <div className="topo-editor">
+            <p>Tap the start, then add points along the climb through to the finish.</p>
+            {draft.length >= 2 && <label>Topo JSON
+              <textarea readOnly value={JSON.stringify({ draft: true, points: draft })}
+                onFocus={event => event.target.select()} />
+            </label>}
+          </div>}
+          {message && <p className="topo-note" role="status">{message}</p>}
+          {expanded && <TopoViewer photo={photo} size={size} points={points} onClose={() => setExpanded(false)} />}
+        </>
+      )}
+    </figure>
+  );
+}
+
+export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, fitOnScreen = false }) {
+  const [selectedSrc, setSelectedSrc] = useState('');
+  useLayoutEffect(() => {
+    if (newlySavedPhoto) setSelectedSrc(newlySavedPhoto);
+  }, [newlySavedPhoto]);
+  if (!photos?.length) return null;
+  const selected = photos.find(photo => photo.src === selectedSrc) ?? photos[0];
+  return (
+    <section className="climb-photos" id={id} aria-label={title}>
+      <div className="photo-section-heading">
+        <h2>{title}</h2>
+        {fitOnScreen && photos.length > 1 && <label className="topo-image-selection">
+          Topo image
+          <select value={selected.src} onChange={event => setSelectedSrc(event.target.value)}>
+            {photos.map(photo => <option key={photo.src} value={photo.src}>{photo.alt || photo.caption}</option>)}
+          </select>
+        </label>}
+      </div>
+      {newlySavedPhoto && <p role="status">{savedMessage}</p>}
+      {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} photo={photo}
+        onSave={onSave} fitOnScreen={fitOnScreen} />)}
+    </section>
+  );
+}

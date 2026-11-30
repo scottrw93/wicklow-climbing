@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-mkdir -p build/classes
-javac --release 17 -d build/classes backend/src/GuideServer.java
-exec java -cp build/classes GuideServer
+./scripts/compile-backend
+export TOPO_EDIT="${TOPO_EDIT:-true}"
+exec java -cp 'build/classes:build/lib/*' GuideServer
