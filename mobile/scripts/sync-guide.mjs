@@ -31,7 +31,7 @@ for (const src of files) {
 await mkdir(target, { recursive: true });
 await writeFile(resolve(target, 'guide.json'), JSON.stringify(guide) + '\n');
 await writeFile(resolve(target, 'photos.js'), 'export default {\n' + imports.join('\n') + '\n};\n');
-for (const helper of ['climbMarkers.js', 'mapZoom.js']) {
+for (const helper of ['climbMarkers.js', 'mapZoom.js', 'topoGeometry.js']) {
   await copyFile(resolve(repo, 'frontend/src', helper), resolve(target, helper));
 }
 const leaflet = resolve(app, 'node_modules/leaflet');

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Image as NativeImage, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import Svg, { Circle, Polyline } from 'react-native-svg';
+import Svg, { Polyline } from 'react-native-svg';
+import { topoArrowhead } from '../generated/topoGeometry.js';
 import { bundledPhotos, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 
@@ -9,18 +10,21 @@ function Overlay({ topo, width, height }) {
   const points = topo?.points;
   if (!points?.length) return null;
   const scaled = points.map(([x, y]) => [x * width, y * height]);
-  const line = scaled.map(point => point.join(',')).join(' ');
   const unit = width / 300;
-  const dash = topo.draft ? [7 * unit, 5 * unit] : undefined;
+  const arrowhead = topoArrowhead(scaled, unit);
   return (
     <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${width} ${height}`}>
-      <Polyline points={line} fill="none" stroke="#182523" strokeWidth={6 * unit} strokeLinecap="round"
-        strokeLinejoin="round" strokeDasharray={dash} />
-      <Polyline points={line} fill="none" stroke="#ffdc73" strokeWidth={3 * unit} strokeLinecap="round"
-        strokeLinejoin="round" strokeDasharray={dash} />
-      {[scaled[0], scaled.at(-1)].map(([x, y], index) => (
-        <Circle key={index} cx={x} cy={y} r={4 * unit} fill="#ffdc73" stroke="#182523" strokeWidth={2 * unit} />
-      ))}
+      {[scaled, arrowhead].map((vertices, index) => {
+        if (vertices.length < 2) return null;
+        const line = vertices.map(point => point.join(',')).join(' ');
+        const dash = index === 0 ? [6 * unit, 3 * unit] : undefined;
+        return <React.Fragment key={index}>
+          <Polyline points={line} fill="none" stroke="#182523" strokeOpacity={0.7} strokeWidth={3 * unit}
+            strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
+          <Polyline points={line} fill="none" stroke="#fffdf5" strokeWidth={1.5 * unit}
+            strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
+        </React.Fragment>;
+      })}
     </Svg>
   );
 }
