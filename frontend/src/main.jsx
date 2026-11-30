@@ -242,9 +242,9 @@ function App() {
   const onSaveTopo = canEdit ? saveTopo : undefined;
   const topos = <ClimbPhotos key={`topo:${selectionPath}`} id="entry-topo" title="Topo"
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
-    fitOnScreen={Boolean(climb && !showClimbMap)} />;
+    fitOnScreen={Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} />;
   const photos = <ClimbPhotos key={`photos:${selectionPath}`} title="Photos"
-    photos={entryPhotos.filter(photo => !isTopoPhoto(photo))} onSave={onSaveTopo} />;
+    photos={entryPhotos.filter(photo => !isTopoPhoto(photo))} onSave={onSaveTopo} routeNumber={climb?.topoNumber} />;
   const entryEditor = canEdit && detailEntry
     ? <GuideEntryEditor key={selectionPath} entry={detailEntry} kind={kind} onSave={saveEntry} /> : null;
 

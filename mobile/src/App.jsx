@@ -101,17 +101,17 @@ function Details({ title = 'Guide information', items, navigation }) {
 
 const isTopo = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 
-function PhotoSection({ title, items, navigation, expandOnTap = false }) {
+function PhotoSection({ title, items, navigation, routeNumber, expandOnTap = false }) {
   const { online } = useContext(Catalogue);
   if (!items.length) return null;
   return <Section title={title}>
     {items.map(photo => {
-      const open = () => navigation.push('Photo', { photo });
+      const open = () => navigation.push('Photo', { photo, routeNumber });
       return <View key={photo.src} style={{ gap: 7, marginBottom: expandOnTap ? 0 : 8 }}>
         {isTopo(photo) && !expandOnTap && <View style={ui.row}>
           <Button label="Expand topo" onPress={open} />
         </View>}
-        <GuidePhoto photo={photo} online={online} onOpen={expandOnTap ? open : undefined} />
+        <GuidePhoto photo={photo} online={online} onOpen={expandOnTap ? open : undefined} routeNumber={routeNumber} />
       </View>;
     })}
   </Section>;
@@ -198,7 +198,7 @@ function Entry({ navigation, route }) {
     {rock?.locationNote && <Text style={ui.muted}>{rock.locationNote}</Text>}
     {!climb && mapActions}
     {climb && <>
-      {primaryTopo && <PhotoSection items={[primaryTopo]} navigation={navigation} expandOnTap />}
+      {primaryTopo && <PhotoSection items={[primaryTopo]} navigation={navigation} routeNumber={climb.topoNumber} expandOnTap />}
       <Details title="Route information" navigation={navigation} items={[
         ...(climb.lengthMetres ? [{ label: 'Length', text: `${climb.lengthMetres} m` }] : []),
         ...[
@@ -212,7 +212,8 @@ function Entry({ navigation, route }) {
       {mapActions}
       {climb.locationNote ? <Text style={ui.muted}>{climb.locationNote}</Text> : null}
       {guideLink(climb.source) && <Button label="Climb reference" onPress={() => openExternal(guideLink(climb.source))} />}
-      <PhotoSection title="More route images" items={topos.filter(photo => photo !== primaryTopo)} navigation={navigation} expandOnTap />
+      <PhotoSection title="More route images" items={topos.filter(photo => photo !== primaryTopo)}
+        navigation={navigation} routeNumber={climb.topoNumber} expandOnTap />
     </>}
     {!sector && <Section title="Sectors">
       {crag.sectors.map(group => <Card key={group.id} label={group.name} meta={plural(group.climbs.length, 'climb')}
@@ -291,7 +292,7 @@ function FullPhoto({ route }) {
     <View style={{ flex: 1 }} onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
       {width > 0 && <ScrollView horizontal scrollEnabled={zoom > 1} nestedScrollEnabled bounces={false}>
         <ScrollView style={{ width: width * zoom }} nestedScrollEnabled>
-          <GuidePhoto photo={route.params.photo} online={online} />
+          <GuidePhoto photo={route.params.photo} online={online} routeNumber={route.params.routeNumber} />
         </ScrollView>
       </ScrollView>}
     </View>

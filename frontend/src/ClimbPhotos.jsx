@@ -1,10 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { topoArrowhead } from './topoGeometry.js';
+import { topoArrowhead, topoNumberPlacement } from './topoGeometry.js';
 
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue as a draft.';
 
-function TopoCanvas({ size, points }) {
+function TopoCanvas({ size, points, routeNumber }) {
   const canvas = useRef(null);
   useEffect(() => {
     const context = canvas.current.getContext('2d');
@@ -34,12 +34,22 @@ function TopoCanvas({ size, points }) {
 
     drawLine(scaled, [6 * unit, 3 * unit]);
     drawLine(topoArrowhead(scaled, unit), []);
-  }, [size, points]);
+    if (routeNumber != null) {
+      const { x, y, fontSize } = topoNumberPlacement(scaled[0], width, height, routeNumber);
+      context.font = `700 ${fontSize}px system-ui, sans-serif`;
+      context.textAlign = 'center';
+      context.lineWidth = 2 * unit;
+      context.strokeStyle = '#182523';
+      context.strokeText(String(routeNumber), x, y);
+      context.fillStyle = '#fffdf5';
+      context.fillText(String(routeNumber), x, y);
+    }
+  }, [size, points, routeNumber]);
 
   return <canvas ref={canvas} width={size.width} height={size.height} aria-hidden="true" />;
 }
 
-function TopoViewer({ photo, size, points, onClose }) {
+function TopoViewer({ photo, size, points, routeNumber, onClose }) {
   const dialog = useRef(null);
   const [zoom, setZoom] = useState(1);
   useEffect(() => { dialog.current.showModal(); }, []);
@@ -58,14 +68,14 @@ function TopoViewer({ photo, size, points, onClose }) {
       <div className="topo-stage" tabIndex={0} aria-label="Scrollable topo">
         <div className="photo-frame" style={{ '--topo-aspect': size.width / size.height, '--topo-zoom': zoom }}>
           <img src={photo.src} alt={photo.alt} draggable="false" />
-          {points?.length > 0 && <TopoCanvas size={size} points={points} />}
+          {points?.length > 0 && <TopoCanvas size={size} points={points} routeNumber={routeNumber} />}
         </div>
       </div>
     </dialog>
   );
 }
 
-function ClimbPhoto({ photo, onSave, fitOnScreen }) {
+function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(null);
@@ -134,7 +144,7 @@ function ClimbPhoto({ photo, onSave, fitOnScreen }) {
                 const scale = 900 / naturalWidth;
                 setSize({ width: 900, height: Math.round(naturalHeight * scale) });
               }} />
-            {size && <TopoCanvas size={size} points={points} />}
+            {size && <TopoCanvas size={size} points={points} routeNumber={routeNumber} />}
             {size && isTopoPhoto(photo) && !editing && <button className="topo-photo-trigger" type="button"
               aria-label="Expand topo" title="Expand topo" onClick={() => setExpanded(true)} />}
             {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
@@ -161,14 +171,14 @@ function ClimbPhoto({ photo, onSave, fitOnScreen }) {
             </label>}
           </div>}
           {message && <p className="topo-note" role="status">{message}</p>}
-          {expanded && <TopoViewer photo={photo} size={size} points={points} onClose={() => setExpanded(false)} />}
+          {expanded && <TopoViewer photo={photo} size={size} points={points} routeNumber={routeNumber} onClose={() => setExpanded(false)} />}
         </>
       )}
     </figure>
   );
 }
 
-export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, fitOnScreen = false }) {
+export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, routeNumber, fitOnScreen = false }) {
   const [selectedSrc, setSelectedSrc] = useState('');
   useLayoutEffect(() => {
     if (newlySavedPhoto) setSelectedSrc(newlySavedPhoto);
@@ -188,7 +198,7 @@ export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto
       </div>
       {newlySavedPhoto && <p role="status">{savedMessage}</p>}
       {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} photo={photo}
-        onSave={onSave} fitOnScreen={fitOnScreen} />)}
+        onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} />)}
     </section>
   );
 }
