@@ -376,16 +376,6 @@ function App() {
                   </a>;
                 })}</div>
               )}
-              {sector?.rocks?.length > 0 && <section className="sector-rocks" aria-label="Boulders in this sector">
-                <h2>Boulders and cliffs</h2>
-                <div className="cards">{sector.rocks.map(item => (
-                  <a className="card" key={item.id} href={linkTo(crag.id, sector.id, 'rock', item.id)}>
-                    <span className="crag-icon" aria-hidden="true">◈</span>
-                    <strong>{item.name}</strong>
-                    <span className="arrow" aria-hidden="true">›</span>
-                  </a>
-                ))}</div>
-              </section>}
               {detailEntry ? details : <GuideDetails title="More climbing guides" details={guide.details} />}
               {topos}
               {photos}

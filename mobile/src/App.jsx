@@ -234,9 +234,6 @@ function Entry({ navigation, route }) {
       })}
       {!climbs.length && <Text style={ui.muted}>No climbs listed here yet.</Text>}
     </Section>}
-    {!rock && !climb && sector?.rocks?.length > 0 && <Section title="Boulders and cliffs">
-      {sector.rocks.map(item => <Card key={item.id} label={item.name} onPress={() => navigation.push('Boulder', { ...ids, rockId: item.id })} />)}
-    </Section>}
     {!climb && <Details items={entry.details} navigation={navigation} />}
     {!climb && <PhotoSection title="Topo" items={topos} navigation={navigation} sharedLines={sharedLines} />}
     <PhotoSection title="Photos" items={photos.filter(photo => !isEntryTopoPhoto(photo))} navigation={navigation} />
