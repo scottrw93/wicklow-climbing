@@ -2735,7 +2735,7 @@
         },
         {
           "label": "Map accuracy",
-          "text": "The draft gives coordinates for Rhomboid, Back to Black, Diamond Block and Bell Tolls Wall. Other boulder pins are approximate and have not been verified on the hillside."
+          "text": "Rhomboid, Back to Black and Bell Tolls Wall use coordinates from the draft. The other boulder pins are approximate and have not been verified on the hillside."
         }
       ],
       "sectors": [
@@ -2782,16 +2782,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "diagonal-wall",
-              "name": "Diagonal Wall",
-              "latitude": 53.01816,
-              "longitude": -6.36299,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Steep wall above Higher Frequency with a diagonal line of holds.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
             }
           ],
           "climbs": [
@@ -2884,16 +2874,6 @@
           "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3",
           "rocks": [
             {
-              "id": "the-clam",
-              "name": "The Clam",
-              "latitude": 53.01826,
-              "longitude": -6.36232,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Groove and angular roof left of Higher Frequency.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
-            },
-            {
               "id": "indian-welder-wall",
               "name": "Indian Welder Wall",
               "latitude": 53.01823,
@@ -2950,46 +2930,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "seam-slab",
-              "name": "Seam Slab",
-              "latitude": 53.01803,
-              "longitude": -6.362,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Rightmost of the four numbered slabs in the overview.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
-            },
-            {
-              "id": "tall-face",
-              "name": "Tall Face",
-              "latitude": 53.01811,
-              "longitude": -6.36178,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Tall face immediately left of the seam in the slab cluster.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
-            },
-            {
-              "id": "scoop-slab",
-              "name": "Scoop Slab",
-              "latitude": 53.01803,
-              "longitude": -6.36162,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Scooped slab in the slab cluster.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
-            },
-            {
-              "id": "left-arete-slab",
-              "name": "Left Arête Slab",
-              "latitude": 53.01786,
-              "longitude": -6.3615,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Left arête at the far left of the slab cluster.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
             }
           ],
           "climbs": [
@@ -3046,16 +2986,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "cracked-slab",
-              "name": "Cracked Slab Outcrop",
-              "latitude": 53.01755,
-              "longitude": -6.36038,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Outcrop farther uphill and left of Superfine.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
             }
           ],
           "climbs": [
@@ -3264,16 +3194,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "lower-sloper-outcrop",
-              "name": "Lower Sloper Outcrop",
-              "latitude": 53.01905,
-              "longitude": -6.3615,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Around the right end of the lower cliff band.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
             }
           ],
           "climbs": [
@@ -3392,16 +3312,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "low-wall",
-              "name": "Low Wall",
-              "latitude": 53.01988,
-              "longitude": -6.36125,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Long low wall between the upper boulders and Concave Slab.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=3"
             }
           ],
           "climbs": [
@@ -3756,26 +3666,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "roof",
-              "name": "Roof",
-              "latitude": 53.0204,
-              "longitude": -6.36561,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Heather-covered block with a low roof on the left side of the sector.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
-              "id": "cave-filth",
-              "name": "Cave / Filth?",
-              "latitude": 53.01918,
-              "longitude": -6.36602,
-              "locationPrecision": "approximate",
-              "locationNote": "Low-confidence pin for a feature tentatively identified in the draft panorama.",
-              "description": "Feature tentatively labelled Cave / Filth in the panorama.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
             }
           ],
           "climbs": [
@@ -3894,16 +3784,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "diarmuids-block",
-              "name": "Block Diarmuid Found",
-              "latitude": 53.02044,
-              "longitude": -6.3666,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Block immediately below and left of Rhomboid.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
             }
           ],
           "climbs": [
@@ -4044,16 +3924,6 @@
               ]
             },
             {
-              "id": "blank-slab",
-              "name": "Blank Slab",
-              "latitude": 53.01984,
-              "longitude": -6.36786,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Blank slab in the cluster uphill and right of The Pear.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
               "id": "sharks-fin",
               "name": "Shark's Fin",
               "latitude": 53.02003,
@@ -4088,46 +3958,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "lower-slab",
-              "name": "Lower Slab",
-              "latitude": 53.0202,
-              "longitude": -6.36793,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Slab below the upper cluster.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
-              "id": "quartz-rail-slab",
-              "name": "Quartz Rail Slab",
-              "latitude": 53.02033,
-              "longitude": -6.36823,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "High slab with a quartz rail below the upper cluster.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
-              "id": "rounded-wall",
-              "name": "Rounded Wall",
-              "latitude": 53.02041,
-              "longitude": -6.36809,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Blank rounded wall farther downhill.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
-              "id": "goat-pit",
-              "name": "Goat Pit?",
-              "latitude": 53.02031,
-              "longitude": -6.36861,
-              "locationPrecision": "approximate",
-              "locationNote": "Low-confidence pin for a feature tentatively identified in the draft panorama.",
-              "description": "Feature tentatively labelled Goat Pit in the panorama.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
             }
           ],
           "climbs": [
@@ -4278,26 +4108,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "mantel-boulder",
-              "name": "Mantel Boulder",
-              "latitude": 53.02069,
-              "longitude": -6.3688,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Scooped boulder across from the lower slabs.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
-            },
-            {
-              "id": "slopey-lip",
-              "name": "Slopey Lip Boulder",
-              "latitude": 53.02106,
-              "longitude": -6.37004,
-              "locationPrecision": "approximate",
-              "locationNote": "Approximate pin inferred from the guide’s panorama and relative approach descriptions. The exact boulder position has not been field-checked.",
-              "description": "Sloping-lip boulder farther across the hillside from Mantel.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=7"
             }
           ],
           "climbs": [
@@ -4675,16 +4485,6 @@
                   "isTopo": true
                 }
               ]
-            },
-            {
-              "id": "diamond-block",
-              "name": "Diamond Block",
-              "latitude": 53.0254,
-              "longitude": -6.3779,
-              "locationPrecision": "guide",
-              "locationNote": "Coordinates listed in the Three Rock Books guide.",
-              "description": "Diamond-shaped block west of the lower spoil heap.",
-              "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=12"
             }
           ],
           "climbs": [
