@@ -4,6 +4,7 @@ import ClimbPhotos, { isTopoPhoto } from './ClimbPhotos.jsx';
 import GuideDetails from './GuideDetails.jsx';
 import GuideEntryEditor from './GuideEntryEditor.jsx';
 import { climbNumber, rockForClimb } from './climbMarkers.js';
+import { sharedTopoLines } from './topoGeometry.js';
 import './styles.css';
 
 const Terrain = lazy(() => import('./Terrain.jsx'));
@@ -136,6 +137,7 @@ function App() {
   const sector = crag?.sectors.find(item => item.id === selection[1]);
   const selectedRock = selection[2] === 'rock' ? sector?.rocks?.find(item => item.id === selection[3]) : undefined;
   const climb = !selection[3] && sector?.climbs.find(item => item.id === selection[2]);
+  const sharedLines = useMemo(() => sharedTopoLines(crag, climb), [crag, climb]);
   const rock = selectedRock || (climb && rockForClimb(climb, sector));
   const rockClimbs = rock ? sector.climbs.filter(item => rockForClimb(item, sector) === rock) : [];
   const allClimbs = crags.flatMap(item => item.sectors.flatMap(group => group.climbs));
@@ -238,13 +240,14 @@ function App() {
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
   const entryPhotos = detailEntry?.photos ?? [];
-  const topoPhotos = entryPhotos.filter(isTopoPhoto);
+  const isEntryTopoPhoto = photo => isTopoPhoto(photo) || sharedLines.has(photo.src);
+  const topoPhotos = entryPhotos.filter(isEntryTopoPhoto);
   const onSaveTopo = canEdit ? saveTopo : undefined;
   const topos = <ClimbPhotos key={`topo:${selectionPath}`} id="entry-topo" title="Topo"
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
-    fitOnScreen={Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} />;
+    fitOnScreen={Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = <ClimbPhotos key={`photos:${selectionPath}`} title="Photos"
-    photos={entryPhotos.filter(photo => !isTopoPhoto(photo))} onSave={onSaveTopo} routeNumber={climb?.topoNumber} />;
+    photos={entryPhotos.filter(photo => !isEntryTopoPhoto(photo))} onSave={onSaveTopo} routeNumber={climb?.topoNumber} />;
   const entryEditor = canEdit && detailEntry
     ? <GuideEntryEditor key={selectionPath} entry={detailEntry} kind={kind} onSave={saveEntry} /> : null;
 

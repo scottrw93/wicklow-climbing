@@ -1,53 +1,56 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { topoNumberPlacement } from './topoGeometry.js';
+import { mutedTopoOpacity, topoNumberPlacement } from './topoGeometry.js';
 
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue as a draft.';
 
-function TopoCanvas({ size, points, routeNumber }) {
+function TopoCanvas({ size, lines }) {
   const canvas = useRef(null);
   useEffect(() => {
     const context = canvas.current.getContext('2d');
     if (!context) return;
     const { width, height } = size;
     context.clearRect(0, 0, width, height);
-    if (!points?.length) return;
-
     const unit = width / 300;
-    const scaled = points.map(([x, y]) => [x * width, y * height]);
     context.lineJoin = 'round';
     context.lineCap = 'round';
 
-    if (scaled.length > 1) {
-      context.beginPath();
-      context.moveTo(...scaled[0]);
-      for (const vertex of scaled.slice(1)) context.lineTo(...vertex);
-      context.setLineDash([6 * unit, 3 * unit]);
-      context.strokeStyle = '#182523b3';
-      context.lineWidth = 3 * unit;
-      context.stroke();
-      context.strokeStyle = '#fffdf5';
-      context.lineWidth = 1.5 * unit;
-      context.stroke();
-      context.setLineDash([]);
-    }
+    for (const { points, routeNumber, muted } of lines) {
+      context.globalAlpha = muted ? mutedTopoOpacity : 1;
+      const scaled = points.map(([x, y]) => [x * width, y * height]);
 
-    if (routeNumber != null) {
-      const { x, y, fontSize } = topoNumberPlacement(scaled[0], width, height, routeNumber);
-      context.font = `700 ${fontSize}px system-ui, sans-serif`;
-      context.textAlign = 'center';
-      context.lineWidth = 2 * unit;
-      context.strokeStyle = '#182523';
-      context.strokeText(String(routeNumber), x, y);
-      context.fillStyle = '#fffdf5';
-      context.fillText(String(routeNumber), x, y);
+      if (scaled.length > 1) {
+        context.beginPath();
+        context.moveTo(...scaled[0]);
+        for (const vertex of scaled.slice(1)) context.lineTo(...vertex);
+        context.setLineDash([6 * unit, 3 * unit]);
+        context.strokeStyle = '#182523b3';
+        context.lineWidth = 3 * unit;
+        context.stroke();
+        context.strokeStyle = '#fffdf5';
+        context.lineWidth = 1.5 * unit;
+        context.stroke();
+        context.setLineDash([]);
+      }
+
+      if (routeNumber != null) {
+        const { x, y, fontSize } = topoNumberPlacement(scaled[0], width, height, routeNumber);
+        context.font = `700 ${fontSize}px system-ui, sans-serif`;
+        context.textAlign = 'center';
+        context.lineWidth = 2 * unit;
+        context.strokeStyle = '#182523';
+        context.strokeText(String(routeNumber), x, y);
+        context.fillStyle = '#fffdf5';
+        context.fillText(String(routeNumber), x, y);
+      }
     }
-  }, [size, points, routeNumber]);
+    context.globalAlpha = 1;
+  }, [size, lines]);
 
   return <canvas ref={canvas} width={size.width} height={size.height} aria-hidden="true" />;
 }
 
-function TopoViewer({ photo, size, points, routeNumber, onClose }) {
+function TopoViewer({ photo, size, lines, onClose }) {
   const dialog = useRef(null);
   const [zoom, setZoom] = useState(1);
   useEffect(() => { dialog.current.showModal(); }, []);
@@ -66,24 +69,26 @@ function TopoViewer({ photo, size, points, routeNumber, onClose }) {
       <div className="topo-stage" tabIndex={0} aria-label="Scrollable topo">
         <div className="photo-frame" style={{ '--topo-aspect': size.width / size.height, '--topo-zoom': zoom }}>
           <img src={photo.src} alt={photo.alt} draggable="false" />
-          {points?.length > 0 && <TopoCanvas size={size} points={points} routeNumber={routeNumber} />}
+          {lines.length > 0 && <TopoCanvas size={size} lines={lines} />}
         </div>
       </div>
     </dialog>
   );
 }
 
-function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber }) {
+function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [showTopo, setShowTopo] = useState(Boolean(photo.topo && !photo.topo.hiddenByDefault));
+  const [showTopo, setShowTopo] = useState(!photo.topo?.hiddenByDefault);
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const editing = draft !== null;
+  const hasLines = Boolean(photo.topo?.points?.length || relatedLines.length);
   const points = draft ?? (showTopo ? photo.topo?.points : null);
+  const lines = [...(showTopo ? relatedLines : []), ...(points?.length ? [{ points, routeNumber }] : [])];
   const note = photo.topo?.note || (photo.topo?.draft ? 'Draft topo' : null);
 
   useLayoutEffect(() => {
@@ -142,14 +147,14 @@ function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber }) {
                 const scale = 900 / naturalWidth;
                 setSize({ width: 900, height: Math.round(naturalHeight * scale) });
               }} />
-            {size && <TopoCanvas size={size} points={points} routeNumber={routeNumber} />}
-            {size && isTopoPhoto(photo) && !editing && <button className="topo-photo-trigger" type="button"
+            {size && <TopoCanvas size={size} lines={lines} />}
+            {size && (isTopoPhoto(photo) || hasLines) && !editing && <button className="topo-photo-trigger" type="button"
               aria-label="Expand topo" title="Expand topo" onClick={() => setExpanded(true)} />}
             {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
           </div>
           <figcaption>{photo.caption}</figcaption>
           {size && <div className="topo-actions">
-            {photo.topo && !editing && <button type="button" aria-pressed={showTopo}
+            {hasLines && !editing && <button type="button" aria-pressed={showTopo}
               onClick={() => setShowTopo(!showTopo)}>{showTopo ? 'Hide topo' : 'Show topo'}</button>}
             {onSave && <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
               {editing ? 'Close drawing' : 'Draw topo'}
@@ -169,14 +174,14 @@ function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber }) {
             </label>}
           </div>}
           {message && <p className="topo-note" role="status">{message}</p>}
-          {expanded && <TopoViewer photo={photo} size={size} points={points} routeNumber={routeNumber} onClose={() => setExpanded(false)} />}
+          {expanded && <TopoViewer photo={photo} size={size} lines={lines} onClose={() => setExpanded(false)} />}
         </>
       )}
     </figure>
   );
 }
 
-export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, routeNumber, fitOnScreen = false }) {
+export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
   const [selectedSrc, setSelectedSrc] = useState('');
   useLayoutEffect(() => {
     if (newlySavedPhoto) setSelectedSrc(newlySavedPhoto);
@@ -196,7 +201,7 @@ export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto
       </div>
       {newlySavedPhoto && <p role="status">{savedMessage}</p>}
       {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} photo={photo}
-        onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} />)}
+        onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} relatedLines={sharedLines?.get(photo.src)} />)}
     </section>
   );
 }

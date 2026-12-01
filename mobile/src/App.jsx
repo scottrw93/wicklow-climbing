@@ -8,6 +8,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
 import { climbNumber, hasCoordinates, rockForClimb, rockMapPosition } from '../generated/climbMarkers.js';
+import { sharedTopoLines } from '../generated/topoGeometry.js';
 import { bundledGuide, bundledPhotos, coordinatesLink, downloadGuide, entryScreen, findEntry, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 import { GuidePhoto } from './Photos';
@@ -101,17 +102,19 @@ function Details({ title = 'Guide information', items, navigation }) {
 
 const isTopo = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 
-function PhotoSection({ title, items, navigation, routeNumber, expandOnTap = false }) {
+function PhotoSection({ title, items, navigation, routeNumber, sharedLines, expandOnTap = false }) {
   const { online } = useContext(Catalogue);
   if (!items.length) return null;
   return <Section title={title}>
     {items.map(photo => {
-      const open = () => navigation.push('Photo', { photo, routeNumber });
+      const relatedLines = sharedLines?.get(photo.src);
+      const open = () => navigation.push('Photo', { photo, routeNumber, relatedLines });
       return <View key={photo.src} style={{ gap: 7, marginBottom: expandOnTap ? 0 : 8 }}>
-        {isTopo(photo) && !expandOnTap && <View style={ui.row}>
+        {(isTopo(photo) || relatedLines?.length > 0) && !expandOnTap && <View style={ui.row}>
           <Button label="Expand topo" onPress={open} />
         </View>}
-        <GuidePhoto photo={photo} online={online} onOpen={expandOnTap ? open : undefined} routeNumber={routeNumber} />
+        <GuidePhoto photo={photo} online={online} onOpen={expandOnTap ? open : undefined}
+          routeNumber={routeNumber} relatedLines={relatedLines} />
       </View>;
     })}
   </Section>;
@@ -154,6 +157,7 @@ function Home({ navigation }) {
 function Entry({ navigation, route }) {
   const { guide } = useContext(Catalogue);
   const { crag, sector, rock, climb } = findEntry(guide, route.params ?? {});
+  const sharedLines = useMemo(() => sharedTopoLines(crag, climb), [crag, climb]);
   const entry = { Crag: crag, Sector: sector, Boulder: rock, Climb: climb }[route.name];
   if (!entry) return <Page><Text style={ui.body}>This entry is unavailable.</Text></Page>;
   const ids = { cragId: crag.id, ...(sector && { sectorId: sector.id }) };
@@ -169,7 +173,8 @@ function Entry({ navigation, route }) {
     {where && <Button label="Open coordinates" onPress={() => openExternal(where)} />}
   </View>;
   const photos = entry.photos ?? [];
-  const topos = photos.filter(isTopo);
+  const isEntryTopoPhoto = photo => isTopo(photo) || sharedLines.has(photo.src);
+  const topos = photos.filter(isEntryTopoPhoto);
   const primaryTopo = topos.find(photo => photo.topo?.points?.length) ?? topos[0];
 
   function openClimb(item, replaceAnimation) {
@@ -198,7 +203,8 @@ function Entry({ navigation, route }) {
     {rock?.locationNote && <Text style={ui.muted}>{rock.locationNote}</Text>}
     {!climb && mapActions}
     {climb && <>
-      {primaryTopo && <PhotoSection items={[primaryTopo]} navigation={navigation} routeNumber={climb.topoNumber} expandOnTap />}
+      {primaryTopo && <PhotoSection items={[primaryTopo]} navigation={navigation} routeNumber={climb.topoNumber}
+        sharedLines={sharedLines} expandOnTap />}
       <Details title="Route information" navigation={navigation} items={[
         ...(climb.lengthMetres ? [{ label: 'Length', text: `${climb.lengthMetres} m` }] : []),
         ...[
@@ -213,7 +219,7 @@ function Entry({ navigation, route }) {
       {climb.locationNote ? <Text style={ui.muted}>{climb.locationNote}</Text> : null}
       {guideLink(climb.source) && <Button label="Climb reference" onPress={() => openExternal(guideLink(climb.source))} />}
       <PhotoSection title="More route images" items={topos.filter(photo => photo !== primaryTopo)}
-        navigation={navigation} routeNumber={climb.topoNumber} expandOnTap />
+        navigation={navigation} routeNumber={climb.topoNumber} sharedLines={sharedLines} expandOnTap />
     </>}
     {!sector && <Section title="Sectors">
       {crag.sectors.map(group => <Card key={group.id} label={group.name} meta={plural(group.climbs.length, 'climb')}
@@ -232,8 +238,8 @@ function Entry({ navigation, route }) {
       {sector.rocks.map(item => <Card key={item.id} label={item.name} onPress={() => navigation.push('Boulder', { ...ids, rockId: item.id })} />)}
     </Section>}
     {!climb && <Details items={entry.details} navigation={navigation} />}
-    {!climb && <PhotoSection title="Topo" items={topos} navigation={navigation} />}
-    <PhotoSection title="Photos" items={photos.filter(photo => !isTopo(photo))} navigation={navigation} />
+    {!climb && <PhotoSection title="Topo" items={topos} navigation={navigation} sharedLines={sharedLines} />}
+    <PhotoSection title="Photos" items={photos.filter(photo => !isEntryTopoPhoto(photo))} navigation={navigation} />
   </Page>;
 }
 
@@ -292,7 +298,8 @@ function FullPhoto({ route }) {
     <View style={{ flex: 1 }} onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
       {width > 0 && <ScrollView horizontal scrollEnabled={zoom > 1} nestedScrollEnabled bounces={false}>
         <ScrollView style={{ width: width * zoom }} nestedScrollEnabled>
-          <GuidePhoto photo={route.params.photo} online={online} routeNumber={route.params.routeNumber} />
+          <GuidePhoto photo={route.params.photo} online={online} routeNumber={route.params.routeNumber}
+            relatedLines={route.params.relatedLines} />
         </ScrollView>
       </ScrollView>}
     </View>
@@ -329,7 +336,9 @@ export default function App() {
               animationTypeForReplace: route.params?.replaceAnimation ?? 'push',
             })} />
             <Stack.Screen name="Map" component={MapScreen} options={{ title: 'Wicklow map' }} />
-            <Stack.Screen name="Photo" component={FullPhoto} options={({ route }) => ({ title: isTopo(route.params.photo) ? 'Topo' : 'Photo' })} />
+            <Stack.Screen name="Photo" component={FullPhoto} options={({ route }) => ({
+              title: isTopo(route.params.photo) || route.params.relatedLines?.length ? 'Topo' : 'Photo',
+            })} />
           </Stack.Navigator>
         </NavigationContainer>
       </Catalogue.Provider>
