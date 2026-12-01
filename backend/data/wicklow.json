@@ -3077,10 +3077,55 @@
               "topoNumber": 13,
               "photos": [
                 {
-                  "src": "/photos/camaderry/left-13.webp",
+                  "src": "/photos/camaderry/superfine-clean.webp",
                   "alt": "Superfine · Line 13",
-                  "caption": "Line 13 · Three Rock Books, Camaderry draft, p. 144",
-                  "isTopo": true
+                  "caption": "Superfine · Original photo from the Three Rock Books draft, p. 144",
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5326,
+                        0.7707
+                      ],
+                      [
+                        0.5248,
+                        0.6293
+                      ],
+                      [
+                        0.5052,
+                        0.5822
+                      ],
+                      [
+                        0.4674,
+                        0.5547
+                      ],
+                      [
+                        0.4283,
+                        0.4997
+                      ],
+                      [
+                        0.4296,
+                        0.4604
+                      ],
+                      [
+                        0.444,
+                        0.4093
+                      ],
+                      [
+                        0.4622,
+                        0.319
+                      ],
+                      [
+                        0.4726,
+                        0.2267
+                      ],
+                      [
+                        0.4726,
+                        0.1933
+                      ]
+                    ]
+                  }
                 }
               ],
               "source": "https://threerockbooks.com/wp/wp-content/uploads/2026/11/Camaderry-09-11-26.pdf#page=5"
