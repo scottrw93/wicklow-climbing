@@ -28,8 +28,6 @@ button:disabled { cursor: default; }
 .brand-icon { position: relative; display: inline-block; background: #d9dfad; border-radius: 8px; width: 34px; height: 34px; }
 .brand-icon i { position: absolute; bottom: 9px; left: 6px; border: 8px solid transparent; border-bottom: 13px solid #234438; border-top: 0; }
 .brand-icon i + i { left: 16px; border-width: 0 6px 9px; opacity: .8; }
-.region { display: flex; align-items: center; gap: 9px; color: #e0e6d2; font-size: 13px; }
-.region span { background: #d9dfad; border-radius: 100%; width: 7px; height: 7px; }
 
 .workspace { display: grid; grid-template-columns: minmax(360px, 432px) minmax(0, 1fr); min-height: calc(100dvh - 69px); }
 .sidebar { padding: 30px 26px; border-right: 1px solid #d1d7c8; }
@@ -73,32 +71,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .crag-icon, .grade { display: grid; place-items: center; min-width: 37px; height: 37px; padding: 0 5px; border-radius: 7px; background: #e7ecdc; color: #315444; font-weight: 750; }
 .grade { background: #dfe8dd; font-size: 12px; }
 .arrow { color: #627969; font-size: 22px; }
-.climb-navigation {
-  position: sticky;
-  top: 8px;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 5px;
-  margin-bottom: 14px;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
-  box-shadow: 0 2px 8px #26342115;
-}
-.climb-navigation a, .climb-navigation span, .climb-navigation select {
-  min-height: 42px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 650;
-}
-.climb-navigation a, .climb-navigation span { display: grid; place-items: center; white-space: nowrap; }
-.climb-navigation a { background: #e7ecdc; }
-.climb-navigation a:hover { background: #d9e4ce; }
-.climb-navigation span { color: var(--muted); }
-.climb-navigation select { width: 100%; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
 .climb-detail { border-top: 1px solid var(--line); padding-top: 16px; }
 .rock-summary { padding: 10px 12px; margin-bottom: 14px; border-radius: 8px; background: #edf2e7; }
 .rock-summary ul { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0; margin: 5px 0 0; list-style: none; font-size: 13px; }
@@ -183,15 +155,13 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 @media (max-width: 720px) {
   .topbar { height: 59px; padding: 0 16px; }
   .brand { font-size: 16px; }
-  .region { display: none; }
   .workspace { display: block; min-height: calc(100dvh - 59px); }
   .sidebar { padding: 22px 16px 88px; border-right: 0; }
   .map { position: relative; height: calc(100dvh - 59px); }
-  .mobile-list .map, .mobile-map .sidebar { display: none; }
+  .mobile-list .map { position: fixed; inset: 59px 0 auto; visibility: hidden; pointer-events: none; }
+  .mobile-map .sidebar { display: none; }
   .map .maplibregl-ctrl-bottom-left { bottom: 24px; }
   .mobile-toggle { display: block; position: fixed; bottom: 17px; left: 50%; transform: translateX(-50%); z-index: 2; }
-  .mobile-map .mobile-toggle { bottom: 64px; }
-  .mobile-toggle button { border: 1px solid #f7f6ed; padding: 10px 15px; border-radius: 20px; background: #19342b; color: white; box-shadow: 0 2px 9px #2634214d; font-size: 13px; font-weight: 700; }
 }
 
 .entry-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -219,11 +189,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
   .climb-focus .route-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); gap: 32px; align-items: start; }
   .climb-focus .sidebar { padding-top: 16px; }
   .climb-focus h1 { margin: 8px 0 5px; }
-  .climb-focus .climb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
-  .climb-focus .climb-toolbar .entry-edit-controls, .climb-focus .climb-navigation { margin-bottom: 0; }
-  .climb-focus .climb-toolbar > .guide-entry-editor { width: 100%; }
-  .climb-focus .climb-navigation { flex: 1; max-width: 520px; padding: 3px; }
-  .climb-focus .climb-navigation :is(a, span, select) { min-height: 32px; }
   .climb-focus .climb-detail { padding-top: 9px; }
   .climb-focus .route-layout > .climb-photos > .climb-photo { margin-top: 6px; }
   .route-layout > .climb-photos > .climb-photo > .topo-fit-frame {
@@ -247,7 +212,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
   display: inline-flex; gap: 6px; align-items: center; padding: 9px;
   margin-left: auto; color: #e6ebcf; border: 0; background: transparent; font-size: 13px; font-weight: 650;
 }
-.downloads-open + .region { margin-left: 18px; }
 .downloads {
   width: min(390px, calc(100% - 28px)); border: 0; border-radius: 18px; padding: 22px;
   color: var(--ink); background: var(--surface); max-height: 90dvh;
@@ -266,20 +230,14 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .install-guide button { margin-bottom: 8px; }
 @media (max-width: 720px) {
   .downloads-open { padding-inline: 3px; }
-  .mobile-list .mobile-toggle { bottom: max(17px, env(safe-area-inset-bottom)); }
   .reader .route-layout > #entry-topo { margin-inline: -16px; }
   .reader #entry-topo > .climb-photo > .photo-frame { border-radius: 0; }
   .reader .route-layout #entry-topo :is(figcaption, .topo-image-selection) { margin-inline: 16px; }
   .reader .route-layout #entry-topo h2, .reader .route-layout #entry-topo > figure > :is(.topo-actions, .topo-note),
   .reader .climb-detail > .back-link { display: none; }
-  .reader:has(.climb-navigation) .breadcrumbs a:last-child { padding-block: 6px; }
-  .reader:has(.climb-navigation) .breadcrumbs a:last-child::before { content: '← '; }
   .reader .climb-detail:has(.route-layout) { padding-top: 0; border-top: 0; }
   .reader .route-layout > #entry-topo > figure { margin-top: 0; touch-action: pan-y pinch-zoom; }
-  .reader:has(.climb-navigation) { padding-top: 12px; }
-  .reader:has(.climb-navigation) h1 { margin-top: 9px; }
   .reader .climb-map-toggle-mobile { margin-top: 8px; }
-  .reader .climb-navigation:not(:focus-within) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .reader .route-layout #entry-topo .topo-image-selection { margin-bottom: 10px; }
   .reader .climb-detail > .route-layout .topo-stage { touch-action: auto; }
 }

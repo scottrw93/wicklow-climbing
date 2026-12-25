@@ -6,13 +6,13 @@ import GuideEntryEditor from './GuideEntryEditor.jsx';
 import { climbNumber, rockForClimb } from './climbMarkers.js';
 import { sharedTopoLines } from './topoGeometry.js';
 import OfflineGuide from './OfflineGuide.jsx';
+import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useGuidePosition } from './GuideNavigation.jsx';
 import './styles.css';
+import './navigation.css';
 
 const Terrain = lazy(() => import('./Terrain.jsx'));
 const filters = ['All climbs', 'Boulder', 'Sport', 'Trad'];
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-const textMatches = (text, query) => (text ?? '').toLowerCase().includes(query);
-const linkTo = (...ids) => ids.length ? `#${ids.join('/')}` : '#';
 
 function readSelection() {
   return location.hash.slice(1).split('/');
@@ -29,93 +29,14 @@ async function saveGuideEdit(path, payload) {
   return result;
 }
 
-function ClimbNavigation({ crag, sector, climb }) {
-  const { groups, climbs } = useMemo(() => {
-    const groups = crag.sectors.filter(group => group.climbs.length).map(group => ({
-      sector: group,
-      climbs: group.climbs.map(item => ({ item, sector: group, href: linkTo(crag.id, group.id, item.id) })),
-    }));
-    return { groups, climbs: groups.flatMap(group => group.climbs) };
-  }, [crag]);
-  const currentLink = linkTo(crag.id, sector.id, climb.id);
-  const index = climbs.findIndex(option => option.href === currentLink);
-  const previous = climbs[index - 1];
-  const next = climbs[index + 1];
-  const previousLink = previous?.href;
-  const nextLink = next?.href;
-
-  useEffect(() => {
-    function handleArrowKey(event) {
-      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const destination = event.key === 'ArrowLeft' ? previousLink : event.key === 'ArrowRight' ? nextLink : null;
-      if (!destination) return;
-      if (event.target.closest?.('input, select, textarea, [contenteditable], .map-viewport')) return;
-      if (document.querySelector('dialog[open], .guide-entry-editor, .topo-editor, .map-toolbar [aria-expanded="true"]')) return;
-
-      event.preventDefault();
-      location.hash = destination;
-    }
-
-    document.addEventListener('keydown', handleArrowKey);
-    return () => document.removeEventListener('keydown', handleArrowKey);
-  }, [previousLink, nextLink]);
-
-  useEffect(() => {
-    const sidebar = document.querySelector('.sidebar');
-    let start;
-    function begin(event) {
-      start = null;
-      if (!matchMedia('(max-width: 720px)').matches || event.touches.length !== 1
-        || event.target.closest('dialog, input, select, textarea, .topo-editor, .topo-hit-area, .guide-entry-editor')
-        || document.querySelector('.topo-editor, dialog[open]')) return;
-      const touch = event.touches[0];
-      if (touch.clientX > 20 && touch.clientX < innerWidth - 20) start = touch;
-    }
-    function finish(event) {
-      if (!start) return;
-      const dx = event.changedTouches[0].clientX - start.clientX;
-      const dy = event.changedTouches[0].clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-      const back = previous?.sector === sector ? previousLink : linkTo(crag.id, sector.id);
-      const destination = dx > 0 ? back : nextLink;
-      if (!destination) return;
-      if (event.cancelable) event.preventDefault();
-      location.hash = destination;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sidebar.animate([{ transform: 'translateX(' + (dx > 0 ? '-30px' : '30px') + ')' },
-          { transform: 'none' }], { duration: 170, easing: 'ease-out' });
-      }
-    }
-    sidebar.addEventListener('touchstart', begin, { passive: true });
-    sidebar.addEventListener('touchend', finish, { passive: false });
-    return () => {
-      sidebar.removeEventListener('touchstart', begin);
-      sidebar.removeEventListener('touchend', finish);
-    };
-  }, [crag, sector, previous, previousLink, nextLink]);
-
-  if (climbs.length < 2) return null;
-
-  function destinationName(option) {
-    return option.sector === sector ? option.item.name : `${option.item.name} in ${option.sector.name}`;
-  }
-
-  return (
-    <nav className="climb-navigation" aria-label={`Climbs in ${crag.name}`}>
-      {previous ? <a href={previousLink} aria-keyshortcuts="ArrowLeft" aria-label={`Previous climb: ${destinationName(previous)}`}>← Prev</a>
-        : <span aria-disabled="true">← Prev</span>}
-      <select aria-label="Jump to climb" value={currentLink} onChange={event => { location.hash = event.target.value; }}>
-        {groups.map(({ sector: group, climbs: options }) => (
-          <optgroup key={group.id} label={group.name}>
-            {options.map(({ item, href }) => <option key={href} value={href}>{item.name} · {item.grade}</option>)}
-          </optgroup>
-        ))}
-      </select>
-      {next ? <a href={nextLink} aria-keyshortcuts="ArrowRight" aria-label={`Next climb: ${destinationName(next)}`}>Next →</a>
-        : <span aria-disabled="true">Next →</span>}
-    </nav>
-  );
+function AreaPhoto({ area }) {
+  const group = area.sectors?.[0] ?? area;
+  const photos = [...(area.photos ?? []), ...(area.sectors ? group.photos ?? [] : [])];
+  const src = photos.find(photo => !isTopoPhoto(photo) && !group.climbs?.some(item => item.photos?.some(p => p.src === photo.src)))?.src
+    ?? group.climbs?.[0]?.photos?.[0]?.src ?? photos[0]?.src;
+  return <span className="area-photo" aria-hidden="true">
+    {src && <img src={src} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
+  </span>;
 }
 
 function App() {
@@ -125,7 +46,19 @@ function App() {
   const [search, setSearch] = useState('');
   const [type, setType] = useState(filters[0]);
   const [grade, setGrade] = useState('');
+  const [mapOpened, setMapOpened] = useState(() => matchMedia('(min-width: 721px)').matches);
+  useEffect(() => {
+    const desktop = matchMedia('(min-width: 721px)');
+    const onResize = () => { if (desktop.matches) setMapOpened(true); };
+    desktop.addEventListener('change', onResize);
+    return () => desktop.removeEventListener('change', onResize);
+  }, []);
+  const [picker, setPicker] = useState(false);
   const [mobileView, setMobileView] = useState('list');
+  function openMap() {
+    setMapOpened(true);
+    setMobileView('map');
+  }
   const [showClimbMap, setShowClimbMap] = useState(false);
   const [canEdit, setCanEdit] = useState(false);
   const [newTopo, setNewTopo] = useState(null);
@@ -147,6 +80,16 @@ function App() {
 
   useEffect(loadGuide, []);
   useEffect(() => {
+    function shortcut(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open], .guide-entry-editor, .topo-editor')) {
+        event.preventDefault();
+        setPicker(true);
+      }
+    }
+    document.addEventListener('keydown', shortcut);
+    return () => document.removeEventListener('keydown', shortcut);
+  }, []);
+  useEffect(() => {
     fetch('/api/topos').then(response => response.ok ? response.json() : null)
       .then(result => setCanEdit(result?.writable === true)).catch(() => {});
   }, []);
@@ -154,10 +97,7 @@ function App() {
     const updateSelection = () => {
       const next = readSelection();
       setSelection(next);
-      if (next[2] && !next[3]) {
-        setMobileView('list');
-        window.scrollTo(0, 0);
-      }
+      setMobileView('list');
       setNewTopo(null);
     };
     window.addEventListener('hashchange', updateSelection);
@@ -182,11 +122,13 @@ function App() {
   const query = search.trim().toLowerCase();
   const hasFilters = Boolean(query || grade || type !== filters[0]);
 
+  const terms = query.split(/\s+/);
   function matchingClimbs(area, group) {
     return group.climbs.filter(item =>
       (type === filters[0] || item.type === type)
       && (!grade || item.grade === grade)
-      && [area.name, group.name, item.name, item.grade, item.feature].some(value => textMatches(value, query))
+      && terms.every(term => [area.name, group.name, item.name, item.grade, item.type, item.feature]
+        .some(value => value?.toLowerCase().includes(term)))
     );
   }
 
@@ -194,17 +136,19 @@ function App() {
     crag: area,
     sectors: area.sectors.map(group => ({ sector: group, climbs: matchingClimbs(area, group) })),
   }));
-  const matchingCrags = guideGroups.filter(area => area.sectors.some(group => group.climbs.length)).map(area => area.crag);
+  const results = guideGroups.filter(area => !crag || area.crag === crag)
+    .flatMap(area => area.sectors.filter(group => !sector || group.sector === sector)
+      .flatMap(group => group.climbs.map(item => ({ area: area.crag, group: group.sector, item }))));
+  const types = filters.filter((label, index) => !index || allClimbs.some(item => item.type === label));
   const mapGroups = hasFilters ? guideGroups.map(area => ({
     ...area, sectors: area.sectors.filter(group => group.climbs.length),
   })).filter(area => area.sectors.length) : guideGroups;
-  const visibleCount = sector ? matchingClimbs(crag, sector).length
-    : crag ? crag.sectors.reduce((sum, group) => sum + matchingClimbs(crag, group).length, 0)
-      : guideGroups.reduce((count, area) => count + area.sectors.reduce((total, group) => total + group.climbs.length, 0), 0);
+  const visibleCount = results.length;
 
   function navigate(...ids) {
-    location.hash = linkTo(...ids);
-    setMobileView('list');
+    const href = linkTo(...ids);
+    if (location.hash === href) setMobileView('list');
+    else location.hash = href;
   }
 
   function resetFilters() {
@@ -269,6 +213,7 @@ function App() {
   }
 
   const detailEntry = climb || selectedRock || sector || crag;
+  useGuidePosition(selectionPath, mobileView, detailEntry?.name, status === 'ready');
   const kind = climb ? 'climb' : selectedRock ? 'boulder' : sector ? 'sector' : 'crag';
   const informationTitle = { climb: 'Route information', boulder: 'Boulder information', sector: 'Sector information', crag: 'Crag information' }[kind];
   const guideDetails = [...(detailEntry?.details ?? [])];
@@ -282,7 +227,7 @@ function App() {
   const isEntryTopoPhoto = photo => isTopoPhoto(photo) || sharedLines.has(photo.src);
   const topoPhotos = entryPhotos.filter(isEntryTopoPhoto);
   const onSaveTopo = canEdit ? saveTopo : undefined;
-  const topos = <ClimbPhotos key={`topo:${selectionPath}`} id="entry-topo" title="Topo"
+  const topos = <ClimbPhotos key="topo" entryKey={selectionPath} id="entry-topo" title="Topo"
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = <ClimbPhotos key={`photos:${selectionPath}`} title="Photos"
@@ -297,30 +242,36 @@ function App() {
           <span className="brand-icon" aria-hidden="true"><i /><i /></span>
           Wicklow Climbing
         </a>
-        {import.meta.env.MODE === 'pages' && <OfflineGuide />}
-        <span className="region"><span aria-hidden="true" /> County Wicklow, Ireland</span>
+        <button className="find-guide" type="button" aria-label="Search guide" aria-keyshortcuts="Meta+k Control+k"
+          onClick={() => setPicker(true)}><span className="search-icon" aria-hidden="true" /><span>Find a climb</span></button>
+        {import.meta.env.MODE === 'pages' && window.isSecureContext && <OfflineGuide />}
       </header>
+      {picker && <GuidePicker crags={crags} selected={linkTo(...selection)} close={() => setPicker(false)}
+        choose={href => {
+          resetFilters();
+          navigate(...href.slice(1).split('/'));
+        }} />}
       <main className={`workspace mobile-${mobileView} ${climb ? (showClimbMap ? 'climb-with-map' : 'climb-focus') : ''}`}>
         <aside className={canEdit ? 'sidebar' : 'sidebar reader'} aria-label="Climbing guide">
-          <nav className="breadcrumbs" aria-label="Guide location">
-            {crag ? <a href="#" onClick={goHome}>Wicklow</a> : <span>Wicklow</span>}
-            {crag && <><b aria-hidden="true">/</b>{sector ? <a href={linkTo(crag.id)}>{crag.name}</a> : <span>{crag.name}</span>}</>}
-            {sector && <><b aria-hidden="true">/</b>{climb || selectedRock ? <a href={linkTo(crag.id, sector.id)}>{sector.name}</a> : <span>{sector.name}</span>}</>}
-          </nav>
+          {crag && <div className="guide-nav">
+            <nav className="breadcrumbs" aria-label="Guide location">
+              <a href="#" onClick={goHome}>Wicklow</a>
+              {sector && <><b aria-hidden="true">/</b><a href={linkTo(crag.id)}>{crag.name}</a></>}
+              {(climb || selectedRock) && <><b aria-hidden="true">/</b><a href={linkTo(crag.id, sector.id)}>{sector.name}</a></>}
+            </nav>
+            {climb && <ClimbNavigation crag={crag} sector={sector} climb={climb} openPicker={() => setPicker(true)} />}
+          </div>}
           <div className="entry-heading">
-            <h1>{detailEntry?.name ?? 'Explore Wicklow'}{climb && <> <span className="grade climb-grade">{climb.grade}</span></>}</h1>
+            <h1 aria-live="polite">{detailEntry?.name ?? 'Explore Wicklow'}{climb && <> <span className="grade climb-grade">{climb.grade}</span></>}</h1>
             {climb && !showClimbMap && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-desktop"
               onClick={() => setShowClimbMap(true)}>Show map</button>}
             {climb && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-mobile"
-              onClick={() => setMobileView('map')}>Show map</button>}
+              onClick={openMap}>Show map</button>}
           </div>
           {!climb && <p className="intro">{detailEntry?.description
-            || (selectedRock ? `Boulder in ${sector.name}.` : sector ? `Climbs in ${sector.name}.` : !crag ? 'Find crags, sectors and climbing lines in the Wicklow Mountains.' : '')}</p>}
+            || (selectedRock ? `Boulder in ${sector.name}.` : sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
 
-          {climb ? <div className="climb-toolbar">
-            {entryEditor}
-            <ClimbNavigation crag={crag} sector={sector} climb={climb} />
-          </div> : entryEditor}
+          {entryEditor}
 
           {guide?.isDemo && <div className="demo"><strong>Demo guide</strong><span>Contains sample climbs and locations.</span></div>}
           {climb ? (
@@ -334,6 +285,7 @@ function App() {
                 ))}</ul>
               </section>}
               <div className={topoPhotos.length ? 'route-layout' : undefined}>
+                {topoPhotos.length > 0 && <SectorRoutes crag={crag} sector={sector} climb={climb} />}
                 {topos}
                 <div className="route-info">
                   {climb.start && <><h2>Start</h2><p>{climb.start}</p></>}
@@ -372,7 +324,7 @@ function App() {
               </label>
               <div className="filters">
                 <div className="types" aria-label="Climb type">
-                  {filters.map(label => <button key={label} type="button" aria-pressed={type === label}
+                  {types.map(label => <button key={label} type="button" aria-pressed={type === label}
                     onClick={() => { setType(label); setGrade(''); }}>{label}</button>)}
                 </div>
                 <select aria-label="Grade" value={grade} onChange={event => setGrade(event.target.value)}>
@@ -381,7 +333,7 @@ function App() {
                 </select>
               </div>
               <div className="result-heading">
-                <h2>{sector ? 'Climbs' : crag ? 'Sectors' : 'Crags'}</h2>
+                <h2>{sector || hasFilters ? 'Climbs' : crag ? 'Sectors' : 'Crags'}</h2>
                 <div className="result-count">
                   {hasFilters && <button type="button" onClick={resetFilters}>Clear filters</button>}
                   <span aria-live="polite">{plural(visibleCount, 'climb')}</span>
@@ -389,29 +341,30 @@ function App() {
               </div>
               {visibleCount === 0 && (hasFilters || (sector ? !sector.climbs.length : crag ? !crag.sectors.length : !crags.length)) ? (
                 <div className="empty"><p>{hasFilters ? 'No climbs match these filters.' : 'No climbs available here yet.'}</p></div>
-              ) : sector ? (
-                <div className="cards">{matchingClimbs(crag, sector).map(item => (
-                  <a className="card" key={item.id} href={linkTo(crag.id, sector.id, item.id)}>
+              ) : sector || hasFilters ? (
+                <div className="cards">{results.map(({ area, group, item }) => (
+                  <a className="card" key={linkTo(area.id, group.id, item.id)} href={linkTo(area.id, group.id, item.id)}>
                     <span className="grade">{item.grade}</span>
-                    <span><strong>{item.name}</strong><small>{item.type} · {item.lengthMetres ? `${item.lengthMetres} m` : item.feature}</small></span>
+                    <span><strong>{item.name}</strong><small>{sector
+                      ? [item.type, item.lengthMetres ? `${item.lengthMetres} m` : item.feature].filter(Boolean).join(' · ')
+                      : [!crag && area.name, group.name].filter(Boolean).join(' · ')}</small></span>
                     <span className="arrow" aria-hidden="true">›</span>
                   </a>
                 ))}</div>
               ) : crag ? (
-                <div className="cards">{crag.sectors.map(group => {
-                  const count = matchingClimbs(crag, group).length;
-                  return (count > 0 || !hasFilters) && <a className="card" key={group.id} href={linkTo(crag.id, group.id)}>
-                    <span className="crag-icon" aria-hidden="true">◈</span>
-                    <span><strong>{group.name}</strong><small>{plural(count, 'climb')}</small></span>
+                <div className="cards">{crag.sectors.map(group => (
+                  <a className="card" key={group.id} href={linkTo(crag.id, group.id)}>
+                    <AreaPhoto area={group} />
+                    <span><strong>{group.name}</strong><small>{plural(group.climbs.length, 'climb')}</small></span>
                     <span className="arrow" aria-hidden="true">›</span>
-                  </a>;
-                })}</div>
+                  </a>
+                ))}</div>
               ) : (
-                <div className="cards">{(hasFilters ? matchingCrags : crags).map(area => {
-                  const groups = area.sectors.map(group => matchingClimbs(area, group)).filter(items => items.length || !hasFilters);
+                <div className="cards crag-cards">{crags.map(area => {
+                  const groups = area.sectors;
                   return <a className="card" key={area.id} href={linkTo(area.id)}>
-                    <span className="crag-icon" aria-hidden="true">▲</span>
-                    <span><strong>{area.name}</strong><small>{plural(groups.length, 'sector')} · {plural(groups.flat().length, 'climb')}</small></span>
+                    <AreaPhoto area={area} />
+                    <span><strong>{area.name}</strong><small>{plural(groups.length, 'sector')} · {plural(groups.flatMap(group => group.climbs).length, 'climb')}</small></span>
                     <span className="arrow" aria-hidden="true">›</span>
                   </a>;
                 })}</div>
@@ -424,27 +377,23 @@ function App() {
             <div className="empty" role="alert"><p>The guide could not load.</p><button type="button" onClick={loadGuide}>Try again</button></div>
           ) : <p role="status">Loading guide…</p>}
         </aside>
-        <Suspense fallback={<section className="map" aria-label="Climbing overview map"><p className="map-status" role="status">Loading map…</p></section>}>
+        {mapOpened && <Suspense fallback={<section className="map" aria-label="Climbing overview map"><p className="map-status" role="status">Loading map…</p></section>}>
           <Terrain allCrags={crags} groups={mapGroups} crag={crag} sector={sector} climb={climb} rock={selectedRock}
             onHideMap={climb ? () => {
               if (window.matchMedia('(max-width: 720px)').matches) setMobileView('list');
               else setShowClimbMap(false);
             } : undefined}
-            onCrag={area => { location.hash = linkTo(area.id); }}
-            onSector={(group, area) => { location.hash = linkTo(area.id, group.id); }}
+            onCrag={area => navigate(area.id)}
+            onSector={(group, area) => navigate(area.id, group.id)}
             onRock={(item, group, area) => navigate(area.id, group.id, 'rock', item.id)}
-            onClimb={(item, group, area) => {
-              navigate(area.id, group.id, item.id);
-              window.scrollTo(0, 0);
-            }}
+            onClimb={(item, group, area) => navigate(area.id, group.id, item.id)}
             onSaveOutline={canEdit && crag && !climb ? saveOutline : undefined}
             onSaveLocation={canEdit && crag ? saveLocation : undefined} />
-        </Suspense>
-        {!climb && <div className="mobile-toggle">
-          <button type="button" onClick={() => setMobileView(mobileView === 'list' ? 'map' : 'list')}>
-            {mobileView === 'list' ? 'Show map' : 'Show guide'}
-          </button>
-        </div>}
+        </Suspense>}
+        {!climb && <nav className="mobile-toggle" aria-label="View">
+          <button type="button" aria-pressed={mobileView === 'list'} onClick={() => setMobileView('list')}>Guide</button>
+          <button type="button" aria-pressed={mobileView === 'map'} onClick={openMap}>Map</button>
+        </nav>}
       </main>
     </>
   );

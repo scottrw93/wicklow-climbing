@@ -4,9 +4,29 @@ import { mutedTopoOpacity, topoNumberPlacement } from './topoGeometry.js';
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue as a draft.';
 
+// Keep decoded neighbours available when a swipe crosses to a different face.
+const previews = new Map();
+export function warmPhotos(sources) {
+  if (navigator.connection?.saveData) return;
+  for (const src of sources) {
+    if (!src || previews.has(src)) continue;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = src;
+    previews.set(src, image);
+    image.decode().catch(() => { if (previews.get(src) === image) previews.delete(src); });
+  }
+  for (const src of previews.keys()) if (!sources.includes(src)) previews.delete(src);
+}
+
+function imageSize(image) {
+  if (!image?.naturalWidth) return null;
+  return { width: 900, height: Math.round(900 * image.naturalHeight / image.naturalWidth) };
+}
+
 function TopoCanvas({ size, lines }) {
   const canvas = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const context = canvas.current.getContext('2d');
     if (!context) return;
     const { width, height } = size;
@@ -76,15 +96,28 @@ function TopoViewer({ photo, size, lines, onClose }) {
   );
 }
 
-function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
+function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
-  const [size, setSize] = useState(null);
+  const [size, setSize] = useState(() => imageSize(previews.get(photo.src)));
   const [failed, setFailed] = useState(false);
-  const [showTopo, setShowTopo] = useState(!photo.topo?.hiddenByDefault);
+  const [visibility, setVisibility] = useState(null);
+  const showTopo = visibility?.photo === photo ? visibility.show : !photo.topo?.hiddenByDefault;
+  const setShowTopo = show => setVisibility({ photo, show });
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  // The image and canvas stay mounted across routes. Drawing state belongs
+  // to the individual entry, even when it shares its neighbour's photo.
+  const [owner, setOwner] = useState(entryKey);
+  if (owner !== entryKey) {
+    setOwner(entryKey);
+    setDraft(null);
+    setMessage('');
+    setExpanded(false);
+    setVisibility(null);
+    setFailed(false);
+  }
   const editing = draft !== null;
   const hasLines = Boolean(photo.topo?.points?.length || relatedLines.length);
   const points = draft ?? (showTopo ? photo.topo?.points : null);
@@ -140,12 +173,10 @@ function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber, relatedLines = []
       {failed ? <figcaption role="status">{navigator.onLine ? 'Photo unavailable.' : 'Photo unavailable offline. Save this crag in Downloads when connected.'}</figcaption> : (
         <>
           <div ref={frame} className={fitOnScreen ? 'photo-frame topo-fit-frame' : 'photo-frame'}
-            style={size && fitOnScreen ? { '--topo-aspect': size.width / size.height } : undefined}>
-            <img src={photo.src} alt={photo.alt} loading="lazy" draggable="false" onError={() => setFailed(true)}
+            style={size && fitOnScreen ? { '--topo-aspect': size.width / size.height, aspectRatio: size.width / size.height } : undefined}>
+            <img src={photo.src} alt={photo.alt} loading={fitOnScreen ? 'eager' : 'lazy'} draggable="false" onError={() => setFailed(true)}
               onLoad={event => {
-                const { naturalWidth, naturalHeight } = event.currentTarget;
-                const scale = 900 / naturalWidth;
-                setSize({ width: 900, height: Math.round(naturalHeight * scale) });
+                setSize(imageSize(event.currentTarget));
               }} />
             {size && <TopoCanvas size={size} lines={lines} />}
             {size && (isTopoPhoto(photo) || hasLines) && !editing && <button className="topo-photo-trigger" type="button"
@@ -181,8 +212,10 @@ function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber, relatedLines = []
   );
 }
 
-export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
-  const [selectedSrc, setSelectedSrc] = useState('');
+export default function ClimbPhotos({ entryKey, title, photos, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
+  const [choice, setChoice] = useState(null);
+  const selectedSrc = choice && choice.first === photos?.[0] ? choice.src : null;
+  const setSelectedSrc = src => setChoice({ first: photos[0], src });
   useLayoutEffect(() => {
     if (newlySavedPhoto) setSelectedSrc(newlySavedPhoto);
   }, [newlySavedPhoto]);
@@ -200,7 +233,7 @@ export default function ClimbPhotos({ title, photos, onSave, id, newlySavedPhoto
         </label>}
       </div>
       {newlySavedPhoto && <p role="status">{savedMessage}</p>}
-      {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} photo={photo}
+      {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} entryKey={entryKey} photo={photo}
         onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} relatedLines={sharedLines?.get(photo.src)} />)}
     </section>
   );

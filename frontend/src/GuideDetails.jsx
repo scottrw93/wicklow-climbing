@@ -19,11 +19,14 @@ export default function GuideDetails({ title, details = [] }) {
       <dl>
         {details.map(({ label, text, url }, index) => {
           const href = safeLink(url);
+          if (href && !text) return <div key={`${label}-${index}`}>
+            <dt><a href={href}>{label} ↗</a></dt>
+          </div>;
           return <div key={`${label}-${index}`}>
             <dt>{label}</dt>
             <dd>
               {text && <span>{text}</span>}
-              {href && <a href={href}>{text ? 'Open link' : label}</a>}
+              {href && <a href={href}>Open link</a>}
             </dd>
           </div>;
         })}
