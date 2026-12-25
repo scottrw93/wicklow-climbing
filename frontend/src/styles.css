@@ -106,7 +106,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .climb-photo figcaption { margin: 6px 0 10px; color: var(--muted); font-size: 12px; }
 .topo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .topo-actions button { padding: 6px 9px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 650; }
-.topo-actions button[aria-pressed=true] { color: white; background: #315444; }
 .topo-actions button:disabled { opacity: .55; }
 .climb-photo .topo-note, .topo-editor p { margin: 8px 0; font-size: 13px; }
 .topo-editor label { font-size: 13px; font-weight: 650; }

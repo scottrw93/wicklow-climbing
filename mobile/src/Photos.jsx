@@ -1,35 +1,35 @@
 import React, { useState } from 'react';
 import { Image as NativeImage, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import Svg, { G, Polyline, Text as SvgText } from 'react-native-svg';
-import { mutedTopoOpacity, topoLabels } from '../generated/topoGeometry.js';
+import Svg, { Circle, G, Line, Polyline, Text as SvgText } from 'react-native-svg';
+import { mutedTopoOpacity, topoLabels, topoStrokes, topoRed, topoHighlight } from '../generated/topoGeometry.js';
 import { bundledPhotos, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 
-function TopoLine({ points, muted, width, height }) {
-  const scaled = points.map(([x, y]) => [x * width, y * height]);
+function TopoOverlay({ lines, width, height }) {
   const unit = width / 300;
-  const line = scaled.map(point => point.join(',')).join(' ');
-  const dash = [6 * unit, 3 * unit];
+  const labels = topoLabels(lines, width, height);
   return (
-    <G opacity={muted ? mutedTopoOpacity : 1}>
-      {scaled.length > 1 && <>
-        <Polyline points={line} fill="none" stroke="#182523" strokeOpacity={0.7} strokeWidth={3 * unit}
-          strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-        <Polyline points={line} fill="none" stroke="#fffdf5" strokeWidth={1.5 * unit}
-          strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-      </>}
-    </G>
-  );
-}
-
-function TopoLabel({ routeNumber, muted, x, y, fontSize }) {
-  const label = { x, y, fontSize, textAnchor: 'middle', fontWeight: '700' };
-  return (
-    <G opacity={muted ? mutedTopoOpacity : 1}>
-      <SvgText {...label} stroke="#182523" strokeWidth={2 * fontSize / 11} strokeLinejoin="round">{String(routeNumber)}</SvgText>
-      <SvgText {...label} fill="#fffdf5">{String(routeNumber)}</SvgText>
-    </G>
+    <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${width} ${height}`}>
+      {lines.map(({ points, muted, selected }, index) => {
+        const path = points.map(([x, y]) => `${x * width},${y * height}`).join(' ');
+        return <G key={index} opacity={muted ? mutedTopoOpacity : 1}>
+          {topoStrokes(unit, selected).map(({ color, width, dash }, i) =>
+            <Polyline key={i} points={path} fill="none" stroke={color} strokeWidth={width}
+              strokeLinejoin="round" strokeDasharray={dash} />)}
+        </G>;
+      })}
+      {labels.map(({ x, y, startX, startY, muted }, i) =>
+        <Line key={i} x1={startX} y1={startY} x2={x} y2={y} stroke="#fff" strokeWidth={1.4 * unit}
+          opacity={muted ? mutedTopoOpacity : 1} />)}
+      {labels.map(({ x, y, radius, fontSize, routeNumber, muted, selected }, i) =>
+        <G key={i} opacity={muted ? mutedTopoOpacity : 1}>
+          <Circle cx={x} cy={y} r={radius} fill={topoRed} stroke={selected ? topoHighlight : '#fff'}
+            strokeWidth={(selected ? 2.7 : 1.1) * unit} />
+          <SvgText x={x} y={y + fontSize * 0.35} fontSize={fontSize} textAnchor="middle" fontWeight="700"
+            fill="#fff">{String(routeNumber)}</SvgText>
+        </G>)}
+    </Svg>
   );
 }
 
@@ -43,7 +43,7 @@ export function GuidePhoto({ photo, online, onOpen, routeNumber, relatedLines = 
   const source = useLocal ? fallback : { uri };
   const aspectRatio = size ? size.width / size.height : 1;
   const points = photo.topo?.points;
-  const lines = [...relatedLines, ...(points?.length ? [{ points, routeNumber }] : [])];
+  const lines = [...relatedLines, ...(points?.length ? [{ points, routeNumber, selected: true }] : [])];
   const Frame = onOpen ? Pressable : View;
   const frameAction = onOpen && {
     onPress: onOpen,
@@ -58,11 +58,7 @@ export function GuidePhoto({ photo, online, onOpen, routeNumber, relatedLines = 
           <Image source={source} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={onOpen ? undefined : photo.alt}
             onLoad={({ source }) => { if (source.width > 0 && source.height > 0) setSize(source); }}
             onError={() => { if (!useLocal && fallback) setUseLocal(true); else setFailed(true); }} />
-          {size && lines.length > 0 && <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%"
-            viewBox={`0 0 ${size.width} ${size.height}`}>
-            {lines.map((line, index) => <TopoLine key={index} {...line} width={size.width} height={size.height} />)}
-            {topoLabels(lines, size.width, size.height).map((label, index) => <TopoLabel key={index} {...label} />)}
-          </Svg>}
+          {size && lines.length > 0 && <TopoOverlay lines={lines} width={size.width} height={size.height} />}
         </Frame>
       ) : <Text style={ui.muted}>Photo unavailable.</Text>}
       {photo.caption && !onOpen && <Text style={ui.muted}>{photo.caption}</Text>}

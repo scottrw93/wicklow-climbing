@@ -1,4 +1,15 @@
-export const mutedTopoOpacity = 0.48;
+export const topoRed = '#d51e2e';
+export const topoHighlight = '#87fa41';
+export const mutedTopoOpacity = 0.65;
+
+// Canvas and native SVG draw the same three strokes, from outside in.
+export function topoStrokes(unit, selected) {
+  return [
+    { color: selected ? topoHighlight : '#34171899', width: (selected ? 4.5 : 2.6) * unit },
+    { color: '#ffffff', width: 1.85 * unit },
+    { color: topoRed, width: 1.85 * unit, dash: [3.7 * unit, 2.5 * unit] },
+  ];
+}
 
 export function sharedTopoLines(crag, selectedClimb) {
   const lines = new Map();
@@ -16,48 +27,33 @@ export function sharedTopoLines(crag, selectedClimb) {
   return lines;
 }
 
-function topoNumberPlacement([x, y], width, height, number) {
-  const unit = width / 300;
-  const fontSize = 11 * unit;
-  const halfWidth = String(number).length * fontSize * 0.35;
-  const margin = 2 * unit;
-  const below = y + fontSize + margin;
-
-  if (below <= height - margin) {
-    return { x: Math.max(halfWidth + margin, Math.min(x, width - halfWidth - margin)), y: below, fontSize };
-  }
-
-  const offset = halfWidth + 4 * unit;
-  const side = x + offset + halfWidth <= width - margin ? offset : -offset;
-  return { x: x + side, y: Math.min(y + fontSize / 3, height - margin), fontSize };
-}
-
-// Keep labels stable when the selected route is drawn last. Shared starts
-// need room for several numbers, without moving the underlying linework.
+// Lay out shared starts as a row in route order, independent of selection.
 export function topoLabels(lines, width, height) {
+  const unit = width / 300;
+  const radius = 6.4 * unit;
+  const margin = radius + 2.5 * unit;
+  const spacing = 2 * margin;
+  const groups = [];
   const labels = [];
   const numbered = lines.filter(line => line.routeNumber != null && line.points.length);
   numbered.sort((a, b) => String(a.routeNumber).localeCompare(String(b.routeNumber), 'en', { numeric: true }));
-  for (const { points, routeNumber, muted } of numbered) {
-    const [x, y] = points[0];
-    const label = topoNumberPlacement([x * width, y * height], width, height, routeNumber);
-    const radius = label.fontSize * (0.36 * String(routeNumber).length + 0.18);
-    const neighbors = labels.filter(other => Math.abs(other.y - label.y) < label.fontSize);
-    const candidates = [label.x];
-    for (const other of neighbors) {
-      const gap = radius + other.radius;
-      candidates.push(other.x + gap, other.x - gap);
-    }
-    // Keep numbers at a shared start in reading order when space permits.
-    const shared = neighbors.filter(other => Math.abs(other.start - label.x) < radius);
-    if (shared.length) {
-      label.y = shared[0].y;
-      candidates.unshift(Math.max(...shared.map(other => other.x + other.radius + radius)));
-    }
-    const start = label.x;
-    label.x = candidates.find(cx => cx >= radius && cx <= width - radius &&
-      neighbors.every(other => Math.abs(cx - other.x) + 0.01 >= radius + other.radius)) ?? label.x;
-    labels.push({ ...label, start, radius, routeNumber, muted });
+  for (const line of numbered) {
+    const [u, v] = line.points[0];
+    const x = u * width, y = v * height;
+    const group = groups.find(g => Math.hypot(g.x - x, g.y - y) < spacing);
+    if (group) group.lines.push(line);
+    else groups.push({ x, y, lines: [line] });
+  }
+  for (const group of groups) {
+    const span = (group.lines.length - 1) * spacing;
+    const left = Math.max(margin, Math.min(group.x - span / 2, width - margin - span));
+    const y = Math.min(group.y + margin, height - margin);
+    group.lines.forEach(({ points, routeNumber, muted, selected }, index) => {
+      const x = left + index * spacing;
+      const fontSize = (String(routeNumber).length > 1 ? 7.7 : 9.2) * unit;
+      labels.push({ x, y, radius, fontSize, routeNumber, muted, selected,
+        startX: points[0][0] * width, startY: points[0][1] * height });
+    });
   }
   return labels;
 }

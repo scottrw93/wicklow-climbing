@@ -1,8 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { mutedTopoOpacity, topoLabels } from './topoGeometry.js';
+import { mutedTopoOpacity, topoLabels, topoStrokes, topoRed, topoHighlight } from './topoGeometry.js';
 
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
-const savedMessage = 'Topo saved to the local catalogue as a draft.';
+const savedMessage = 'Topo saved to the local catalogue.';
 
 // Keep decoded neighbours available when a swipe crosses to a different face.
 const previews = new Map();
@@ -33,35 +33,46 @@ function TopoCanvas({ size, lines }) {
     context.clearRect(0, 0, width, height);
     const unit = width / 300;
     context.lineJoin = 'round';
-    context.lineCap = 'round';
-
-    for (const { points, muted } of lines) {
+    context.lineCap = 'butt';
+    const labels = topoLabels(lines, width, height);
+    for (const { points, muted, selected } of lines) {
+      if (points.length < 2) continue;
       context.globalAlpha = muted ? mutedTopoOpacity : 1;
-      const scaled = points.map(([x, y]) => [x * width, y * height]);
-
-      if (scaled.length > 1) {
-        context.beginPath();
-        context.moveTo(...scaled[0]);
-        for (const vertex of scaled.slice(1)) context.lineTo(...vertex);
-        context.setLineDash([6 * unit, 3 * unit]);
-        context.strokeStyle = '#182523b3';
-        context.lineWidth = 3 * unit;
+      context.beginPath();
+      points.forEach(([x, y], i) => {
+        if (i === 0) context.moveTo(x * width, y * height);
+        else context.lineTo(x * width, y * height);
+      });
+      for (const stroke of topoStrokes(unit, selected)) {
+        context.setLineDash(stroke.dash ?? []);
+        context.strokeStyle = stroke.color;
+        context.lineWidth = stroke.width;
         context.stroke();
-        context.strokeStyle = '#fffdf5';
-        context.lineWidth = 1.5 * unit;
-        context.stroke();
-        context.setLineDash([]);
       }
     }
-    for (const { x, y, fontSize, routeNumber, muted } of topoLabels(lines, width, height)) {
+    context.setLineDash([]);
+    for (const { x, y, startX, startY, muted } of labels) {
       context.globalAlpha = muted ? mutedTopoOpacity : 1;
-      context.font = `700 ${fontSize}px system-ui, sans-serif`;
+      context.beginPath();
+      context.moveTo(startX, startY);
+      context.lineTo(x, y);
+      context.strokeStyle = '#fff';
+      context.lineWidth = 1.4 * unit;
+      context.stroke();
+    }
+    for (const { x, y, radius, fontSize, routeNumber, muted, selected } of labels) {
+      context.globalAlpha = muted ? mutedTopoOpacity : 1;
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = topoRed;
+      context.fill();
+      context.lineWidth = (selected ? 2.7 : 1.1) * unit;
+      context.strokeStyle = selected ? topoHighlight : '#fff';
+      context.stroke();
+      context.font = `bold ${fontSize}px Arial, sans-serif`;
       context.textAlign = 'center';
-      context.lineWidth = 2 * unit;
-      context.strokeStyle = '#182523';
-      context.strokeText(String(routeNumber), x, y);
-      context.fillStyle = '#fffdf5';
-      context.fillText(String(routeNumber), x, y);
+      context.fillStyle = '#fff';
+      context.fillText(String(routeNumber), x, y + fontSize * 0.35);
     }
     context.globalAlpha = 1;
   }, [size, lines]);
@@ -100,9 +111,6 @@ export function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, 
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(() => imageSize(previews.get(photo.src)));
   const [failed, setFailed] = useState(false);
-  const [visibility, setVisibility] = useState(null);
-  const showTopo = visibility?.photo === photo ? visibility.show : !photo.topo?.hiddenByDefault;
-  const setShowTopo = show => setVisibility({ photo, show });
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -114,14 +122,13 @@ export function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, 
     setDraft(null);
     setMessage('');
     setExpanded(false);
-    setVisibility(null);
     setFailed(false);
   }
   const editing = draft !== null;
   const hasLines = Boolean(photo.topo?.points?.length || relatedLines.length);
-  const points = draft ?? (showTopo ? photo.topo?.points : null);
-  const lines = [...(showTopo ? relatedLines : []), ...(points?.length ? [{ points, routeNumber }] : [])];
-  const note = photo.topo?.note || (photo.topo?.draft ? 'Draft topo' : null);
+  const points = draft ?? photo.topo?.points;
+  const lines = [...relatedLines, ...(points?.length ? [{ points, routeNumber, selected: true }] : [])];
+  const note = photo.topo?.note;
 
   useLayoutEffect(() => {
     const preview = frame.current;
@@ -158,7 +165,6 @@ export function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, 
     try {
       await onSave(photo.src, draft);
       setDraft(null);
-      setShowTopo(true);
       setMessage(savedMessage);
     } catch (error) {
       setMessage(error.message || 'Could not save the topo. Try again.');
@@ -183,19 +189,17 @@ export function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, 
             {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
           </div>
           <figcaption>{photo.caption}</figcaption>
-          {size && <div className="topo-actions">
-            {hasLines && !editing && <button type="button" aria-pressed={showTopo}
-              onClick={() => setShowTopo(!showTopo)}>{showTopo ? 'Hide topo' : 'Show topo'}</button>}
-            {onSave && <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
+          {size && onSave && <div className="topo-actions">
+            <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
               {editing ? 'Close drawing' : 'Draw topo'}
-            </button>}
+            </button>
             {editing && <button type="button" disabled={saving || !draft.length}
               onClick={() => setDraft(draft.slice(0, -1))}>Undo point</button>}
-            {editing && onSave && <button type="button" disabled={saving || draft.length < 2} onClick={save}>
+            {editing && <button type="button" disabled={saving || draft.length < 2} onClick={save}>
               {saving ? 'Saving…' : 'Save topo'}
             </button>}
           </div>}
-          {showTopo && !editing && note && <p className="topo-note">{note}</p>}
+          {!editing && note && <p className="topo-note">{note}</p>}
           {editing && <div className="topo-editor">
             <p>Tap the start, then add points along the climb through to the finish.</p>
             {draft.length >= 2 && <label>Topo JSON
