@@ -88,7 +88,7 @@ function TopoCanvas({ size, lines }) {
   return <canvas ref={canvas} width={size.width} height={size.height} aria-hidden="true" />;
 }
 
-function topoActions(lines, size, onRoute, expand) {
+function topoActions(lines, size, onRoute, expand, onPreview) {
   const findRoute = onRoute && topoHitTest(lines, size.width, size.height);
   function routeAt(event) {
     if (!findRoute) return;
@@ -101,9 +101,11 @@ function topoActions(lines, size, onRoute, expand) {
     onPointerMove(event) {
       if (!findRoute || event.pointerType !== 'mouse') return;
       const line = routeAt(event);
+      onPreview?.(line?.climbId ?? null);
       event.currentTarget.style.cursor = line ? 'pointer' : '';
       event.currentTarget.title = line?.name ?? (expand ? 'Expand topo' : '');
     },
+    onPointerLeave() { onPreview?.(null); },
     onClick(event) {
       const line = event.detail ? routeAt(event) : undefined;
       if (line) onRoute(line);
@@ -138,7 +140,7 @@ function TopoViewer({ photo, size, lines, onRoute, onClose }) {
   );
 }
 
-export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
+export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(() => imageSize(previews.get(photo.src)));
@@ -159,6 +161,10 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, rout
   const editing = draft !== null;
   const isTopo = isTopoPhoto(photo, relatedLines);
   const lines = topoLines(relatedLines, draft ?? photo.topo?.points, routeNumber);
+  const displayLines = previewRoute && !editing
+    ? lines.map(line => ({ ...line, selected: line.climbId === previewRoute, muted: line.climbId !== previewRoute }))
+      .sort((a, b) => Number(a.selected) - Number(b.selected))
+    : lines;
   const note = photo.topo?.note;
 
   useLayoutEffect(() => {
@@ -214,9 +220,9 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, rout
               onLoad={event => {
                 setSize(imageSize(event.currentTarget));
               }} />
-            {size && <TopoCanvas size={size} lines={lines} />}
+            {size && <TopoCanvas size={size} lines={displayLines} />}
             {size && isTopo && !editing && <button className="topo-photo-trigger" type="button"
-              aria-label="Expand topo" title="Expand topo" {...topoActions(lines, size, onRoute, () => setExpanded(true))} />}
+              aria-label="Expand topo" title="Expand topo" {...topoActions(lines, size, onRoute, () => setExpanded(true), onPreview)} />}
             {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
           </div>
           {!isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
@@ -246,7 +252,7 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, rout
   );
 }
 
-export default function ClimbPhotos({ entryKey, title, photos, onRoute, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
+export default function ClimbPhotos({ entryKey, title, photos, onRoute, onPreview, previewRoute, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
   const [choice, setChoice] = useState(null);
   const selectedSrc = choice && choice.first === photos?.[0] ? choice.src : null;
   const setSelectedSrc = src => setChoice({ first: photos[0], src });
@@ -268,7 +274,7 @@ export default function ClimbPhotos({ entryKey, title, photos, onRoute, onSave, 
       </div>
       {newlySavedPhoto && <p role="status">{savedMessage}</p>}
       {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} entryKey={entryKey} photo={photo}
-        onRoute={onRoute} onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} relatedLines={sharedLines?.get(photo.src)} />)}
+        onRoute={onRoute} onPreview={onPreview} previewRoute={previewRoute} onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} relatedLines={sharedLines?.get(photo.src)} />)}
     </section>
   );
 }

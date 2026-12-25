@@ -49,6 +49,7 @@ The public site saves the guide text, coordinates and app files automatically.
 Downloads add local photos and topos by crag. Updates refresh saved crags when
 their photos change. External links and the basemap need a connection. Device
 storage can be cleared, so check the downloads before travelling.
+Use the left and right arrow keys or swipe across a sector topo to switch photos. Swipe left for the next photo and right for the previous one.
 Swipe left on a climb for the next climb and right for the previous one.
 Swiping right from a sector’s first climb returns to that sector.
 
@@ -66,7 +67,7 @@ Open the climb, sector or crag you want to place. On a phone, select **Show map*
 
 Click or tap the map to place the pin, or enter latitude and longitude in decimal degrees. Select **Save location** to write the coordinates to `backend/data/wicklow.json` or your configured `GUIDE_FILE`. The editor uses the local `TOPO_EDIT` setting.
 
-Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. An individual pin inside or within 12 m of a mapped rock in the sector snaps to the nearest outline edge on the map. The saved coordinates keep the position you entered. Clicking the pin opens the climb and lists other climbs matched to that rock. Routes with only a shared sector position, such as the Luggala North Gully routes, show the location’s precision in the climb details. Saving a new pin replaces the shared position for that climb.
+Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. An individual pin inside or within 12 m of a mapped rock in the sector snaps to the nearest outline edge on the map. The saved coordinates keep the position you entered. Clicking the pin opens the climb and lists other climbs matched to that rock. When no climbs have individual coordinates, the sector pin stays visible at high zoom. Use the numbered topo to locate each start.
 
 ### Draw map outlines
 

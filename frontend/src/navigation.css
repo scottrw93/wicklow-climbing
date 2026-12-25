@@ -94,7 +94,6 @@ body:has(.picker[open]) { overflow: hidden; }
 .sector-switch button[aria-pressed=true] { color: #19342b; background: #f6f7ed; }
 .sector-page #entry-topo .photo-section-heading h2 { display: none; }
 .sector-page #entry-topo .photo-section-heading { justify-content: center; }
-.sector-page #entry-topo .topo-image-selection { margin-bottom: 10px; }
 .sector-page #entry-topo .photo-frame img { width: 100%; }
 .sector-page #entry-topo .climb-photo { margin: 0; }
 .sector-page #entry-topo figcaption { text-align: center; }
@@ -110,10 +109,9 @@ body:has(.picker[open]) { overflow: hidden; }
   .sector-page .map { position: relative; height: 100%; min-height: 0; }
   .sector-topo { min-width: 0; overflow: auto; padding: 0 16px 12px; }
   .sector-topo .climb-photos { margin: 0; }
-  .sector-topo:has(select) { --selector-height: 43px; }
   .sector-topo:has(.topo-actions) { --actions-height: 42px; }
   .sector-topo .topo-fit-frame {
-    width: min(100%, calc((100dvh - 154px - var(--selector-height, 0px) - var(--actions-height, 0px)) * var(--topo-aspect, 1)));
+    width: min(100%, calc((100dvh - 154px - var(--actions-height, 0px)) * var(--topo-aspect, 1)));
     min-width: min(220px, 100%); margin-inline: auto;
   }
   .sector-page .sidebar { padding-top: 15px; }
@@ -122,7 +120,49 @@ body:has(.picker[open]) { overflow: hidden; }
   .guide-nav .sector-switch button { padding: 8px 15px; }
   .sector-page #entry-topo { margin: 0 -16px 15px; }
   .sector-page #entry-topo .topo-fit-frame { width: 100%; border-radius: 0; }
-  .sector-page #entry-topo .topo-image-selection { max-width: calc(100% - 32px); }
-  .sector-page #entry-topo .topo-image-selection select { max-width: 60vw; }
   .sector-page #entry-topo .topo-editor { margin: 12px 16px; }
+}
+
+.sector-tools, .face-picker, .face-picker button { display: flex; align-items: center; }
+.sector-tools { justify-content: space-between; gap: 12px; margin: 10px 16px; }
+.sector-tools .sector-switch { margin: 0; }
+.face-picker { min-width: 0; gap: 8px; overflow-x: auto; }
+.face-picker button {
+  flex: 1 0 auto; justify-content: flex-start; gap: 10px; text-align: left;
+  border-radius: 9px; border: 1px solid #ccd3c7; padding: 4px 14px 4px 4px;
+  background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 700;
+}
+.face-picker button[aria-pressed=true] { border-color: #315444; box-shadow: inset 0 0 0 1px #315444; background: #e2ecda; }
+.face-picker button:focus-visible { outline-offset: -3px; }
+.face-picker img { width: 48px; height: 40px; border-radius: 5px; object-fit: cover; }
+.face-picker small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.sector-page .cards { gap: 0; }
+.card.sector-climb {
+  grid-template-columns: 24px minmax(0, 1fr) auto auto; min-height: 46px; padding: 7px 4px;
+  gap: 9px; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+}
+.sector-climb strong { margin: 0; }
+.sector-climb .grade { min-width: 48px; height: 28px; white-space: nowrap; }
+.route-index {
+  display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%;
+  font-size: 12px; font-weight: 750; color: white; background: #c51e2b;
+}
+.sector-climb[data-other-face] .route-index { color: #a71a27; background: transparent; border: 1px solid #d38888; }
+.sector-climb:is(:hover, :focus-visible, [data-preview]) { background: #e2ecda; }
+.sector-climb[data-preview] .route-index { box-shadow: 0 0 0 2px #87fa41; }
+.sector-page .types { margin-bottom: 10px; }
+.sector-page .result-heading { border-top: 0; padding: 6px 0 8px; }
+@media (min-width: 721px) {
+  .sector-page .entry-heading h1 { font-size: 36px; margin: 8px 0; }
+  .sector-page .intro { font-size: 14px; line-height: 1.4; max-width: none; margin-bottom: 12px; }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  .sector-tools { gap: 6px; margin-inline: 8px; }
+  .sector-tools .sector-switch button { padding: 10px; }
+  .face-picker img { display: none; }
+  .face-picker button { padding: 6px 9px; }
+}
+@media (max-width: 720px) {
+  .face-picker { margin: 0 0 10px; }
+  .face-picker button { padding-right: 6px; }
 }

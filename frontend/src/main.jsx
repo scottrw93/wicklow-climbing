@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ClimbPhotos from './ClimbPhotos.jsx';
 import PhotoGallery from './PhotoGallery.jsx';
@@ -7,7 +7,7 @@ import GuideEntryEditor from './GuideEntryEditor.jsx';
 import { climbNumber, guideNotes, rockForClimb } from './climbMarkers.js';
 import { entryPhotos, isTopoPhoto, sharedTopoLines } from './topoGeometry.js';
 import OfflineGuide from './OfflineGuide.jsx';
-import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useGuidePosition } from './GuideNavigation.jsx';
+import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useArrowNavigation, useGuidePosition, useSwipe } from './GuideNavigation.jsx';
 import './styles.css';
 import './navigation.css';
 
@@ -50,6 +50,22 @@ function AreaPhoto({ area }) {
   </span>;
 }
 
+function FacePicker({ photos, current, sharedLines, choose }) {
+  return <div className="face-picker" role="group" aria-label="Topo image">
+    {photos.map((photo, index) => {
+      const numbers = (sharedLines.get(photo.src) ?? []).map(line => line.routeNumber)
+        .filter(Number.isInteger).sort((a, b) => a - b);
+      const consecutive = numbers.length > 1 && numbers.at(-1) - numbers[0] === numbers.length - 1;
+      const range = consecutive ? `${numbers[0]}–${numbers.at(-1)}` : numbers.join(', ');
+      const label = photo.caption?.split(', ').at(-1) || photo.alt || `View ${index + 1}`;
+      return <button key={photo.src} type="button" aria-pressed={current === photo} onClick={() => choose(photo.src)}>
+        <img src={photo.src} alt="" />
+        <span>{label[0].toUpperCase() + label.slice(1)}{range && <small>Routes {range}</small>}</span>
+      </button>;
+    })}
+  </div>;
+}
+
 function App() {
   const [guide, setGuide] = useState(null);
   const [status, setStatus] = useState('loading');
@@ -66,6 +82,8 @@ function App() {
   }, []);
   const [picker, setPicker] = useState(false);
   const [guideView, setGuideView] = useState('list');
+  const [faceSrc, setFaceSrc] = useState(null);
+  const [previewRoute, setPreviewRoute] = useState(null);
   const [sectorView, setSectorView] = useState(readSectorView);
 
   function chooseSectorView(view) {
@@ -118,6 +136,7 @@ function App() {
   useEffect(() => {
     const updateSelection = () => {
       const next = readSelection();
+      setPreviewRoute(null);
       setSelection(next);
       setGuideView('list');
       setNewTopo(null);
@@ -212,7 +231,10 @@ function App() {
     const result = await saveGuideEdit('/api/topos', { ...entryReference, photoSrc, points });
     updateEntry(entry => ({ ...entry, photos: (entry.photos ?? []).map(photo => photo.src === photoSrc ? { ...photo, topo: result } : photo) }),
       entryIds, selectedRock?.id);
-    if (photo && !isTopoPhoto(photo)) setNewTopo({ path: selectionPath, photoSrc });
+    if (photo && !isTopoPhoto(photo)) {
+      if (sector && !climb && !selectedRock) setFaceSrc(photoSrc);
+      setNewTopo({ path: selectionPath, photoSrc });
+    }
   }
 
   async function saveOutline(shape) {
@@ -241,6 +263,38 @@ function App() {
   const sectorPage = Boolean(sector && !climb && !selectedRock && topoPhotos.length);
   const mobileView = sectorPage ? (sectorView === 'map' ? 'map' : 'list') : guideView;
   useGuidePosition(selectionPath, mobileView, detailEntry?.name, status === 'ready');
+  // Returning from a climb should bring back its side of a multi-photo sector.
+  useEffect(() => {
+    if (!climb) return;
+    const face = sector.photos?.find(photo => climb.photos?.some(item => item.src === photo.src));
+    if (face) setFaceSrc(face.src);
+  }, [sector, climb]);
+  const showTopo = sectorPage && mobileView === 'list';
+  const face = topoPhotos.find(photo => photo.src === faceSrc) ?? topoPhotos[0];
+  const faceLines = sharedLines.get(face?.src) ?? [];
+  const visibleRoutes = new Set(faceLines.map(line => line.climbId));
+  const multipleFaces = showTopo && topoPhotos.length > 1;
+  const faceIndex = multipleFaces ? topoPhotos.indexOf(face) : -1;
+  const previousFace = topoPhotos[faceIndex - 1]?.src;
+  const nextFace = multipleFaces ? topoPhotos[faceIndex + 1]?.src : undefined;
+  const chooseFace = useCallback(src => {
+    setPreviewRoute(null);
+    setFaceSrc(src);
+  }, []);
+  useArrowNavigation(previousFace, nextFace, chooseFace);
+  useSwipe('#entry-topo', !desktop && previousFace, !desktop && nextFace, chooseFace);
+  const facePicker = multipleFaces && <FacePicker photos={topoPhotos}
+    current={face} sharedLines={sharedLines} choose={chooseFace} />;
+  // Keep the list stationary beneath a mouse. On phones show this side first.
+  const listedRoutes = multipleFaces && !desktop
+    ? [...results].sort((a, b) => Number(visibleRoutes.has(b.item.id)) - Number(visibleRoutes.has(a.item.id)))
+    : results;
+  function previewClimb(item) {
+    if (!showTopo || document.querySelector('#entry-topo .topo-editor')) return;
+    const match = topoPhotos.find(photo => sharedLines.get(photo.src)?.some(line => line.climbId === item.id));
+    if (match) setFaceSrc(match.src);
+    setPreviewRoute(match ? item.id : null);
+  }
   const switchInHeader = sectorPage && !desktop && mobileView === 'list';
   const viewSwitch = !climb && (sectorPage || !desktop) && <nav className={desktop || switchInHeader ? 'sector-switch' : 'mobile-toggle'}
     aria-label={sectorPage ? 'Sector view' : 'View'}>
@@ -250,7 +304,8 @@ function App() {
   const onSaveTopo = canEdit ? saveTopo : undefined;
   const topos = <ClimbPhotos entryKey={selectionPath} id="entry-topo" title="Topo"
     onRoute={sectorPage || climb ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
-    photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
+    previewRoute={showTopo ? previewRoute : null} onPreview={showTopo ? setPreviewRoute : undefined}
+    photos={sectorPage ? [face] : topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={sectorPage || Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = detailEntry && <PhotoGallery key={selectionPath} name={detailEntry.name}
     photos={gallery} editable={editable} onSave={onSaveTopo} />;
@@ -291,7 +346,7 @@ function App() {
             {climb && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-mobile"
               onClick={openMap}>Show map</button>}
           </div>
-          {sectorPage && !desktop && topos}
+          {sectorPage && !desktop && <>{facePicker}{topos}</>}
           {!climb && <p className="intro">{detailEntry?.description
             || (selectedRock ? `Boulder in ${sector.name}.` : sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
 
@@ -359,11 +414,25 @@ function App() {
               {visibleCount === 0 && (hasFilters || (sector ? !sector.climbs.length : crag ? !crag.sectors.length : !crags.length)) ? (
                 <div className="empty"><p>{hasFilters ? 'No climbs match these filters.' : 'No climbs available here yet.'}</p></div>
               ) : sector || hasFilters ? (
-                <div className="cards">{results.map(({ area, group, item }) => {
+                <div className="cards">{listedRoutes.map(({ area, group, item }) => {
                   const href = linkTo(area.id, group.id, item.id);
+                  if (sectorPage) {
+                    return <a key={href} href={href} className="card sector-climb"
+                      data-preview={showTopo && previewRoute === item.id || undefined}
+                      data-other-face={multipleFaces && !visibleRoutes.has(item.id) || undefined}
+                      onPointerEnter={event => { if (event.pointerType === 'mouse') previewClimb(item); }}
+                      onPointerLeave={() => setPreviewRoute(null)}
+                      onFocus={event => { if (event.target.matches(':focus-visible')) previewClimb(item); }}
+                      onBlur={() => setPreviewRoute(null)}>
+                      <span className="route-index">{item.topoNumber ?? '–'}</span>
+                      <strong>{item.name}</strong>
+                      <small>{item.lengthMetres && `${item.lengthMetres} m`}</small>
+                      <span className="grade">{item.grade}</span>
+                    </a>;
+                  }
                   return <a className="card" key={href} href={href}>
                     <span className="grade">{item.grade}</span>
-                    <span><strong>{sectorPage && item.topoNumber != null && `${item.topoNumber}. `}{item.name}</strong><small>{sector
+                    <span><strong>{item.name}</strong><small>{sector
                       ? [item.type, item.lengthMetres ? `${item.lengthMetres} m` : item.feature].filter(Boolean).join(' · ')
                       : [!crag && area.name, group.name].filter(Boolean).join(' · ')}</small></span>
                     <span className="arrow" aria-hidden="true">›</span>
@@ -396,7 +465,9 @@ function App() {
           ) : <p role="status">Loading guide…</p>}
         </aside>
         <div className="visual-panel">
-          {!switchInHeader && viewSwitch}
+          {desktop && facePicker
+            ? <div className="sector-tools">{facePicker}{viewSwitch}</div>
+            : !switchInHeader && viewSwitch}
           {desktop && sectorPage && <div className="sector-topo" hidden={mobileView === 'map'}>{topos}</div>}
           {(desktop || mapOpened || mobileView === 'map') && <Suspense fallback={<section className="map" aria-label="Climbing overview map"><p className="map-status" role="status">Loading map…</p></section>}>
             <Terrain allCrags={crags} groups={mapGroups} crag={crag} sector={sector} climb={climb} rock={selectedRock}

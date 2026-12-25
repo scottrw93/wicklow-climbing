@@ -95,36 +95,31 @@ export function GuidePicker({ crags, selected, close, choose }) {
   </dialog>;
 }
 
-export function ClimbNavigation({ crag, sector, climb, openPicker }) {
-  const routes = crag.sectors.flatMap(group => group.climbs.map(item => ({
-    item, group, href: linkTo(crag.id, group.id, item.id),
-  })));
-  const index = routes.findIndex(route => route.item === climb);
-  const previous = routes[index - 1];
-  const next = routes[index + 1];
-  const left = previous?.href;
-  const right = next?.href;
-  const back = previous?.group === sector ? left : linkTo(crag.id, sector.id);
+function navigateHash(href) {
+  location.hash = href;
+}
 
+export function useArrowNavigation(left, right, navigate) {
   useEffect(() => {
-    warmPhotos([previous?.item, climb, next?.item].map(item => item?.photos?.[0]?.src));
-  }, [previous?.item, climb, next?.item]);
-
-  useEffect(() => {
+    if (!left && !right) return;
     function keydown(event) {
       if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const destination = event.key === 'ArrowLeft' ? left : event.key === 'ArrowRight' ? right : null;
       if (!destination || event.target.closest?.('input, select, textarea, [contenteditable], .map-viewport')) return;
       if (document.querySelector('dialog[open], .guide-entry-editor, .topo-editor, .map-toolbar [aria-expanded="true"]')) return;
       event.preventDefault();
-      location.hash = destination;
+      navigate(destination);
     }
     document.addEventListener('keydown', keydown);
     return () => document.removeEventListener('keydown', keydown);
-  }, [left, right]);
+  }, [left, right, navigate]);
+}
 
+export function useSwipe(selector, back, right, navigate) {
   useEffect(() => {
-    const sidebar = document.querySelector('.sidebar');
+    if (!back && !right) return;
+    const target = document.querySelector(selector);
+    if (!target) return;
     let start;
     function cancel() { start = null; }
     function begin(event) {
@@ -149,19 +144,38 @@ export function ClimbNavigation({ crag, sector, climb, openPicker }) {
       const destination = dx > 0 ? back : right;
       if (!destination || Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
       if (event.cancelable) event.preventDefault();
-      location.hash = destination;
+      navigate(destination);
     }
-    sidebar.addEventListener('touchstart', begin, { passive: true });
-    sidebar.addEventListener('touchmove', move, { passive: true });
-    sidebar.addEventListener('touchcancel', cancel);
-    sidebar.addEventListener('touchend', finish, { passive: false });
+    target.addEventListener('touchstart', begin, { passive: true });
+    target.addEventListener('touchmove', move, { passive: true });
+    target.addEventListener('touchcancel', cancel);
+    target.addEventListener('touchend', finish, { passive: false });
     return () => {
-      sidebar.removeEventListener('touchstart', begin);
-      sidebar.removeEventListener('touchmove', move);
-      sidebar.removeEventListener('touchcancel', cancel);
-      sidebar.removeEventListener('touchend', finish);
+      target.removeEventListener('touchstart', begin);
+      target.removeEventListener('touchmove', move);
+      target.removeEventListener('touchcancel', cancel);
+      target.removeEventListener('touchend', finish);
     };
-  }, [back, right]);
+  }, [selector, back, right, navigate]);
+}
+
+export function ClimbNavigation({ crag, sector, climb, openPicker }) {
+  const routes = crag.sectors.flatMap(group => group.climbs.map(item => ({
+    item, group, href: linkTo(crag.id, group.id, item.id),
+  })));
+  const index = routes.findIndex(route => route.item === climb);
+  const previous = routes[index - 1];
+  const next = routes[index + 1];
+  const left = previous?.href;
+  const right = next?.href;
+  const back = previous?.group === sector ? left : linkTo(crag.id, sector.id);
+
+  useEffect(() => {
+    warmPhotos([previous?.item, climb, next?.item].map(item => item?.photos?.[0]?.src));
+  }, [previous?.item, climb, next?.item]);
+
+  useArrowNavigation(left, right, navigateHash);
+  useSwipe('.sidebar', back, right, navigateHash);
 
   function step(route, direction, arrow, key) {
     if (!route) return <span aria-disabled="true">{arrow}</span>;
