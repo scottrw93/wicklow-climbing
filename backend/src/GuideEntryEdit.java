@@ -11,7 +11,7 @@ import java.util.Set;
 final class GuideEntryEdit {
     private static final Set<String> COMMON_FIELDS = Set.of("name", "description", "details", "photos");
     private static final Set<String> CLIMB_FIELDS = Set.of(
-        "grade", "gradeSystem", "type", "feature", "start", "line", "lengthMetres", "topoNumber", "source", "locationNote");
+        "grade", "gradeSystem", "type", "feature", "start", "line", "lengthMetres", "topoNumber", "locationNote");
 
     private GuideEntryEdit() {}
 
@@ -27,7 +27,6 @@ final class GuideEntryEdit {
                 case "name", "grade", "gradeSystem", "feature" -> new JsonPrimitive(text(value, key, 100, true));
                 case "description", "start", "line", "locationNote" -> new JsonPrimitive(text(value, key, 6000, false));
                 case "type" -> discipline(value);
-                case "source" -> new JsonPrimitive(link(value, "Climb reference", false));
                 case "lengthMetres", "topoNumber" -> positiveNumber(value, key);
                 case "details" -> details(value);
                 case "photos" -> photos(value, entry.getAsJsonArray("photos"));

@@ -3,49 +3,21 @@
   "name": "Wicklow",
   "country": "Ireland",
   "isDemo": false,
-  "details": [
-    {
-      "label": "UKClimbing crags within 40 km",
-      "text": "",
-      "url": "https://www.ukclimbing.com/logbook/crags/?distance=40&location=53.007,%20-6.362"
-    },
-    {
-      "label": "Ireland climbing guide on The Topo",
-      "text": "",
-      "url": "https://thetopo.com/countries/ireland"
-    }
-  ],
   "crags": [
     {
       "id": "luggala",
       "name": "Luggala",
-      "description": "Granite cliffs above the western shore of Lough Tay. The Main Face and South Buttress have traditional routes, and the North Gully has the sport routes from the supplied guide.",
+      "description": "Granite cliffs rise above the western shore of Lough Tay. North Gully has five steep sport routes. The Main Face and South Buttress also offer traditional climbing on slabs, walls and overhangs. This guide currently covers North Gully only.",
       "latitude": 53.1083056,
       "longitude": -6.2754721,
       "details": [
         {
           "label": "Access",
-          "text": "Luggala is a private working estate with no public right of way. The guide describes limited tolerated access and asks climbers to stay away from the house, beach and lake, avoid large or noisy groups, and check for closures before travelling.",
-          "url": "https://www.luggalaestate.com/access"
+          "text": "Luggala is a private working estate with no public right of way. Access is limited and may be withdrawn. Check for temporary closures before travelling. Stay away from the house, beach and lake, and avoid large or noisy groups."
         },
         {
-          "label": "Estate closure updates",
-          "text": "The guide directs visitors to the estate’s Instagram for temporary closure notices.",
-          "url": "https://www.instagram.com/luggala_estate/"
-        },
-        {
-          "label": "Crag layout and approach context",
-          "text": "The cliffs are divided by gullies and terraces. Conifer Terrace sits between the traditional routes on the Main Face and South Buttress. The wiki describes the plateau approach from the Military Road; check the estate’s current access information before visiting.",
-          "url": "https://wiki.climbing.ie/index.php?title=Luggala"
-        },
-        {
-          "label": "Traditional climbing",
-          "text": "The wiki describes varied slab, wall and overhang climbing. Many routes wander between features, making route-finding and rope management important."
-        },
-        {
-          "label": "Traditional topo source",
-          "text": "The September 2014 revised topos are a selection of routes published by the Irish Mountaineering Club.",
-          "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
+          "label": "Layout and approach",
+          "text": "Gullies and terraces divide the cliffs. Conifer Terrace lies between the Main Face and South Buttress. The plateau approach starts on the Military Road. Check current access restrictions before visiting."
         }
       ],
       "sectors": [
@@ -57,12 +29,11 @@
           "details": [
             {
               "label": "Access",
-              "text": "Check current restrictions and follow estate instructions before visiting.",
-              "url": "https://www.luggalaestate.com/access"
+              "text": "Check current restrictions and follow estate instructions before visiting."
             },
             {
               "label": "Approach",
-              "text": "From the trailhead on Old Military Road, allow about 25 minutes to reach the summit and another 15 minutes on a smaller trail to the left down to the top of the gully. Parts of the walk are boggy. The guide reports break-ins at the trailhead car park and mentions exposed roadside lay-bys as alternatives."
+              "text": "From the trailhead on Old Military Road, allow about 25 minutes to reach the summit. Follow the smaller trail to the left for another 15 minutes down to the top of the gully. Parts of the walk are boggy. Break-ins have been reported at the trailhead car park. Alternative roadside lay-bys are exposed."
             },
             {
               "label": "Trailhead parking",
@@ -76,47 +47,38 @@
             },
             {
               "label": "Climbing and belays",
-              "text": "Steep, powerful climbing on mountain granite. The guide describes this as a serious venue for experienced climbers. The gully and belay stances can be slippery. A bolt and fixed rope assist movement, and loose gear can slide down the gully."
+              "text": "Steep, powerful climbing on mountain granite makes this a serious venue for experienced climbers. The gully and belay stances can be slippery. A bolt and fixed rope assist movement. Loose gear can slide down the gully."
             },
             {
               "label": "Gear",
-              "text": "The guide lists a 50 m rope and 12 quickdraws for all five routes, a clipstick as essential, and a rope tarp as useful."
+              "text": "Gear for all five routes includes a 50 m rope and 12 quickdraws. A clipstick is essential. A rope tarp is useful."
             },
             {
               "label": "First two routes",
-              "text": "The opposite side of the gully is close beneath the overhang. The guide stresses clipping all draws and taking care when cleaning the routes to avoid swinging into the opposite wall. Leave the fixed draw in place."
+              "text": "The opposite wall is close beneath the overhang. Clip every draw and take care when cleaning the routes to avoid swinging into the wall. Leave the fixed draw in place."
             },
             {
               "label": "Fixed hardware",
-              "text": "The guide records 12 mm stainless expansion bolts installed between August and November 2026. It notes that some hangers may loosen as bolts settle and that a 19 mm spanner is on the fixed line. It asks climbers to report damaged or suspect hardware."
+              "text": "The 12 mm stainless expansion bolts were installed between August and November 2026. Some hangers may loosen as the bolts settle. A 19 mm spanner was left on the fixed line. Report damaged or suspect hardware."
             },
             {
               "label": "Conditions",
-              "text": "Wind or cooler weather helps with midges. The author found the rock quick to dry, but had yet to confirm how it behaves after sustained rain."
+              "text": "Wind or cooler weather helps with midges. The rock can dry quickly, but drying times after sustained rain are uncertain."
             },
             {
               "label": "Development",
-              "text": "The guide says the sport routes were developed in consultation with previous Luggala developers under the 2026 Mountaineering Ireland bolting guidelines. The routes are grouped in the North Gully, apart from the established trad lines. The guide asks climbers to contact the developer before adding bolts."
+              "text": "In 2026, the sport routes were developed in consultation with earlier Luggala developers. They are grouped in the North Gully, away from the established trad lines. Contact the developer before adding bolts."
             },
             {
               "label": "Development contact",
               "text": "Conor McGovern · 087 310 2959 · realconor@gmail.com"
-            },
-            {
-              "label": "Source",
-              "text": "Luggala Sport by Conor McGovern, November 2026. Route descriptions, topo and sector photos adapted from the supplied guide."
-            },
-            {
-              "label": "Original numbered topo",
-              "text": "",
-              "url": "/photos/luggala/north-gully-topo.webp"
             }
           ],
           "photos": [
             {
               "src": "/photos/luggala/north-gully-clean.webp",
               "alt": "Rock face at North Gully, Luggala",
-              "caption": "North Gully rock face from Luggala Sport by Conor McGovern, retouched to remove the printed annotations"
+              "caption": "North Gully rock face"
             },
             {
               "src": "/photos/luggala/north-gully-overview.webp",
@@ -145,7 +107,7 @@
               "lengthMetres": 18,
               "topoNumber": 1,
               "start": "Shared start with The Selfish Giant.",
-              "line": "Follow The Selfish Giant through its first three bolts, then break left and climb independently upwards. The supplied guide calls for extending the draws on the shared section.",
+              "line": "Follow The Selfish Giant through its first three bolts, then break left and climb independently upwards. Extend the draws on the shared section.",
               "photos": [
                 {
                   "src": "/photos/luggala/north-gully-clean.webp",
@@ -232,7 +194,7 @@
               "feature": "North Gully granite",
               "lengthMetres": 25,
               "topoNumber": 3,
-              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. The guide specifies using the fixed rope and clipping the low belay bolt.",
+              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. Use the fixed rope and clip the low belay bolt.",
               "line": "Begin with Heavyweight and climb to the stance beneath the roof. Leave the shared line to traverse the roof lip, then climb the wall above it to reach the ramp.",
               "photos": [
                 {
@@ -282,7 +244,7 @@
               "feature": "North Gully granite",
               "lengthMetres": 25,
               "topoNumber": 4,
-              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. The guide specifies using the fixed rope and clipping the low belay bolt.",
+              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. Use the fixed rope and clip the low belay bolt.",
               "line": "Climb past the opening bolts to a stance beneath the roof. The crux gains the left-trending ramp. Hand-traverse the ramp and climb the first groove above it to the chains.",
               "photos": [
                 {
@@ -332,8 +294,8 @@
               "feature": "North Gully granite",
               "lengthMetres": 25,
               "topoNumber": 5,
-              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. The guide specifies using the fixed rope and clipping the low belay bolt.",
-              "line": "Follow Heavyweight up to the left-trending ramp. Continue straight above it to gain the arête and follow that to the top. The guide notes that the moves can be reach-dependent.",
+              "start": "Shared start with Sour Patch, Heavyweight and Count Dooku, about 50 m farther down the gully. Use the fixed rope and clip the low belay bolt.",
+              "line": "Follow Heavyweight up to the left-trending ramp. Continue straight above it to gain the arête and follow that to the top. The moves can be reach-dependent.",
               "photos": [
                 {
                   "src": "/photos/luggala/north-gully-clean.webp",
@@ -397,834 +359,6 @@
               ]
             ]
           }
-        },
-        {
-          "id": "main-face",
-          "name": "Main Face",
-          "description": "Steep granite on the left wing of the Main Face, around the Great Roof.",
-          "details": [
-            {
-              "label": "Approach context",
-              "text": "The routes in this selection are reached from the right-hand end of Conifer Terrace. Some start on the terrace and others begin on higher slabs."
-            },
-            {
-              "label": "Crag layout",
-              "text": "The Main Face lies between the South and Conifer buttresses and North Gully."
-            },
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face"
-            }
-          ],
-          "photos": [
-            {
-              "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-              "alt": "Annotated climbing topo of Luggala Main Face",
-              "caption": "Main Face · Irish Mountaineering Club, September 2014",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "claidheamh-solais",
-              "name": "Claidheamh Solais",
-              "grade": "VS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 62,
-              "topoNumber": 141,
-              "start": "Start on Conifer Terrace below the Great Roof, roughly 35 m right of the Scots pine.",
-              "line": "P1 · 33 m. Follow the heather-filled gullies and slabs diagonally left, stopping above the overlaps on the right.\n\nP2 · 13 m. Follow the ledge system right round the arête to a belay on the rock shelf.\n\nP3 · 16 m. Climb the delicate slab, go left under the Great Roof into the short groove, then make the exposed rightward crux traverse into the finishing groove.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "T. Hand and J. McKenzie, 1 May 1971."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "The wiki gives 4b for the final pitch."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Claidheamh Solais · Route 141 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "along-the-edge",
-              "name": "Along the Edge",
-              "grade": "VS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 40,
-              "topoNumber": 142,
-              "start": "Scramble up from Conifer Terrace to the foot of the cracked gully just left of the steep slabs.",
-              "line": "Follow the cracked gully for about 10 m to a ledge below the overlap. Move left to the V-groove, then step out onto the narrow slab bordering the main slab. Continue to the easier break, then follow the quartz-veined slabs below the projecting overhangs.\n\nA 4a alternative stays on the ledge under the overlap, then gains the upper slab by a groove.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons, 28 June 1992."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "4b (one pitch)."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Along the Edge · Route 142 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "heritage-assassins",
-              "name": "Heritage Assassins",
-              "grade": "HVS 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 54,
-              "topoNumber": 148,
-              "start": "Start at the foot of the narrow slab above a shattered block on Conifer Terrace, about 15 m left of Spearhead.",
-              "line": "P1 · 16 m. Climb the steep slab left of the crack and continue to the Clingon overlap. The crack and right side of the upper slab offer an easier first pitch at 4a/b.\n\nP2 · 23 m. Pass the Clingon overlap and a second overlap to its right. Follow the cracks slightly left to a belay below the Great Roof.\n\nP3 · 15 m. Move left under the roof and finish by Clingon or Claidheamh Solais.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and M. McSherry, 27 June 1992."
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5b, 4c, 4b."
-                },
-                {
-                  "label": "Topo correction",
-                  "text": "The IMC revision identifies this line as Heritage Assassins, route 148. It corrects the printed guide’s Pathfinder label on this line."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Heritage Assassins · Route 148 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "clingon",
-              "name": "Clingon",
-              "grade": "VS 4c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 50,
-              "topoNumber": 149,
-              "start": "Share Spearhead’s start and first pitch from Conifer Terrace.",
-              "line": "P1 · 13 m. Follow Spearhead to the stance at the cracked block.\n\nP2 · 20 m. Move up left to the crux overlap, then work up and right. Move back left into the groove and follow it to the ledge shared with Claidheamh Solais.\n\nP3 · 17 m. Take the flaky crack to the roof, then go left into the Claidheamh Solais groove. Continue up the chimney above and exit right near the top.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "C. Rice and P. Redmond, 9 October 1971."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 4c, 4b."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Clingon · Route 149 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "pentax",
-              "name": "Pentax",
-              "grade": "VS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 50,
-              "topoNumber": 150,
-              "start": "Share Spearhead’s start and first pitch.",
-              "line": "P1 · 13 m. Share the first pitch of Spearhead to the cracked block.\n\nP2 · 25 m. Step right to the Spearhead ledge, then climb the short wall. Pass above the Clingon groove and take the corner and flaky groove on the right. Traverse left beneath the roof to belay.\n\nP3 · 12 m. Take the groove and traverse right to finish with Claidheamh Solais.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "S. R. Young and D. Ó Murchú, 1 September 1973."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 4b, 4b."
-                },
-                {
-                  "label": "Topo spelling",
-                  "text": "The IMC legend labels route 150 “Pentaxs”. The wiki calls it Pentax."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Pentax · Route 150 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "spearhead",
-              "name": "Spearhead",
-              "grade": "HVS 5a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 62,
-              "topoNumber": 151,
-              "start": "From Conifer Terrace, start in a short corner below an overlap directly beneath the Great Roof.",
-              "line": "P1 · 13 m. Climb the slab on the left, then move right to the flake crack. Follow the slab to the cracked block stance.\n\nP2 · 21 m. Step right onto a tilted ledge and follow the diagonal fault to the foot of a steep corner.\n\nP3 · 10 m. Climb the corner and traverse right to the stance below the Great Roof.\n\nP4 · 18 m. Hand-traverse out right, turn the arête and make the awkward step onto easier finishing slabs.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. H. Deacon, V. Stephenson and F. Winder, 10 August 1959."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 4b, 4a, 5a."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Spearhead · Route 151 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "razorback",
-              "name": "Razorback",
-              "grade": "E4 6b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 53,
-              "topoNumber": 153,
-              "start": "Start near the right end of Conifer Terrace below the crux groove of The Gannets.",
-              "line": "P1 · 35 m. Climb right to the thin crack and the foot of The Gannets’ crux corner. Follow the break left to the undercut overlap, pull over at its left end, and return right to the big corner. Climb it to a stance below the right side of the Great Roof.\n\nP2 · 18 m. Take Spearhead’s final traverse and arête to the finishing slabs.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and C. Sheridan, May 1988."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "6b, 5a."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "Razorback · Route 153 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "the-gannets",
-              "name": "The Gannets",
-              "grade": "E3 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Granite around the Great Roof",
-              "lengthMetres": 85,
-              "topoNumber": 154,
-              "start": "Start on the grassy ramp at the right end of Conifer Terrace, below and to the right of Spearhead.",
-              "line": "P1 · 25 m. Use the slab on the left to regain the corner and continue to the sloping ledge.\n\nP2 · 25 m. Drop to the ramp and cross left to the slab and thin crack. Climb right to the greenish corner, turn the nose, and climb the steep groove to the horizontal break. Step right at the arête into the final groove of the pitch.\n\nP3 · 35 m. Pull up the detached block into the groove and overhanging corner. Swing out right onto the upper slabs.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "C. Rice and P. Redmond, 18 April 1971, with three points of aid."
-                },
-                {
-                  "label": "First free ascent",
-                  "text": "K. Murphy and C. Torrans, 21 May 1984."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "4b, 5c, 5a."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_Main_Face",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-main-face-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala Main Face",
-                  "caption": "The Gannets · Route 154 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "south-buttress-left",
-          "name": "South Buttress Left",
-          "description": "Steep slabs and overlapping walls below Conifer Terrace on the left side of the South Buttress.",
-          "details": [
-            {
-              "label": "Crag layout",
-              "text": "The wiki identifies this end of the buttress as its steeper, cleaner section. Terrace Corner is a landmark above the left end."
-            },
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)"
-            }
-          ],
-          "photos": [
-            {
-              "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-              "alt": "Annotated climbing topo of Luggala South Buttress Left",
-              "caption": "South Buttress Left · Irish Mountaineering Club, September 2014",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "peregrine",
-              "name": "Peregrine",
-              "grade": "E2 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "South Buttress slabs and walls",
-              "lengthMetres": 30,
-              "topoNumber": 113,
-              "start": "Start below the slanting groove, just left of the holly corner below Terrace Corner.",
-              "line": "Follow the slanting groove left to the first ledge, or gain it by the easier slab farther left. Climb to the ledge below the quartz streaks, turn the nose leftwards and tackle the steep hanging corner.\n\nThe wiki also records a direct start about 10 m left, joining the same upper corner at the same overall grade.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "C. Rice and D. Milnes, June 1972, with five points of aid."
-                },
-                {
-                  "label": "First free ascent",
-                  "text": "S. Windrim, 28 August 1977."
-                },
-                {
-                  "label": "Direct start",
-                  "text": "T. Burke and D. O’Sullivan, June 1984."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5c (one pitch)."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Left",
-                  "caption": "Peregrine · Route 113 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "warrior",
-              "name": "Warrior",
-              "grade": "HVS 5a/5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "South Buttress slabs and walls",
-              "lengthMetres": 50,
-              "topoNumber": 114,
-              "start": "Start in the short corner with holly trees immediately right of Peregrine.",
-              "line": "P1 · 30 m. Gain the slab above the opening corner, then follow the overhanging crack into the chimney. Step right at the top to the corner groove.\n\nP2 · 20 m. Enter the groove, break left onto the slab and follow its thin crack to the hanging block at the overlap. Finish on the slab to the right.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "K. Higgs and D. Windrim, 14 September 1975."
-                },
-                {
-                  "label": "Upper pitch added",
-                  "text": "K. Higgs and D. Windrim, 1976."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5a, 5a/b."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Left",
-                  "caption": "Warrior · Route 114 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "ivanhoe",
-              "name": "Ivanhoe",
-              "grade": "VS 4c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "South Buttress slabs and walls",
-              "lengthMetres": 65,
-              "topoNumber": 115,
-              "start": "Start at the thin curving crack below the grassy ledge, downhill and right of Warrior.",
-              "line": "P1 · 40 m. Follow the thin crack to the grass ledge, then take the left ramp past the bulge. Cross right on the slab to the next ramp. Traverse the steep wall rightwards at the crux, then turn back left to the groove and flake belay.\n\nP2 · 25 m. Follow the crack above the flakes, step right onto the ledge and finish up the slabs to Conifer Terrace.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "T. Ryan and K. Higgs, 15 September 1979."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "4c, 3c."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Left",
-                  "caption": "Ivanhoe · Route 115 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "stepenwolf",
-              "name": "Stepenwolf",
-              "grade": "E1 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "South Buttress slabs and walls",
-              "lengthMetres": 70,
-              "topoNumber": 117,
-              "start": "Start below the undercut slab that trends left, to the left of Muskrat Ramble.",
-              "line": "P1 · 25 m. Gain the slab and use the spike to reach a foot ledge. Go left through the bulge to the ramp and follow it to the tree.\n\nP2 · 25 m. Use the flake crack and wall to reach the hanging block. Balance onto the slab and take the overhang on flakes before continuing to the cracked blocks.\n\nP3 · 20 m. Climb the blocks to the heather ledge, then take the cracked slab on the right to Conifer Terrace.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "K. Higgs, S. Windrim and P. Ewen, 16 April 1977."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5b, 5b, 3c."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Left",
-                  "caption": "Stepenwolf · Route 117 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "muskrat-ramble",
-              "name": "Muskrat Ramble",
-              "grade": "HVS 5a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "South Buttress slabs and walls",
-              "lengthMetres": 75,
-              "topoNumber": 119,
-              "start": "Start at the slab right of Stepenwolf and immediately left of Thriller’s overhanging corner.",
-              "line": "P1 · 27 m. Follow the slab diagonally left into the short corner and upper groove. Cross the grassy ledge leftwards to the oak.\n\nP2 · 25 m. Climb the corner behind the oak and take the rising ramp right. Turn back slightly left through the groove past the holly to the crevasse.\n\nP3 · 23 m. Traverse left below the overlap, then follow the clean slanting groove to Conifer Terrace.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. McKenzie and D. Blake, 24 August 1975."
-                },
-                {
-                  "label": "Top pitch added",
-                  "text": "K. Higgs and T. Ryan, 19 September 1979."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "4b, 5a, 4b in the wiki."
-                },
-                {
-                  "label": "Grade discrepancy",
-                  "text": "The 2014 IMC legend prints 5c for pitch two. The Irish Climbing Wiki lists 5a, the value used here."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-left-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Left",
-                  "caption": "Muskrat Ramble · Route 119 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "south-buttress-right",
-          "name": "South Buttress Right",
-          "description": "The Pine Tree Buttress slabs at the right side of the South Buttress, below Conifer Terrace.",
-          "details": [
-            {
-              "label": "Crag layout",
-              "text": "The Scots pine on Conifer Terrace and the holly tree lower on the buttress are marked landmarks on the 2014 topo."
-            },
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)"
-            }
-          ],
-          "photos": [
-            {
-              "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-right-web.jpg",
-              "alt": "Annotated climbing topo of Luggala South Buttress Right",
-              "caption": "South Buttress Right · Irish Mountaineering Club, September 2014",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "left-side-climb",
-              "name": "Left Side Climb",
-              "grade": "VS 4c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Pine Tree Buttress granite",
-              "lengthMetres": 90,
-              "topoNumber": 133,
-              "start": "The original start shares the first two pitches of Pine Tree Buttress to the holly tree.",
-              "line": "P1 · 30 m. Follow the first two pitches of Pine Tree Buttress to the holly.\n\nP2 · 20 m. Take the narrow slab under the overhanging wall, then traverse left using the flakes to reach the tree belay.\n\nP3 · 15 m. Climb the groove past its crux to the grassy ledge, then continue to the recess.\n\nP4. Finish with the Taktix slab or the Pine Tree Buttress overlap.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "P. Kenny and F. Winder, 1956."
-                },
-                {
-                  "label": "Pitch 3 variation",
-                  "text": "S. Rothery and C. McCormack, 1956."
-                },
-                {
-                  "label": "Direct start credit",
-                  "text": "A. Latham and R. Dean, 2 April 1976."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 4a, 4c, 3c."
-                },
-                {
-                  "label": "Direct start",
-                  "text": "The topo marks the approach to Left Side Climb Direct near the old wall. The wiki gives the separate start HVS 5b on its first pitch; it joins the original route at the holly-tree belay."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-right-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Right",
-                  "caption": "Left Side Climb · Route 133 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "pine-tree-buttress",
-              "name": "Pine Tree Buttress",
-              "grade": "S 4a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Pine Tree Buttress granite",
-              "lengthMetres": 87,
-              "topoNumber": 135,
-              "start": "Start below the small slab right of the boundary wall and hanging holly tree.",
-              "line": "P1 · 12 m. Follow the slab left into the chimney beside the detached flake and belay at the ledge.\n\nP2 · 18 m. Round the corner to the scoop and follow the wide crack and its easier continuation to the holly.\n\nP3 · 9 m. Move right over the short steep wall to the crest and belay by the flake.\n\nP4 · 35 m. Take the exposed slab on the left edge, then move right onto the main slab. Pass the bulge to a heather ledge and continue to the recess.\n\nP5 · 13 m. Climb diagonally left past the flake and pass the overlap on its right-hand crack to reach Conifer Terrace.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lynam and P. Crean, 26 March 1949."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 3c, 3c, 4a, 4a."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-right-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Right",
-                  "caption": "Pine Tree Buttress · Route 135 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "lonesome-pine",
-              "name": "Lonesome Pine",
-              "grade": "E1 5b/c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Pine Tree Buttress granite",
-              "lengthMetres": 83,
-              "topoNumber": 136,
-              "start": "Start as for Pine Tree Buttress, below the slab right of the boundary wall.",
-              "line": "P1. Follow the narrow slab bordering the Pine Tree Buttress chimney to the ledge, then take the centre of the slab to broken rock and a short wall.\n\nP2. Climb the main slab left of the Taktix crack, pass the left side of the overlap and continue straight to the heather ledge and crack belay.\n\nP3. Head towards the Scots pine and finish via the steep chimney used by Crean’s Crawl.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and J. Ó Reilly, 8 September 1991."
-                },
-                {
-                  "label": "Link-up",
-                  "text": "The wiki grades the long second pitch HVS 5a when the difficult opening pitch is bypassed."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5b/c, 5a, 4a."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-right-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Right",
-                  "caption": "Lonesome Pine · Route 136 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            },
-            {
-              "id": "taktix",
-              "name": "Taktix",
-              "grade": "HS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "feature": "Pine Tree Buttress granite",
-              "lengthMetres": 92,
-              "topoNumber": 137,
-              "start": "Start on Pine Tree Buttress, then take the short wide crack right of its first belay.",
-              "line": "P1 · 23 m. Follow Pine Tree Buttress to its first belay, then take the wide crack to the grassy ledge and step onto the slab to gain the ledge above.\n\nP2 · 15 m. Follow the thin crack to the overlap and traverse left to a shared flake belay.\n\nP3 · 25 m. Take the slab edge, pass the overlap to the left and follow the shallow groove to the recess.\n\nP4 · 29 m. Climb briefly in the corner, then take the right slab and traverse left above it to finish on Conifer Terrace.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. Ó Murchú, J. Butler and L. Wootton, 16 April 1972."
-                },
-                {
-                  "label": "Independent finish added",
-                  "text": "G. Galligan and J. Duignan, 11 April 2010."
-                },
-                {
-                  "label": "Wiki route rating",
-                  "text": "★★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "3c, 4b, 4a, 4a."
-                },
-                {
-                  "label": "Length discrepancy",
-                  "text": "The 2014 IMC legend gives 80 m. The Irish Climbing Wiki lists 92 m and describes the independent final pitch. The wiki length is used here."
-                },
-                {
-                  "label": "2014 topo",
-                  "text": "",
-                  "url": "https://www.irishmountaineeringclub.org/luggala-revised-topo-selected-climbs-sept-2014/"
-                }
-              ],
-              "source": "https://wiki.climbing.ie/index.php?title=Luggala_South_Buttress_(Creag_Fasra)",
-              "photos": [
-                {
-                  "src": "/photos/luggala/imc-2014/luggala-topo-south-buttress-right-web.jpg",
-                  "alt": "Annotated climbing topo of Luggala South Buttress Right",
-                  "caption": "Taktix · Route 137 on the IMC topo",
-                  "isTopo": true
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "photos": [
-        {
-          "src": "/photos/luggala/imc-2014/luggala-topo-main-face-south-buttress-web.jpg",
-          "alt": "Overview topo of the Main Face and both sides of the South Buttress",
-          "caption": "Main Face and South Buttress overview · Irish Mountaineering Club, September 2014",
-          "isTopo": true
-        },
-        {
-          "src": "/photos/luggala/imc-2014/luggala-topo-main-face-south-buttress-right-web.jpg",
-          "alt": "Combined topo of the Main Face and the right side of the South Buttress",
-          "caption": "Main Face and South Buttress Right · Irish Mountaineering Club, September 2014",
-          "isTopo": true
         }
       ]
     },
@@ -1236,18 +370,12 @@
       "longitude": -6.298098,
       "details": [
         {
-          "label": "Irish Climbing Wiki",
-          "text": "Source for the crag pin, topo images, grades and route descriptions.",
-          "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
-        },
-        {
           "label": "Crag layout",
           "text": "The Main Buttress has west, south and east faces. The Denizens of Old slab sits west of the main buttress above the floodplain."
         },
         {
-          "label": "Approach context",
-          "text": "The wiki describes approaches from three directions. The southern and western approaches rely on an Inchavore River crossing, and the older southern ford has changed. Check current access and river conditions before choosing an approach.",
-          "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
+          "label": "Approach",
+          "text": "There are three approaches. Both the southern and western approaches cross the Inchavore River. The old southern ford has changed. Check current access and river conditions before choosing an approach."
         },
         {
           "label": "Climbing style",
@@ -1259,34 +387,18 @@
           "id": "main-buttress-west",
           "name": "Main Buttress West Face",
           "description": "Steep granite, with grooves and cracks rising through the left and right sections of the west face.",
-          "details": [
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
-            },
-            {
-              "label": "Topo source · Main Buttress west face, left side",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=File:G_page_203_Lough_Dan.jpg"
-            },
-            {
-              "label": "Topo source · Main Buttress west face, right side",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=File:G_page_206_Lough_Dan.jpg"
-            }
-          ],
+          "details": [],
           "photos": [
             {
               "src": "/photos/lough-dan/main-buttress-west-left.jpg",
               "alt": "Annotated topo of Lough Dan, Main Buttress west face, left side",
-              "caption": "Main Buttress west face, left side · Irish Climbing Wiki",
+              "caption": "Main Buttress west face, left side",
               "isTopo": true
             },
             {
               "src": "/photos/lough-dan/main-buttress-west-right.jpg",
               "alt": "Annotated topo of Lough Dan, Main Buttress west face, right side",
-              "caption": "Main Buttress west face, right side · Irish Climbing Wiki",
+              "caption": "Main Buttress west face, right side",
               "isTopo": true
             }
           ],
@@ -1302,12 +414,11 @@
               "topoNumber": 1,
               "start": "Start below the broken groove about 5 m right of the holly.",
               "line": "Climb the broken groove until you can break right onto the slab below the tree. Pass the tree and continue towards the corner, then take the overhanging wall on the right to finish.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/hat-trick-clean.webp",
                   "alt": "Rock face at the start of Chuckling Pig, Lough Dan",
-                  "caption": "Chuckling Pig · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Chuckling Pig",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1349,12 +460,11 @@
               "topoNumber": 2,
               "start": "Start below the overhanging groove to the right of the slanting ramp.",
               "line": "Take the left-slanting ramp just far enough to swing into the hanging groove. Follow the groove directly. Its continuous overhang makes this short line strenuous.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/hat-trick-clean.webp",
                   "alt": "Rock face at the start of The Circus Animals’ Desertion, Lough Dan",
-                  "caption": "The Circus Animals’ Desertion · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "The Circus Animals’ Desertion",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1392,7 +502,7 @@
                   "text": "C. Ó Cofaigh and J. Lyons, 2 September 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1408,12 +518,11 @@
               "topoNumber": 3,
               "start": "Share the start of The Circus Animals’ Desertion.",
               "line": "Follow The Circus Animals’ Desertion to the bulge. Leave the shared groove on the right and climb the overhanging crack to reach the easier upper rock.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/hat-trick-clean.webp",
                   "alt": "Rock face at the start of Exiles, Lough Dan",
-                  "caption": "Exiles · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Exiles",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1455,7 +564,7 @@
                   "text": "H. Hebblethwaite, summer 1994."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1471,12 +580,11 @@
               "topoNumber": 4,
               "start": "Start on the left side of the slab just right of The Circus Animals’ Desertion.",
               "line": "Start on the left of the slab, where a large crack is visible near its right edge. Traverse across the slab to gain the arête, then follow the slab above, moving left around the heather patch before finishing on better holds.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/hat-trick-clean.webp",
                   "alt": "Rock face at the start of Hat Trick, Lough Dan",
-                  "caption": "Hat Trick · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Hat Trick",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1526,12 +634,11 @@
               "topoNumber": 5,
               "start": "Start below the block-filled overhanging gully left of Little Oak Crack.",
               "line": "The route takes the flake crack through the bulging granite wall left of Little Oak Crack. From the gully with jammed blocks, traverse right along the diagonal crack to a rest at its junction with the crack running up and left. Layback the upper crack through the bulge to the larger finishing holds.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
                   "alt": "Rock face at the start of Excitable Boy, Lough Dan",
-                  "caption": "Excitable Boy · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Excitable Boy",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1561,11 +668,7 @@
                   "text": "D. O’Sullivan and J. Dugdale, 22 August 1990."
                 },
                 {
-                  "label": "Ascent date note",
-                  "text": "22 August 1990 is the date supplied for this guide. The Irish Climbing Wiki lists the same climbers on 26 August 1990."
-                },
-                {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1581,12 +684,11 @@
               "topoNumber": 6,
               "start": "Start beneath the undercut crack with a small tree on the left side of the white wall.",
               "line": "Pull into the undercut crack and gain the niche. Climb past the smaller overhang and tree, using the rest to the left before taking the crack on the right to finish.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
                   "alt": "Rock face at the start of Little Oak Crack, Lough Dan",
-                  "caption": "Little Oak Crack · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Little Oak Crack",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1624,7 +726,7 @@
                   "text": "J. Lyons and D. Wall, 6 August 1989, first recorded ascent. Earlier climbers are uncertain."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1640,12 +742,11 @@
               "topoNumber": 7,
               "start": "Share the lower crack of Little Oak Crack.",
               "line": "Follow Little Oak Crack through the lower section. Continue directly through the steep upper bulge right of the normal finishing crack.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
                   "alt": "Rock face at the start of Little Oak Direct, Lough Dan",
-                  "caption": "Little Oak Direct · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Little Oak Direct",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1687,7 +788,7 @@
                   "text": "R. Browner, summer 1996."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1703,12 +804,11 @@
               "topoNumber": 8,
               "start": "Start below the white wall, just left of the cave and a few metres right of Little Oak Crack.",
               "line": "Climb the white wall to the broad flat hold. Move right to the flake, then step back left into the hanging groove. Finish up the groove to the tree on the right.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
                   "alt": "Rock face at the start of Surfs Up, Lough Dan",
-                  "caption": "Surfs Up · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Surfs Up",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1742,7 +842,7 @@
                   "text": "D. O’Sullivan and H. Hebblethwaite, 26 August 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★★"
                 }
               ]
@@ -1755,23 +855,12 @@
           "id": "main-buttress-south",
           "name": "Main Buttress South Face",
           "description": "The steep south-facing wall, with short cracks, grooves and arêtes.",
-          "details": [
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
-            },
-            {
-              "label": "Topo source · Main Buttress south face",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=File:G_page_208_Lough_Dan.jpg"
-            }
-          ],
+          "details": [],
           "photos": [
             {
               "src": "/photos/lough-dan/main-buttress-south.jpg",
               "alt": "Annotated topo of Lough Dan, Main Buttress south face",
-              "caption": "Main Buttress south face · Irish Climbing Wiki",
+              "caption": "Main Buttress south face",
               "isTopo": true
             }
           ],
@@ -1787,12 +876,11 @@
               "topoNumber": 9,
               "start": "Start from the top of the large block below the hanging groove on the south face.",
               "line": "Set off from the large block and move left onto the exposed arête. Pull into the hanging groove above and follow it, on easier ground, to the holly-tree stance.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-south-clean.webp",
                   "alt": "Rock face at Squall on Lough Dan’s Main Buttress South Face",
-                  "caption": "Squall · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Squall",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1818,7 +906,7 @@
                 {
                   "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
                   "alt": "Alternate view of the rock face at Squall, Lough Dan",
-                  "caption": "Squall · Alternate view · Irish Climbing Wiki photo retouched to remove the printed markings"
+                  "caption": "Squall · Alternate view"
                 }
               ],
               "details": [
@@ -1827,7 +915,7 @@
                   "text": "T. Burke and J. Stark, 26 August 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★"
                 }
               ]
@@ -1843,12 +931,11 @@
               "topoNumber": 10,
               "start": "Share Squall’s start on the large block.",
               "line": "Start as for Squall above the large block. Gain the hanging groove directly and follow the arête above it to the finish.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-south-clean.webp",
                   "alt": "Rock face at Jet Stream on Lough Dan’s Main Buttress South Face",
-                  "caption": "Jet Stream · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Jet Stream",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1890,7 +977,7 @@
                   "text": "J. Price and H. Hebblethwaite, 1985."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★"
                 }
               ]
@@ -1906,12 +993,11 @@
               "topoNumber": 11,
               "start": "Start on the block ledge about 2 m right of Squall, below the zig-zag finger crack.",
               "line": "Follow the zig-zag finger crack, trending slightly left to the sloping ledge and better holds. Link the short cracks above to reach the arête and holly tree.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-south-clean.webp",
                   "alt": "Rock face at Lightning Crack on Lough Dan’s Main Buttress South Face",
-                  "caption": "Lightning Crack · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Lightning Crack",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -1953,7 +1039,7 @@
                   "text": "H. Hebblethwaite and J. Price, 1985."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -1968,13 +1054,12 @@
               "lengthMetres": 18,
               "topoNumber": 12,
               "start": "Share the start of Lightning Crack.",
-              "line": "Follow Lightning Crack to the jug a couple of metres up, then move right and climb to the rest in the dark break shared with Storm Cloud. Traverse right to a sidepull and gain the overhanging groove. Follow the crux groove into the steep upper finish. The wiki records a finish at the tree and a direct slab option.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
+              "line": "Follow Lightning Crack to the jug a couple of metres up, then move right and climb to the rest in the dark break shared with Storm Cloud. Traverse right to a sidepull and gain the overhanging groove. Follow the crux groove into the steep upper finish. Finish at the tree or climb the slab directly.",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-south-clean.webp",
                   "alt": "Rock face at Archaos on Lough Dan’s Main Buttress South Face",
-                  "caption": "Archaos · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Archaos",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2016,7 +1101,7 @@
                   "text": "D. O’Sullivan and J. Dugdale, 31 August 1990, recorded as a redpoint."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★★"
                 }
               ]
@@ -2032,12 +1117,11 @@
               "topoNumber": 13,
               "start": "Start a few metres right of Lightning Crack at the diagonal flake system.",
               "line": "Follow the flake fault diagonally left to the horizontal undercut shared with Archaos. Pass the small bulge and take the wide crack leaning left, finishing just right of Lightning Crack at the holly tree.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-south-clean.webp",
                   "alt": "Rock face at Storm Cloud on Lough Dan’s Main Buttress South Face",
-                  "caption": "Storm Cloud · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Storm Cloud",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2067,7 +1151,7 @@
                   "text": "T. Burke, 27 August 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -2080,23 +1164,12 @@
           "id": "main-buttress-east",
           "name": "Main Buttress East Face",
           "description": "The more slabby east face, where several routes cross or branch from the same features.",
-          "details": [
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
-            },
-            {
-              "label": "Topo source · Main Buttress east face",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=File:G_page_210_Lough_Dan.jpg"
-            }
-          ],
+          "details": [],
           "photos": [
             {
               "src": "/photos/lough-dan/main-buttress-east.jpg",
               "alt": "Annotated topo of Lough Dan, Main Buttress east face",
-              "caption": "Main Buttress east face · Irish Climbing Wiki",
+              "caption": "Main Buttress east face",
               "isTopo": true
             }
           ],
@@ -2112,12 +1185,11 @@
               "topoNumber": 14,
               "start": "Start on the grassy patch at the lowest point of the east face.",
               "line": "Climb the middle of the east face to the horizontal crack around 5 m up. Traverse right with a slight rise to the white streak above the turf ledge, then continue to the hidden stance. Follow the rightward crack before taking the upper wall directly.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-east-clean.webp",
                   "alt": "Rock face at Sidewinder on Lough Dan’s Main Buttress East Face",
-                  "caption": "Sidewinder · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Sidewinder",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2155,7 +1227,7 @@
                   "text": "D. O’Sullivan and J. Armstrong, October 1984."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -2171,12 +1243,11 @@
               "topoNumber": 15,
               "start": "Share Sidewinder’s start and follow it to the horizontal break.",
               "line": "From the shared horizontal break, move diagonally right to the turf ledge and its white streak. Climb the streak straight to the undercut joint below the arête. Traverse right to the hidden ledge, then climb the crack and flake and bear left to the arête.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-east-clean.webp",
                   "alt": "Rock face at Deception on Lough Dan’s Main Buttress East Face",
-                  "caption": "Deception · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Deception",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2210,7 +1281,7 @@
                   "text": "D. O’Sullivan and J. Armstrong, October 1984."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★★"
                 }
               ]
@@ -2226,12 +1297,11 @@
               "topoNumber": 16,
               "start": "Follow Sidewinder from its start to the horizontal crack.",
               "line": "P1 · 20 m. Follow Sidewinder to the horizontal break and climb straight to the undercut joints. Step left onto the arête and follow it to a belay.\n\nP2 · 15 m. Continue to the top near the right edge of the slab.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-east-clean.webp",
                   "alt": "Rock face at Duplicity on Lough Dan’s Main Buttress East Face",
-                  "caption": "Duplicity · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Duplicity",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2269,7 +1339,7 @@
                   "text": "T. Burke and J. Lyons, 26 August 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★"
                 },
                 {
@@ -2289,12 +1359,11 @@
               "topoNumber": 17,
               "start": "Start at the short corner immediately right of Sidewinder.",
               "line": "P1 · 20 m. Move up and a little right to the peaty ledge, then go left through the bulge on thin holds. Return right to the white streak and take the arête to the belay.\n\nP2 · 15 m. Climb the right edge of the slab to the top.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/main-buttress-east-clean.webp",
                   "alt": "Rock face at Tomahawk on Lough Dan’s Main Buttress East Face",
-                  "caption": "Tomahawk · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Tomahawk",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -2332,7 +1401,7 @@
                   "text": "J. Lyons and C. Ó Cofaigh, 2 September 1990."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★"
                 },
                 {
@@ -2349,23 +1418,12 @@
           "id": "denizens-of-old-slab",
           "name": "Denizens of Old Slab",
           "description": "A triangular slab behind the farmstead ruins, west of the Main Buttress.",
-          "details": [
-            {
-              "label": "Irish Climbing Wiki",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=Lough_Dan"
-            },
-            {
-              "label": "Topo source · Denizens of Old slab",
-              "text": "",
-              "url": "https://wiki.climbing.ie/index.php?title=File:G_page_212_Denizens.jpg"
-            }
-          ],
+          "details": [],
           "photos": [
             {
               "src": "/photos/lough-dan/denizens-of-old-clean.webp",
               "alt": "Rock face at Denizens of Old Slab, Lough Dan",
-              "caption": "Denizens of Old Slab · Irish Climbing Wiki photo retouched to remove the printed markings",
+              "caption": "Denizens of Old Slab",
               "isTopo": true
             }
           ],
@@ -2381,12 +1439,11 @@
               "topoNumber": 18,
               "start": "Start below the right-rising diagonal crack on the left of the slab.",
               "line": "Use the diagonal crack that rises right across the slab to the horizontal break. Either follow the crack leading left from the break, or finish straight up the upper slab.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Dragonfly, Lough Dan",
-                  "caption": "Dragonfly · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Dragonfly",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2428,13 +1485,12 @@
               "lengthMetres": 15,
               "topoNumber": 19,
               "start": "Start below the quartz edge on the left half of the slab.",
-              "line": "Follow the quartz edge as it angles up and right to the side of the slab. The wiki also records a direct start one or two metres farther right that rejoins at the mid-height ledge.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
+              "line": "Follow the quartz edge as it angles up and right to the side of the slab. A direct start one or two metres farther right rejoins the route at the mid-height ledge.",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Heather Bee, Lough Dan",
-                  "caption": "Heather Bee · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Heather Bee",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2473,12 +1529,11 @@
               "topoNumber": 20,
               "start": "Start a few metres right of the quartz edge, at the centre of the slab.",
               "line": "Take the centre of the slab on a direct line. Start several metres right of the diagonal quartz edge and finish just to its right.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Oasis, Lough Dan",
-                  "caption": "Oasis · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Oasis",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2513,12 +1568,11 @@
               "topoNumber": 21,
               "start": "Start just left of the niche on the right side of the slab.",
               "line": "Start just left of the niche and follow the crack on a rising traverse left across the slab. Towards the top, step above the crack and finish straight up.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Bluebell Farewell, Lough Dan",
-                  "caption": "Bluebell Farewell · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Bluebell Farewell",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2553,12 +1607,11 @@
               "topoNumber": 22,
               "start": "Start in the niche on the right side of the slab.",
               "line": "Leave the niche to the left and climb to the pair of quartz seams. Take the left seam into the bulge, then gain the angled crack beneath the final edge and follow it to the top.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Denizens of Old, Lough Dan",
-                  "caption": "Denizens of Old · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Denizens of Old",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2596,12 +1649,11 @@
               "lengthMetres": 18,
               "start": "Share the Denizens of Old start up to the paired quartz seams.",
               "line": "Leave the Denizens of Old line at the paired quartz seams and climb beside the right one to the horizontal break. The upper section takes the bare slab and arête from the break.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at New Kid on the Block, Lough Dan",
-                  "caption": "New Kid on the Block · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "New Kid on the Block",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2644,12 +1696,11 @@
               "topoNumber": 23,
               "start": "Start on the small foothold to the right of the niche.",
               "line": "From the foothold beside the niche, go diagonally up and left along the slanting edge to the right quartz seam. The crux goes back out right along the edge to the arête, which you follow to the top.",
-              "source": "https://wiki.climbing.ie/index.php?title=Lough_Dan",
               "photos": [
                 {
                   "src": "/photos/lough-dan/denizens-of-old-clean.webp",
                   "alt": "Rock face at Dancing With Excitement, Lough Dan",
-                  "caption": "Dancing With Excitement · Irish Climbing Wiki photo retouched to remove the printed markings",
+                  "caption": "Dancing With Excitement",
                   "isTopo": true,
                   "topo": {
                     "draft": true,
@@ -2684,7 +1735,7 @@
                   "text": "J. Lyons and D. Wall, 18 July 2004."
                 },
                 {
-                  "label": "Wiki route rating",
+                  "label": "Route rating",
                   "text": "★"
                 }
               ]

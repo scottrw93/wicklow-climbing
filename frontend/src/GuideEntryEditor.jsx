@@ -13,7 +13,6 @@ const climbFields = [
   { key: 'line', label: 'Line', kind: 'textarea', maxLength: 6000 },
   { key: 'lengthMetres', label: 'Length in metres', kind: 'number', step: 'any' },
   { key: 'topoNumber', label: 'Topo number', kind: 'number', step: 1 },
-  { key: 'source', label: 'Climb reference', maxLength: 2048 },
   { key: 'locationNote', label: 'Location note', kind: 'textarea', maxLength: 6000 },
 ];
 

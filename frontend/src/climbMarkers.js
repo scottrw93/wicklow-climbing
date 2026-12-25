@@ -6,6 +6,11 @@ export function hasCoordinates(item) {
     && Number.isFinite(item?.latitude) && Math.abs(item.latitude) <= 90;
 }
 
+export function coordinatesLink(entry) {
+  if (!hasCoordinates(entry)) return null;
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([entry.latitude, entry.longitude].join(','));
+}
+
 export const climbNumber = (climb, sector) => climb.topoNumber ?? (sector.climbs.findIndex(item => item.id === climb.id) + 1);
 
 export function rockMapPosition(rock) {

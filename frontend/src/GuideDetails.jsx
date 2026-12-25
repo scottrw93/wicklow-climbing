@@ -1,4 +1,5 @@
 import React from 'react';
+import { coordinatesLink } from './climbMarkers.js';
 
 function safeLink(value) {
   if (!value) return null;
@@ -10,8 +11,9 @@ function safeLink(value) {
   }
 }
 
-export default function GuideDetails({ title, details = [] }) {
-  if (!details.length) return null;
+export default function GuideDetails({ title, entry, details = [] }) {
+  const mapsUrl = coordinatesLink(entry);
+  if (!details.length && !mapsUrl) return null;
 
   return (
     <section className="guide-details" aria-label={title}>
@@ -30,6 +32,13 @@ export default function GuideDetails({ title, details = [] }) {
             </dd>
           </div>;
         })}
+        {mapsUrl && <div>
+          <dt>Coordinates</dt>
+          <dd><a href={mapsUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={`Open ${entry.latitude}, ${entry.longitude} in Google Maps`}>
+            {entry.latitude}, {entry.longitude} ↗
+          </a></dd>
+        </div>}
       </dl>
     </section>
   );

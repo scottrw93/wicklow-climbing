@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { mutedTopoOpacity, topoNumberPlacement } from './topoGeometry.js';
+import { mutedTopoOpacity, topoLabels } from './topoGeometry.js';
 
 export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue as a draft.';
@@ -35,7 +35,7 @@ function TopoCanvas({ size, lines }) {
     context.lineJoin = 'round';
     context.lineCap = 'round';
 
-    for (const { points, routeNumber, muted } of lines) {
+    for (const { points, muted } of lines) {
       context.globalAlpha = muted ? mutedTopoOpacity : 1;
       const scaled = points.map(([x, y]) => [x * width, y * height]);
 
@@ -52,17 +52,16 @@ function TopoCanvas({ size, lines }) {
         context.stroke();
         context.setLineDash([]);
       }
-
-      if (routeNumber != null) {
-        const { x, y, fontSize } = topoNumberPlacement(scaled[0], width, height, routeNumber);
-        context.font = `700 ${fontSize}px system-ui, sans-serif`;
-        context.textAlign = 'center';
-        context.lineWidth = 2 * unit;
-        context.strokeStyle = '#182523';
-        context.strokeText(String(routeNumber), x, y);
-        context.fillStyle = '#fffdf5';
-        context.fillText(String(routeNumber), x, y);
-      }
+    }
+    for (const { x, y, fontSize, routeNumber, muted } of topoLabels(lines, width, height)) {
+      context.globalAlpha = muted ? mutedTopoOpacity : 1;
+      context.font = `700 ${fontSize}px system-ui, sans-serif`;
+      context.textAlign = 'center';
+      context.lineWidth = 2 * unit;
+      context.strokeStyle = '#182523';
+      context.strokeText(String(routeNumber), x, y);
+      context.fillStyle = '#fffdf5';
+      context.fillText(String(routeNumber), x, y);
     }
     context.globalAlpha = 1;
   }, [size, lines]);
@@ -96,7 +95,7 @@ function TopoViewer({ photo, size, lines, onClose }) {
   );
 }
 
-function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
+export function ClimbPhoto({ entryKey, photo, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(() => imageSize(previews.get(photo.src)));
@@ -228,7 +227,7 @@ export default function ClimbPhotos({ entryKey, title, photos, onSave, id, newly
         {fitOnScreen && photos.length > 1 && <label className="topo-image-selection">
           Topo image
           <select value={selected.src} onChange={event => setSelectedSrc(event.target.value)}>
-            {photos.map(photo => <option key={photo.src} value={photo.src}>{photo.alt || photo.caption}</option>)}
+            {photos.map(photo => <option key={photo.src} value={photo.src}>{photo.caption?.split(', ').at(-1) || photo.alt}</option>)}
           </select>
         </label>}
       </div>

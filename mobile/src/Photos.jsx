@@ -2,16 +2,15 @@ import React, { useState } from 'react';
 import { Image as NativeImage, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import Svg, { G, Polyline, Text as SvgText } from 'react-native-svg';
-import { mutedTopoOpacity, topoNumberPlacement } from '../generated/topoGeometry.js';
+import { mutedTopoOpacity, topoLabels } from '../generated/topoGeometry.js';
 import { bundledPhotos, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 
-function TopoLine({ points, routeNumber, muted, width, height }) {
+function TopoLine({ points, muted, width, height }) {
   const scaled = points.map(([x, y]) => [x * width, y * height]);
   const unit = width / 300;
   const line = scaled.map(point => point.join(',')).join(' ');
   const dash = [6 * unit, 3 * unit];
-  const label = routeNumber == null ? null : topoNumberPlacement(scaled[0], width, height, routeNumber);
   return (
     <G opacity={muted ? mutedTopoOpacity : 1}>
       {scaled.length > 1 && <>
@@ -20,11 +19,16 @@ function TopoLine({ points, routeNumber, muted, width, height }) {
         <Polyline points={line} fill="none" stroke="#fffdf5" strokeWidth={1.5 * unit}
           strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
       </>}
-      {label && <>
-        <SvgText {...label} textAnchor="middle" fontWeight="700" stroke="#182523" strokeWidth={2 * unit}
-          strokeLinejoin="round">{String(routeNumber)}</SvgText>
-        <SvgText {...label} textAnchor="middle" fontWeight="700" fill="#fffdf5">{String(routeNumber)}</SvgText>
-      </>}
+    </G>
+  );
+}
+
+function TopoLabel({ routeNumber, muted, x, y, fontSize }) {
+  const label = { x, y, fontSize, textAnchor: 'middle', fontWeight: '700' };
+  return (
+    <G opacity={muted ? mutedTopoOpacity : 1}>
+      <SvgText {...label} stroke="#182523" strokeWidth={2 * fontSize / 11} strokeLinejoin="round">{String(routeNumber)}</SvgText>
+      <SvgText {...label} fill="#fffdf5">{String(routeNumber)}</SvgText>
     </G>
   );
 }
@@ -57,6 +61,7 @@ export function GuidePhoto({ photo, online, onOpen, routeNumber, relatedLines = 
           {size && lines.length > 0 && <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%"
             viewBox={`0 0 ${size.width} ${size.height}`}>
             {lines.map((line, index) => <TopoLine key={index} {...line} width={size.width} height={size.height} />)}
+            {topoLabels(lines, size.width, size.height).map((label, index) => <TopoLabel key={index} {...label} />)}
           </Svg>}
         </Frame>
       ) : <Text style={ui.muted}>Photo unavailable.</Text>}

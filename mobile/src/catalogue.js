@@ -1,6 +1,5 @@
 import bundledGuide from '../generated/guide.json';
 import bundledPhotos from '../generated/photos.js';
-import { hasCoordinates } from '../generated/climbMarkers.js';
 
 export { bundledGuide, bundledPhotos };
 
@@ -33,11 +32,6 @@ export async function downloadGuide(signal) {
     throw new Error('Guide unavailable');
   }
   return guide;
-}
-
-export function coordinatesLink(entry) {
-  if (!hasCoordinates(entry)) return null;
-  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([entry.latitude, entry.longitude].join(','));
 }
 
 export function findEntry(guide, { cragId, sectorId, rockId, climbId }) {

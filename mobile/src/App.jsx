@@ -7,11 +7,12 @@ import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-na
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
-import { climbNumber, hasCoordinates, rockForClimb, rockMapPosition } from '../generated/climbMarkers.js';
-import { sharedTopoLines } from '../generated/topoGeometry.js';
-import { bundledGuide, bundledPhotos, coordinatesLink, downloadGuide, entryScreen, findEntry, guideLink } from './catalogue';
+import { climbNumber, coordinatesLink, hasCoordinates, rockForClimb, rockMapPosition } from '../generated/climbMarkers.js';
+import { galleryPhotos, sharedTopoLines } from '../generated/topoGeometry.js';
+import { bundledGuide, bundledPhotos, downloadGuide, entryScreen, findEntry, guideLink } from './catalogue';
 import { colors, ui } from './theme';
 import { GuidePhoto } from './Photos';
+import { GalleryGrid, GalleryViewer } from './Gallery';
 import { mapDocument } from './mapDocument';
 
 const Catalogue = createContext({ guide: bundledGuide, online: false });
@@ -150,12 +151,11 @@ function Home({ navigation }) {
       {filtered && !results.length && <Text style={ui.muted}>No climbs match your search.</Text>}
     </Section>
     {guide.isDemo && <Text style={ui.muted}>The guide includes sample climbs and locations.</Text>}
-    <Details items={guide.details} navigation={navigation} />
   </Page>;
 }
 
 function Entry({ navigation, route }) {
-  const { guide } = useContext(Catalogue);
+  const { guide, online } = useContext(Catalogue);
   const { crag, sector, rock, climb } = findEntry(guide, route.params ?? {});
   const sharedLines = useMemo(() => sharedTopoLines(crag, climb), [crag, climb]);
   const entry = { Crag: crag, Sector: sector, Boulder: rock, Climb: climb }[route.name];
@@ -170,7 +170,7 @@ function Entry({ navigation, route }) {
   const canShowOnMap = hasCoordinates(entry) || entry.outline || rockMapPosition(mappedRock);
   const mapActions = (canShowOnMap || where) && <View style={ui.row}>
     {canShowOnMap && <Button label="Show on map" onPress={() => navigation.push('Map', { ids: route.params })} />}
-    {where && <Button label="Open coordinates" onPress={() => openExternal(where)} />}
+    {where && <Button label="Open in Google Maps" onPress={() => openExternal(where)} />}
   </View>;
   const photos = entry.photos ?? [];
   const isEntryTopoPhoto = photo => isTopo(photo) || sharedLines.has(photo.src);
@@ -199,6 +199,7 @@ function Entry({ navigation, route }) {
       <Text style={ui.muted}>{crag.name} · {sector.name}</Text>
     </View> : <Text accessibilityRole="header" style={ui.title}>{entry.name}</Text>}
     {!climb && sector && <Text style={ui.muted}>{rock ? `${crag.name} · ${sector.name}` : crag.name}</Text>}
+    {entry === sector && <PhotoSection items={topos} navigation={navigation} sharedLines={sharedLines} expandOnTap />}
     {!climb && entry.description ? <Text style={ui.body}>{entry.description}</Text> : null}
     {rock?.locationNote && <Text style={ui.muted}>{rock.locationNote}</Text>}
     {!climb && mapActions}
@@ -217,7 +218,6 @@ function Entry({ navigation, route }) {
       {mappedRock ? <Card label={mappedRock.name} meta="View boulder" onPress={() => navigation.push('Boulder', { ...ids, rockId: mappedRock.id })} /> : null}
       {mapActions}
       {climb.locationNote ? <Text style={ui.muted}>{climb.locationNote}</Text> : null}
-      {guideLink(climb.source) && <Button label="Climb reference" onPress={() => openExternal(guideLink(climb.source))} />}
       <PhotoSection title="More route images" items={topos.filter(photo => photo !== primaryTopo)}
         navigation={navigation} routeNumber={climb.topoNumber} sharedLines={sharedLines} expandOnTap />
     </>}
@@ -234,9 +234,9 @@ function Entry({ navigation, route }) {
       })}
       {!climbs.length && <Text style={ui.muted}>No climbs listed here yet.</Text>}
     </Section>}
+    <GalleryGrid photos={galleryPhotos(entry, sharedLines)} name={entry.name} online={online} navigation={navigation} />
     {!climb && <Details items={entry.details} navigation={navigation} />}
-    {!climb && <PhotoSection title="Topo" items={topos} navigation={navigation} sharedLines={sharedLines} />}
-    <PhotoSection title="Photos" items={photos.filter(photo => !isEntryTopoPhoto(photo))} navigation={navigation} />
+    {!climb && entry !== sector && <PhotoSection title="Topo" items={topos} navigation={navigation} sharedLines={sharedLines} />}
   </Page>;
 }
 
@@ -333,6 +333,10 @@ export default function App() {
               animationTypeForReplace: route.params?.replaceAnimation ?? 'push',
             })} />
             <Stack.Screen name="Map" component={MapScreen} options={{ title: 'Wicklow map' }} />
+            <Stack.Screen name="Gallery" component={GalleryViewer} options={({ route }) => ({
+              title: route.params.name, headerStyle: { backgroundColor: '#101714' }, headerTintColor: 'white',
+              headerBackButtonDisplayMode: 'minimal', gestureEnabled: false,
+            })} />
             <Stack.Screen name="Photo" component={FullPhoto} options={({ route }) => ({
               title: isTopo(route.params.photo) || route.params.relatedLines?.length ? 'Topo' : 'Photo',
             })} />
