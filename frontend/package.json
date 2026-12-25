@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview:pages": "wrangler pages dev ../build/pages --port 8788"
   },
   "dependencies": {
     "maplibre-gl": "6.19.0",
@@ -13,6 +15,7 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
-    "vite": "6.4.6"
+    "vite": "6.4.6",
+    "wrangler": "4.177.0"
   }
 }

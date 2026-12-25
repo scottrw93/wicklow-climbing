@@ -2,7 +2,7 @@
 
 A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, filter by name, discipline or grade, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
-The catalogue includes sample entries, Original Route, St Kevin’s Slab, and the North Gully sport routes from the supplied Luggala guide. Guide pins are approximate unless a source pin is provided.
+The catalogue covers Luggala, Lough Dan and Camaderry. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
@@ -80,15 +80,56 @@ Open a crag or sector in the local guide. On a phone, select **Show map**. Then 
 
 Crag boundaries appear from zoom 11 to below 13, and sector boundaries appear from zoom 13 to below 17. The selected boundary stays visible while the outline editor is open. The editor stores GeoJSON polygons in longitude/latitude order. Local editing uses the same `TOPO_EDIT` setting as topo saving.
 
-## Host later
+## Publish to Cloudflare Pages
 
-The Docker build packages the frontend, Java backend and catalogue into one image. The running app needs one process and no database or API keys. The browser requests tiles directly from the map providers.
+The local Java editor remains the source of changes. Each branch push triggers
+[GitHub Actions](.github/workflows/pages.yml). Push `main` to update the public site.
+Other branches receive public preview URLs. Only push material suitable for publication.
+A new push supersedes an unfinished deployment on the same branch.
+
+### Preview locally
+
+Use Node.js 24 and run these commands from the repository root.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build:pages
+npm --prefix frontend run preview:pages
+```
+
+Open <http://localhost:8788>. Rebuild after changing the catalogue or a photo.
+The deployable folder is `build/pages`. It includes the React app, referenced photos,
+and static JSON responses for `/api/guide`, `/api/topos` and `/api/health`.
+The mobile app can use the deployed origin as `EXPO_PUBLIC_GUIDE_URL`.
+The local editor uses a separate build in `frontend/dist`.
+
+### One-time setup
+
+1. Sign in with `gh auth login`. For a new repository, run
+   `gh repo create wicklow-climbing --private --source=. --remote=origin` without pushing yet.
+2. Copy your account ID from the Cloudflare dashboard. Create a
+   [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens)
+   with **Account → Cloudflare Pages → Edit** limited to that account.
+3. Run `./scripts/setup-pages` in a terminal. Enter the ID and token when prompted.
+   It creates a new Direct Upload project and sets the GitHub Actions repository
+   secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
+   If you already own the intended project, verify that its production branch is
+   `main` and set both secrets directly under GitHub Settings → Secrets and variables → Actions.
+   Leave Cloudflare Git integration off to avoid duplicate builds.
+4. Push with `git push -u origin main`. View **Actions → Deploy Wicklow Climbing**
+   for the deployment URL. Use **Run workflow** to redeploy without changing the guide.
+
+For subsequent edits, commit the catalogue and any new files under
+`frontend/public/photos/` together, then push. Missing local photos fail the build.
+Keep the token out of the repository, frontend environment and chat.
+
+## Optional Docker hosting
+
+The Docker build packages the frontend, Java backend and catalogue into one image.
 
 ```sh
 docker build -t wicklow-climbing .
 docker run --rm -p 127.0.0.1:8080:8080 wicklow-climbing
 ```
-
-For a public deployment, run the same container on a small Linux VPS such as [AWS Lightsail](https://aws.amazon.com/lightsail/pricing/). Put an HTTPS reverse proxy in front of it and use `/api/health` for health checks. The server listens on loopback locally by default and on all interfaces inside the container. Set `HOST` and `PORT` to match your host. Guide updates can ship in a new image, or mount a read-only JSON file into the container and set `GUIDE_FILE` to its path.
 
 The map and grade-filter workflow was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklow Mountains National Park](https://www.nationalparks.ie/wicklow/things-to-do/) and [Mountaineering Ireland](https://www.mountaineering.ie/shop/product/?ProdCode=1006) provide background on climbing in the region.

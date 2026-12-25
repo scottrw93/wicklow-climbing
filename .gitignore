@@ -9,3 +9,7 @@
 /mobile/ios/
 /mobile/android/
 /mobile/.env.local
+
+.wrangler/
+.dev.vars*
+.env*
