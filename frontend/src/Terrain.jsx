@@ -267,7 +267,8 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
           map={map.current} entry={entry} onSave={onSaveLocation} />}
       </div>}
       {status !== 'ready' && !openEditor && <p className="map-status" role="status">{
-        status === 'unsupported' ? 'The map needs a browser with WebGL. Browse locations in the guide.'
+        !navigator.onLine ? 'The basemap needs an internet connection.'
+          : status === 'unsupported' ? 'The map needs a browser with WebGL. Browse locations in the guide.'
           : status === 'error' ? 'The basemap couldn’t load. Choose a layer to retry.' : 'Loading basemap…'
       }</p>}
       {status === 'ready' && <span className="map-note">

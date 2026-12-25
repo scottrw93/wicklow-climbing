@@ -137,7 +137,7 @@ function ClimbPhoto({ photo, onSave, fitOnScreen, routeNumber, relatedLines = []
 
   return (
     <figure className="climb-photo">
-      {failed ? <figcaption role="status">Photo unavailable.</figcaption> : (
+      {failed ? <figcaption role="status">{navigator.onLine ? 'Photo unavailable.' : 'Photo unavailable offline. Save this crag in Downloads when connected.'}</figcaption> : (
         <>
           <div ref={frame} className={fitOnScreen ? 'photo-frame topo-fit-frame' : 'photo-frame'}
             style={size && fitOnScreen ? { '--topo-aspect': size.width / size.height } : undefined}>

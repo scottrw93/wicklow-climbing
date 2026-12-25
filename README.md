@@ -38,6 +38,21 @@ The editor also shows the generated JSON for manual copying. Each point is `[x, 
 - `GET /api/guide` returns the catalogue as JSON.
 - `GET /api/health` checks that the Java process is responding.
 
+## Install the web app
+
+Open [Wicklow Climbing](https://wicklow-climbing.pages.dev/) in Safari on iPhone
+and choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if shown.
+On Android, use **Install app** in Chrome. Launch the new icon while connected,
+open **Downloads**, and download the crags you need. Wait for **Saved offline**
+before closing. Home Screen apps can have separate storage from browser tabs.
+
+The public site saves the guide text, coordinates and app files automatically.
+Downloads add local photos and topos by crag. Updates refresh saved crags when
+their photos change. External links and the basemap need a connection. Device
+storage can be cleared, so check the downloads before travelling.
+Swipe left on a climb for the next climb and right for the previous one.
+Swiping right from a sector’s first climb returns to that sector.
+
 ## iOS and Android app
 
 The read-only Expo React Native app lives in [mobile](mobile/). It includes searchable crags, sectors, boulders and climbs, photos with route overlays, and a map that shows more detail as you zoom. The catalogue, local photos, map pins and outlines are bundled for offline use. The OpenStreetMap basemap requires an internet connection.

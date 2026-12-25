@@ -5,6 +5,7 @@ import GuideDetails from './GuideDetails.jsx';
 import GuideEntryEditor from './GuideEntryEditor.jsx';
 import { climbNumber, rockForClimb } from './climbMarkers.js';
 import { sharedTopoLines } from './topoGeometry.js';
+import OfflineGuide from './OfflineGuide.jsx';
 import './styles.css';
 
 const Terrain = lazy(() => import('./Terrain.jsx'));
@@ -58,6 +59,41 @@ function ClimbNavigation({ crag, sector, climb }) {
     document.addEventListener('keydown', handleArrowKey);
     return () => document.removeEventListener('keydown', handleArrowKey);
   }, [previousLink, nextLink]);
+
+  useEffect(() => {
+    const sidebar = document.querySelector('.sidebar');
+    let start;
+    function begin(event) {
+      start = null;
+      if (!matchMedia('(max-width: 720px)').matches || event.touches.length !== 1
+        || event.target.closest('dialog, input, select, textarea, .topo-editor, .topo-hit-area, .guide-entry-editor')
+        || document.querySelector('.topo-editor, dialog[open]')) return;
+      const touch = event.touches[0];
+      if (touch.clientX > 20 && touch.clientX < innerWidth - 20) start = touch;
+    }
+    function finish(event) {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 38 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      const back = previous?.sector === sector ? previousLink : linkTo(crag.id, sector.id);
+      const destination = dx > 0 ? back : nextLink;
+      if (!destination) return;
+      if (event.cancelable) event.preventDefault();
+      location.hash = destination;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sidebar.animate([{ transform: 'translateX(' + (dx > 0 ? '-30px' : '30px') + ')' },
+          { transform: 'none' }], { duration: 170, easing: 'ease-out' });
+      }
+    }
+    sidebar.addEventListener('touchstart', begin, { passive: true });
+    sidebar.addEventListener('touchend', finish, { passive: false });
+    return () => {
+      sidebar.removeEventListener('touchstart', begin);
+      sidebar.removeEventListener('touchend', finish);
+    };
+  }, [crag, sector, previous, previousLink, nextLink]);
 
   if (climbs.length < 2) return null;
 
@@ -235,7 +271,10 @@ function App() {
   const detailEntry = climb || selectedRock || sector || crag;
   const kind = climb ? 'climb' : selectedRock ? 'boulder' : sector ? 'sector' : 'crag';
   const informationTitle = { climb: 'Route information', boulder: 'Boulder information', sector: 'Sector information', crag: 'Crag information' }[kind];
-  const guideDetails = detailEntry?.details ?? [];
+  const guideDetails = [...(detailEntry?.details ?? [])];
+  if (Number.isFinite(detailEntry?.latitude) && Number.isFinite(detailEntry.longitude)) {
+    guideDetails.push({ label: 'Coordinates', text: detailEntry.latitude + ', ' + detailEntry.longitude });
+  }
   const details = detailEntry && <GuideDetails title={informationTitle} details={climb?.lengthMetres
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
@@ -258,10 +297,11 @@ function App() {
           <span className="brand-icon" aria-hidden="true"><i /><i /></span>
           Wicklow Climbing
         </a>
+        {import.meta.env.MODE === 'pages' && <OfflineGuide />}
         <span className="region"><span aria-hidden="true" /> County Wicklow, Ireland</span>
       </header>
       <main className={`workspace mobile-${mobileView} ${climb ? (showClimbMap ? 'climb-with-map' : 'climb-focus') : ''}`}>
-        <aside className="sidebar" aria-label="Climbing guide">
+        <aside className={canEdit ? 'sidebar' : 'sidebar reader'} aria-label="Climbing guide">
           <nav className="breadcrumbs" aria-label="Guide location">
             {crag ? <a href="#" onClick={goHome}>Wicklow</a> : <span>Wicklow</span>}
             {crag && <><b aria-hidden="true">/</b>{sector ? <a href={linkTo(crag.id)}>{crag.name}</a> : <span>{crag.name}</span>}</>}
