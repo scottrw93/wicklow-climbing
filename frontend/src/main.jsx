@@ -1,3 +1,6 @@
+import EntryTools from './EntryTools.jsx';
+import DraftMenu, { useDraft } from './DraftMenu.jsx';
+import { editDetails, editOutline } from './guideDraft.js';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ClimbPhotos from './ClimbPhotos.jsx';
@@ -29,17 +32,6 @@ function readSelection() {
   return location.hash.slice(1).split('/');
 }
 
-async function saveGuideEdit(path, payload) {
-  const response = await fetch(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error ?? 'Could not save the edit.');
-  return result;
-}
-
 function AreaPhoto({ area }) {
   const group = area.sectors?.[0] ?? area;
   const photos = [...(area.photos ?? []), ...(area.sectors ? group.photos ?? [] : [])];
@@ -66,20 +58,30 @@ function FacePicker({ photos, current, sharedLines, choose }) {
   </div>;
 }
 
+function useMedia(query) {
+  const [matches, setMatches] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const media = matchMedia(query);
+    const update = () => setMatches(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [query]);
+  return matches;
+}
+
 function App() {
-  const [guide, setGuide] = useState(null);
+  const [published, setGuide] = useState(null);
+  const editor = useDraft(published);
+  const desktop = useMedia('(min-width: 721px)');
+  const hasPointer = useMedia('(hover: hover) and (pointer: fine)');
+  const desktopEditor = desktop && hasPointer;
+  const canEdit = desktopEditor && editor.editing;
+  const guide = canEdit ? editor.guide : published;
   const [status, setStatus] = useState('loading');
   const [selection, setSelection] = useState(readSelection);
   const [search, setSearch] = useState('');
   const [type, setType] = useState(filters[0]);
-  const [desktop, setDesktop] = useState(() => matchMedia('(min-width: 721px)').matches);
   const [mapOpened, setMapOpened] = useState(false);
-  useEffect(() => {
-    const media = matchMedia('(min-width: 721px)');
-    const onResize = () => setDesktop(media.matches);
-    media.addEventListener('change', onResize);
-    return () => media.removeEventListener('change', onResize);
-  }, []);
   const [picker, setPicker] = useState(false);
   const [guideView, setGuideView] = useState('list');
   const [faceSrc, setFaceSrc] = useState(null);
@@ -99,14 +101,15 @@ function App() {
     setMapOpened(true);
     setGuideView('map');
   }
+  const [mapTool, setMapTool] = useState(null);
+  useEffect(() => { if (!canEdit) setMapTool(null); }, [canEdit]);
   const [showClimbMap, setShowClimbMap] = useState(false);
-  const [canEdit, setCanEdit] = useState(false);
   const [newTopo, setNewTopo] = useState(null);
   const selectionPath = selection.join('/');
 
   function loadGuide() {
     setStatus('loading');
-    fetch('/api/guide')
+    fetch('/wicklow.json')
       .then(response => {
         if (!response.ok) throw new Error('Guide request failed');
         return response.json();
@@ -130,14 +133,11 @@ function App() {
     return () => document.removeEventListener('keydown', shortcut);
   }, []);
   useEffect(() => {
-    fetch('/api/topos').then(response => response.ok ? response.json() : null)
-      .then(result => setCanEdit(result?.writable === true)).catch(() => {});
-  }, []);
-  useEffect(() => {
     const updateSelection = () => {
       const next = readSelection();
       setPreviewRoute(null);
       setSelection(next);
+      setMapTool(tool => tool?.path === next.join('/') ? tool : null);
       setGuideView('list');
       setNewTopo(null);
     };
@@ -200,7 +200,7 @@ function App() {
   }
 
   function updateEntry(update, [cragId, sectorId, climbId], rockId) {
-    setGuide(previous => ({ ...previous, crags: previous.crags.map(area => {
+    editor.save({ ...guide, crags: guide.crags.map(area => {
       if (area.id !== cragId) return area;
       if (!sectorId) return update(area);
       return { ...area, sectors: area.sectors.map(group => {
@@ -209,36 +209,36 @@ function App() {
         if (!climbId) return update(group);
         return { ...group, climbs: group.climbs.map(item => item.id === climbId ? update(item) : item) };
       }) };
-    }) }));
+    }) });
   }
 
   const entryIds = [crag?.id, sector?.id, climb?.id].filter(Boolean);
-  const entryReference = selectedRock ? { entryIds, rockId: selectedRock.id } : { entryIds };
-
-  async function saveEntry(changes) {
-    const saved = await saveGuideEdit('/api/entries', { ...entryReference, changes });
-    updateEntry(entry => {
-      const updated = { ...entry, ...saved };
-      for (const key of Object.keys(saved)) {
-        if (saved[key] === null) delete updated[key];
-      }
-      return updated;
-    }, entryIds, selectedRock?.id);
+  function saveEntry(changes) {
+    updateEntry(entry => editDetails(entry, changes), entryIds, selectedRock?.id);
   }
 
-  async function saveTopo(photoSrc, points) {
+  function saveTopo(photoSrc, points) {
     const photo = detailEntry.photos.find(item => item.src === photoSrc);
-    const result = await saveGuideEdit('/api/topos', { ...entryReference, photoSrc, points });
-    updateEntry(entry => ({ ...entry, photos: (entry.photos ?? []).map(photo => photo.src === photoSrc ? { ...photo, topo: result } : photo) }),
-      entryIds, selectedRock?.id);
-    if (photo && !isTopoPhoto(photo)) {
+    if (!photo) throw new Error('Choose a photo on this entry.');
+    if (points && (points.length < 2 || points.length > 512)) throw new Error('Use 2 to 512 points.');
+    updateEntry(entry => ({ ...entry, photos: entry.photos.map(item => {
+      if (item.src !== photoSrc) return item;
+      const { topo, ...rest } = item;
+      return points ? { ...rest, topo: { draft: true, points } } : rest;
+    }) }), entryIds, selectedRock?.id);
+    if (!points) setNewTopo(null);
+    else if (!isTopoPhoto(photo)) {
       if (sector && !climb && !selectedRock) setFaceSrc(photoSrc);
       setNewTopo({ path: selectionPath, photoSrc });
     }
   }
 
-  async function saveOutline(shape) {
-    const result = await saveGuideEdit('/api/outlines', { ...shape, cragId: crag.id, sectorId: sector?.id });
+  function saveOutline(shape) {
+    if (shape.remove) {
+      updateEntry(({ outline, ...entry }) => entry, entryIds, shape.rockId);
+      return {};
+    }
+    const result = editOutline(sector ?? crag, shape);
     updateEntry(entry => {
       if (result.outline) return { ...entry, outline: result.outline };
       const rocks = entry.rocks ?? [];
@@ -247,9 +247,24 @@ function App() {
     return result;
   }
 
-  async function saveLocation(coordinates) {
-    const result = await saveGuideEdit('/api/locations', { ...entryReference, ...coordinates });
-    updateEntry(({ locationPrecision, locationNote, ...entry }) => ({ ...entry, ...result }), entryIds, selectedRock?.id);
+  function saveLocation(coordinates) {
+    updateEntry(({ latitude, longitude, locationPrecision, ...entry }) => ({ ...entry, ...coordinates }), entryIds, selectedRock?.id);
+  }
+
+  function saveParking(coordinates) {
+    saveEntry({ parking: coordinates ? { ...crag.parking, ...coordinates } : null });
+  }
+
+  function placePin(path) {
+    if (path.split('/').length === 3) setShowClimbMap(true);
+    if (path.split('/').length === 2) setSectorView('map');
+    setMapTool({ path, mode: 'location' });
+  }
+
+  function goAfterEdit(href, place) {
+    resetFilters();
+    if (place) placePin(href.slice(1));
+    navigate(href);
   }
 
   const detailEntry = climb || selectedRock || sector || crag;
@@ -302,15 +317,15 @@ function App() {
     <button type="button" aria-pressed={mobileView === 'map'} onClick={sectorPage ? () => chooseSectorView('map') : openMap}>Map</button>
   </nav>;
   const onSaveTopo = canEdit ? saveTopo : undefined;
-  const topos = <ClimbPhotos entryKey={selectionPath} id="entry-topo" title="Topo"
+  const topos = <ClimbPhotos key={canEdit} entryKey={selectionPath} id="entry-topo" title="Topo"
     onRoute={sectorPage || climb ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
     previewRoute={showTopo ? previewRoute : null} onPreview={showTopo ? setPreviewRoute : undefined}
-    photos={sectorPage ? [face] : topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
+    photos={sectorPage ? [face] : topoPhotos} onSave={onSaveTopo} newlySavedPhoto={canEdit && newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={sectorPage || Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
-  const photos = detailEntry && <PhotoGallery key={selectionPath} name={detailEntry.name}
+  const photos = detailEntry && <PhotoGallery key={selectionPath + canEdit} name={detailEntry.name}
     photos={gallery} editable={editable} onSave={onSaveTopo} />;
   const entryEditor = canEdit && detailEntry
-    ? <GuideEntryEditor key={selectionPath} entry={detailEntry} kind={kind} onSave={saveEntry} /> : null;
+    ? <GuideEntryEditor key={selectionPath} entry={detailEntry} kind={kind} crag={crag} sector={sector} onSave={saveEntry} /> : null;
 
   return (
     <>
@@ -321,6 +336,7 @@ function App() {
         </a>
         <button className="find-guide" type="button" aria-label="Search guide" aria-keyshortcuts="Meta+k Control+k"
           onClick={() => setPicker(true)}><span className="search-icon" aria-hidden="true" /><span>Find a climb</span></button>
+        {desktopEditor && published && <DraftMenu editor={editor} />}
         {import.meta.env.MODE === 'pages' && window.isSecureContext && <OfflineGuide />}
       </header>
       {picker && <GuidePicker crags={crags} selected={linkTo(...selection)} close={() => setPicker(false)}
@@ -332,7 +348,7 @@ function App() {
         <aside className={canEdit ? 'sidebar' : 'sidebar reader'} aria-label="Climbing guide">
           {crag && <div className="guide-nav">
             <nav className="breadcrumbs" aria-label="Guide location">
-              <a href="#" onClick={goHome}>Wicklow</a>
+              <a href="#" onClick={goHome}>{guide.name}</a>
               {sector && <><b aria-hidden="true">/</b><a href={linkTo(crag.id)}>{crag.name}</a></>}
               {(climb || selectedRock) && <><b aria-hidden="true">/</b><a href={linkTo(crag.id, sector.id)}>{sector.name}</a></>}
             </nav>
@@ -340,7 +356,7 @@ function App() {
             {climb && <ClimbNavigation crag={crag} sector={sector} climb={climb} openPicker={() => setPicker(true)} />}
           </div>}
           <div className="entry-heading">
-            <h1 aria-live="polite">{detailEntry?.name ?? 'Explore Wicklow'}{climb && <> <span className="grade climb-grade">{climb.grade}</span></>}</h1>
+            <h1 aria-live="polite">{detailEntry?.name ?? 'Explore ' + (guide?.name ?? 'Wicklow')}{climb && <> <span className="grade climb-grade">{climb.grade}</span></>}</h1>
             {climb && !showClimbMap && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-desktop"
               onClick={() => setShowClimbMap(true)}>Show map</button>}
             {climb && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-mobile"
@@ -350,7 +366,12 @@ function App() {
           {!climb && <p className="intro">{detailEntry?.description
             || (selectedRock ? `Boulder in ${sector.name}.` : sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
 
-          {entryEditor}
+          {canEdit && guide && <EntryTools key={selectionPath} guide={guide} crag={crag} sector={sector}
+            climb={climb} rock={selectedRock} save={editor.save} go={goAfterEdit} place={() => placePin(selectionPath)}>
+            {entryEditor}
+          </EntryTools>}
+          {sector && !climb && !selectedRock && sector.rocks?.map(item =>
+            <a className="card" key={item.id} href={linkTo(crag.id, sector.id, 'rock', item.id)}>{item.name} ›</a>)}
 
           {guide?.isDemo && <div className="demo"><strong>Demo guide</strong><span>Contains sample climbs and locations.</span></div>}
           {climb ? (
@@ -479,6 +500,9 @@ function App() {
               onSector={(group, area) => navigate(linkTo(area.id, group.id))}
               onRock={(item, group, area) => navigate(linkTo(area.id, group.id, 'rock', item.id))}
               onClimb={(item, group, area) => navigate(linkTo(area.id, group.id, item.id))}
+              openEditor={canEdit && mapTool?.path === selectionPath ? mapTool.mode : null}
+              setEditor={mode => setMapTool(mode ? { path: selectionPath, mode } : null)}
+              onSaveParking={canEdit && crag && !sector ? saveParking : undefined}
               onSaveOutline={canEdit && crag && !climb ? saveOutline : undefined}
               onSaveLocation={canEdit && crag ? saveLocation : undefined} />
           </Suspense>}

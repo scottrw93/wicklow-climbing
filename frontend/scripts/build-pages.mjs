@@ -7,7 +7,7 @@ import { build } from 'vite';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const publicRoot = resolve(repo, 'frontend/public');
-const source = resolve(repo, 'backend/data/wicklow.json');
+const source = resolve(publicRoot, 'wicklow.json');
 const guide = JSON.parse(await readFile(source, 'utf8'));
 
 function photoPaths(crags) {
@@ -35,17 +35,14 @@ async function copyPhotos(target) {
   return files;
 }
 
-// Keep this output separate from the Java editor's frontend/dist.
 const outDir = resolve(repo, 'build/pages');
 await build({ mode: 'pages', publicDir: false, build: { outDir, emptyOutDir: true } });
 const photos = await copyPhotos(outDir);
-await mkdir(resolve(outDir, 'api'));
-for (const [path, data] of Object.entries({ guide, topos: { writable: false }, health: { status: 'ok' } })) {
-  await writeFile(resolve(outDir, 'api', path), JSON.stringify(data) + '\n');
-}
+await copyFile(source, resolve(outDir, 'wicklow.json'));
+await writeFile(resolve(outDir, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/submit'], exclude: [] }));
 await writeFile(resolve(outDir, '_headers'), `/sw.js
   Cache-Control: no-cache
-/api/*
+/wicklow.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: no-cache
 /assets/*
@@ -53,10 +50,8 @@ await writeFile(resolve(outDir, '_headers'), `/sw.js
 `);
 // Routes use URL hashes. Missing resources should return 404, never the app shell.
 await writeFile(resolve(outDir, '404.html'), '<!doctype html><title>Page not found</title><a href="/">Wicklow Climbing</a>');
-console.log(`Built read-only guide with ${guide.crags.length} crags and ${photos.length} photos.`);
+console.log(`Built guide with ${guide.crags.length} crags and ${photos.length} photos.`);
 
-// Generate an installable, read-only site only for Pages. The Java editor
-// must never be controlled by a service worker or serve a cached catalogue.
 const output = path => resolve(outDir, path);
 const icon = resolve(repo, 'frontend/pwa/icon.png');
 for (const size of [180, 192, 512]) {
@@ -83,9 +78,9 @@ for (const crag of guide.crags) {
   const prefix = 'wicklow-photos:' + crag.id + ':';
   packs.push({ name: crag.name, prefix, key: prefix + hash.digest('hex'), photos, bytes });
 }
-await writeFile(output('api/downloads'), JSON.stringify(packs));
+await writeFile(output('downloads.json'), JSON.stringify(packs));
 const files = ['/', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png',
-  '/api/guide', '/api/topos', '/api/downloads', ...(await readdir(output('assets'))).map(name => '/assets/' + name)];
+  '/wicklow.json', '/downloads.json', ...(await readdir(output('assets'))).map(name => '/assets/' + name)];
 const worker = await readFile('pwa/sw.js', 'utf8');
 const revision = createHash('sha256').update(worker);
 for (const path of files) {

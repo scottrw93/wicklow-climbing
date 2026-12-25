@@ -117,6 +117,14 @@ export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, re
     if (kind === 'rock' && map.getZoom() < 18) map.zoomTo(18, { duration: 0 });
   }
 
+  function remove() {
+    if (!confirm('Remove this outline from the draft?')) return;
+    try {
+      onSave({ remove: true, rockId: rock?.id });
+      setMessage('Outline removed.');
+    } catch (error) { setMessage(error.message); }
+  }
+
   async function save(event) {
     event.preventDefault();
     setSaving(true);
@@ -156,6 +164,7 @@ export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, re
           </button>
         </div>
       </> : <button type="button" disabled={!ready} onClick={begin}>{saved ? 'Edit outline' : 'Draw outline'}</button>}
+      {saved && !drawing && <button type="button" onClick={remove}>Remove outline</button>}
       {message && <p role="status">{message}</p>}
     </form>
   );

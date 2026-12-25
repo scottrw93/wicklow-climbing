@@ -53,6 +53,9 @@ export function GuidePicker({ crags, selected, close, choose }) {
       const label = crag.name + ' · ' + sector.name;
       const climbs = sector.climbs.filter(item => matches([label, item.name, item.grade, item.type].join(' ')));
       if (climbs.length || matches(label)) results.push({ href: group, name: sector.name, kind: crag.name });
+      for (const rock of sector.rocks ?? []) {
+        if (matches(rock.name)) results.push({ href: group + '/rock/' + rock.id, name: rock.name, kind: sector.name });
+      }
       for (const item of climbs) results.push({ name: item.name, grade: item.grade, href: group + '/' + item.id });
     }
   }

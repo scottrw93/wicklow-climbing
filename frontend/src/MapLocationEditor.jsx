@@ -43,14 +43,30 @@ export default function MapLocationEditor({ map, entry, onSave }) {
     return () => marker.current.remove();
   }, [map, position.latitude, position.longitude]);
 
-  async function save(event) {
+  function pasteCoordinates(event) {
+    const parts = event.clipboardData.getData('text').trim().split(/[,\s]+/);
+    if (parts.length !== 2) return;
+    const [lat, lon] = parts.map(Number);
+    if (!hasCoordinates({ latitude: lat, longitude: lon })) return;
     event.preventDefault();
-    if (saving || !hasCoordinates(position)) return;
+    setLatitude(String(lat));
+    setLongitude(String(lon));
+    setMessage('');
+  }
+
+  async function save(event, remove = false) {
+    event.preventDefault();
+    if (saving || (!remove && !hasCoordinates(position))) return;
+    if (remove && !confirm('Remove this pin from your draft?')) return;
     setSaving(true);
     setMessage('');
     try {
-      await onSave(position);
-      setMessage('Location saved.');
+      await onSave(remove ? null : position);
+      if (remove) {
+        setLatitude('');
+        setLongitude('');
+      }
+      setMessage(remove ? 'Pin removed.' : 'Location saved.');
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -61,8 +77,8 @@ export default function MapLocationEditor({ map, entry, onSave }) {
   return (
     <form className="map-editor-panel" onSubmit={save}>
       <strong>{entry.name}</strong>
-      <p>{map ? 'Click or tap the map to place the pin, or enter coordinates.' : 'Enter the pin coordinates.'}</p>
-      <div className="coordinate-fields">
+      <p>{map ? 'Click the map or paste latitude, longitude into either field.' : 'Enter the pin coordinates.'}</p>
+      <div className="coordinate-fields" onPaste={pasteCoordinates}>
         <label>Latitude<input type="number" min="-90" max="90" step="any" value={latitude} disabled={saving}
           onChange={event => { setLatitude(event.target.value); setMessage(''); }} required /></label>
         <label>Longitude<input type="number" min="-180" max="180" step="any" value={longitude} disabled={saving}
@@ -70,6 +86,7 @@ export default function MapLocationEditor({ map, entry, onSave }) {
       </div>
       <div className="outline-actions">
         <button type="submit" disabled={saving || !hasCoordinates(position)}>{saving ? 'Saving…' : 'Save location'}</button>
+        {hasCoordinates(entry) && <button type="button" disabled={saving} onClick={event => save(event, true)}>Remove pin</button>}
       </div>
       {message && <p role="status">{message}</p>}
     </form>

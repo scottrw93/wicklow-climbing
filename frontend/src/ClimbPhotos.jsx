@@ -4,7 +4,7 @@ import {
   isTopoPhoto, topoLines, topoHitTest, topoPath, topoFinishes, finishColor, finishOutline,
 } from './topoGeometry.js';
 
-const savedMessage = 'Topo saved to the local catalogue.';
+const savedMessage = 'Topo saved to your browser draft.';
 
 // Keep decoded neighbours available when a swipe crosses to a different face.
 const previews = new Map();
@@ -188,21 +188,26 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
     };
   }, [fitOnScreen, size, editing]);
 
-  function addPoint(event) {
-    if (!editing || saving || draft.length >= 512) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-    setDraft(previous => [...previous, [Number(x.toFixed(4)), Number(y.toFixed(4))]]);
+  function pointAt(event) {
+    const bounds = frame.current.getBoundingClientRect();
+    const fraction = n => Number(Math.max(0, Math.min(1, n)).toFixed(4));
+    return [fraction((event.clientX - bounds.left) / bounds.width),
+      fraction((event.clientY - bounds.top) / bounds.height)];
   }
 
-  async function save() {
+  function addPoint(event) {
+    if (!editing || saving || draft.length >= 512 || event.target !== event.currentTarget) return;
+    setDraft([...draft, pointAt(event)]);
+  }
+
+  async function save(remove = false) {
+    if (remove && !confirm('Remove this topo line from the draft?')) return;
     setSaving(true);
     setMessage('');
     try {
-      await onSave(photo.src, draft);
+      await onSave(photo.src, remove ? null : draft);
       setDraft(null);
-      setMessage(savedMessage);
+      setMessage(remove ? 'Line removed.' : savedMessage);
     } catch (error) {
       setMessage(error.message || 'Could not save the topo. Try again.');
     } finally {
@@ -223,26 +228,37 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
             {size && <TopoCanvas size={size} lines={displayLines} />}
             {size && isTopo && !editing && <button className="topo-photo-trigger" type="button"
               aria-label="Expand topo" title="Expand topo" {...topoActions(lines, size, onRoute, () => setExpanded(true), onPreview)} />}
-            {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
+            {size && editing && <div className="topo-hit-area" onClick={addPoint}>
+              {draft.map(([x, y], i) => <button key={i} type="button" className="topo-handle"
+                aria-label={'Point ' + (i + 1)} title="Drag to move, double-click to delete"
+                style={{ left: x * 100 + '%', top: y * 100 + '%' }}
+                onPointerDown={event => event.currentTarget.setPointerCapture(event.pointerId)}
+                onPointerMove={event => {
+                  if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                  const point = pointAt(event);
+                  setDraft(previous => previous.map((p, index) => index === i ? point : p));
+                }}
+                onDoubleClick={() => setDraft(draft.filter((_, index) => index !== i))} />)}
+            </div>}
           </div>
           {!isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
           {size && onSave && <div className="topo-actions">
-            <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
-              {editing ? 'Close drawing' : 'Draw topo'}
+            <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : photo.topo?.points ?? []); }}>
+              {editing ? 'Cancel' : photo.topo ? 'Edit line' : 'Draw topo'}
             </button>
+            {editing && photo.topo && <>
+              <button type="button" onClick={() => setDraft([])}>Redraw</button>
+              <button type="button" onClick={() => save(true)}>Remove line</button>
+            </>}
             {editing && <button type="button" disabled={saving || !draft.length}
               onClick={() => setDraft(draft.slice(0, -1))}>Undo point</button>}
-            {editing && <button type="button" disabled={saving || draft.length < 2} onClick={save}>
+            {editing && <button type="button" disabled={saving || draft.length < 2} onClick={() => save()}>
               {saving ? 'Saving…' : 'Save topo'}
             </button>}
           </div>}
           {!editing && note && <p className="topo-note">{note}</p>}
           {editing && <div className="topo-editor">
-            <p>Tap the start, then add points along the climb through to the finish.</p>
-            {draft.length >= 2 && <label>Topo JSON
-              <textarea readOnly value={JSON.stringify({ draft: true, points: draft })}
-                onFocus={event => event.target.select()} />
-            </label>}
+            <p>Click from start to finish. Drag a point to move it or double-click to remove it.</p>
           </div>}
           {message && <p className="topo-note" role="status">{message}</p>}
           {expanded && <TopoViewer photo={photo} size={size} lines={lines} onRoute={onRoute} onClose={() => setExpanded(false)} />}

@@ -67,7 +67,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, rock, onHideMap, onCrag, onSector, onClimb, onRock, onSaveOutline, onSaveLocation }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, rock, onHideMap, onCrag, onSector, onClimb, onRock, onSaveOutline, onSaveLocation, onSaveParking, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -76,13 +76,11 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
   const [basemap, setBasemap] = useState('map');
   const [status, setStatus] = useState('loading');
   const [mapDetail, setMapDetail] = useState('crag');
-  const [editor, setEditor] = useState(null);
   const entry = climb ?? rock ?? sector ?? crag;
   const sectorScope = crag ? `${crag.id}/${sector?.id ?? ''}` : `region:${allCrags.length}`;
   const fitScope = rock ? `${sectorScope}/rock/${rock.id}` : !sector && crag?.parking
     ? `${sectorScope}/parking/${coordinates(crag.parking)}` : sectorScope;
   const editorScope = climb ? `${fitScope}/${climb.id}` : fitScope;
-  const openEditor = editor?.scope === editorScope ? editor.mode : null;
   const editingArea = openEditor === 'outline' ? sector ?? crag : null;
   const outlines = useMemo(() => outlineFeatures(groups, editingArea), [groups, editingArea]);
   const locationLabel = climb ? 'climb' : rock ? 'boulder' : sector ? 'sector' : 'crag';
@@ -158,7 +156,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
       if (!sector && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
       if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
         const hasRockDetail = rockPoints.length || sector?.climbs.some(hasCoordinates);
-        const zoom = hasRockDetail ? rockZoom + 1 : crag ? 15 : 10;
+        const zoom = !mapped.length ? 10 : hasRockDetail ? rockZoom + 1 : crag ? 15 : 10;
         instance.jumpTo({ center: mapped[0] ?? wicklowCenter, zoom });
         return;
       }
@@ -194,7 +192,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
     }
     const coincident = new Map();
     for (const { crag: area, sectors } of groups) {
-      if (mapDetail === 'crag' && !(area === crag && crag.parking)) {
+      if ((mapDetail === 'crag' && !(area === crag && crag.parking)) || !sectors.some(group => hasCoordinates(group.sector) || group.climbs.some(hasCoordinates) || group.sector.rocks?.length)) {
         if (hasCoordinates(area)) markers.push(addMarker(instance, area, 'crag', area === crag, onCrag));
         continue;
       }
@@ -239,15 +237,19 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
     map.current.setStyle(value === 'terrain' ? topoStyle : streetStyle, { diff: false });
   }
 
+  const pin = openEditor === 'parking' ? crag?.parking : openEditor === 'location' ? entry : null;
+  useEffect(() => {
+    if (!map.current || !hasCoordinates(pin)) return;
+    const zoom = climb || rock ? rockZoom + 1 : sector ? sectorZoom + 2 : 14;
+    map.current.jumpTo({ center: coordinates(pin), zoom: Math.max(map.current.getZoom(), zoom) });
+  }, [openEditor, pin?.latitude, pin?.longitude, locationLabel]);
+
   function toggleEditor(mode) {
     if (openEditor === mode) {
       setEditor(null);
       return;
     }
-    setEditor({ scope: editorScope, mode });
-    if (mode === 'location' && map.current && hasCoordinates(entry)) {
-      map.current.jumpTo({ center: coordinates(entry), zoom: Math.max(map.current.getZoom(), sector ? 17 : 14) });
-    }
+    setEditor(mode);
   }
 
   return (
@@ -268,6 +270,10 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
             {openEditor === 'outline' ? 'Close outlines' : 'Edit map outlines'}
           </button>}
         </>}
+        {onSaveParking && <button type="button" className="map-fit" aria-expanded={openEditor === 'parking'}
+          onClick={() => toggleEditor('parking')}>{openEditor === 'parking' ? 'Close parking' : crag.parking ? 'Move parking' : 'Add parking'}</button>}
+        {openEditor === 'parking' && onSaveParking && <MapLocationEditor key="parking"
+          map={map.current} entry={{ ...crag.parking, name: crag.name + ' parking' }} onSave={onSaveParking} />}
         {onSaveLocation && <button type="button" className="map-fit" aria-expanded={openEditor === 'location'}
           onClick={() => toggleEditor('location')}>
           {openEditor === 'location' ? 'Close location editor' : `${hasCoordinates(entry) ? 'Edit' : 'Add'} ${locationLabel} location`}

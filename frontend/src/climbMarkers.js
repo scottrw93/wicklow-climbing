@@ -70,6 +70,7 @@ export function climbMapPosition(climb, sector) {
   let match;
 
   for (const rock of sector.rocks ?? []) {
+    if (climb.rockId && rock.id !== climb.rockId) continue;
     const ring = rock.outline?.coordinates?.[0];
     if (rock.outline?.type !== 'Polygon' || !ring || ring.length < 4) continue;
     const candidate = nearestEdge(ring, longitude, latitude);

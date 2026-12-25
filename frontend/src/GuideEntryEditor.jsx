@@ -44,7 +44,7 @@ function EntryField({ field, value, onChange }) {
   );
 }
 
-export default function GuideEntryEditor({ entry, kind, onSave }) {
+export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) {
   const fields = kind === 'climb' ? [...commonFields, ...climbFields] : commonFields;
   const initial = useRef(null);
   const [draft, setDraft] = useState(null);
@@ -54,6 +54,7 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
 
   function begin() {
     initial.current = initialValues(entry, fields);
+    if (kind === 'climb') initial.current.rockId = entry.rockId ?? '';
     if (kind === 'crag') {
       const parking = entry.parking;
       initial.current.parking = parking ? `${parking.latitude}, ${parking.longitude}` : '';
@@ -73,6 +74,23 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
       rowIndex === index ? { ...row, [field]: value } : row) }));
   }
 
+  function rowButtons(key, index) {
+    const label = key === 'details' ? 'detail' : 'photo';
+    function move(step) {
+      const rows = [...draft[key]];
+      const [row] = rows.splice(index, 1);
+      rows.splice(index + step, 0, row);
+      setField(key, rows);
+    }
+    return <div className="row-buttons">
+      {draft[key].length > 1 && <>
+        <button type="button" disabled={!index} aria-label={'Move ' + label + ' up'} onClick={() => move(-1)}>↑</button>
+        <button type="button" disabled={index === draft[key].length - 1} aria-label={'Move ' + label + ' down'} onClick={() => move(1)}>↓</button>
+      </>}
+      <button type="button" onClick={() => removeRow(key, index)}>Remove {label}</button>
+    </div>;
+  }
+
   function removeRow(key, index) {
     setDraft(previous => ({ ...previous, [key]: previous[key].filter((_, rowIndex) => rowIndex !== index) }));
   }
@@ -89,6 +107,7 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
     for (const { key, kind } of fields) {
       if (kind === 'number' && key in changes) changes[key] = changes[key] === '' ? null : Number(changes[key]);
     }
+    if (changes.rockId === '') changes.rockId = null;
     if ('parking' in changes || 'parkingNote' in changes) {
       const location = draft.parking.trim();
       const note = draft.parkingNote.trim();
@@ -126,6 +145,13 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
     </div>
   );
 
+  const available = new Map();
+  for (const item of [crag, ...crag.sectors.flatMap(group => [group, ...group.climbs, ...(group.rocks ?? [])])]) {
+    for (const photo of item.photos ?? []) {
+      if (!draft.photos.some(row => row.src === photo.src)) available.set(photo.src, photo);
+    }
+  }
+
   return (
     <form className="guide-entry-editor" aria-label={`Edit ${kind} details`} onSubmit={save}>
       <fieldset className="entry-fields" disabled={saving}>
@@ -133,6 +159,12 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
         {fields.map(field => <EntryField key={field.key} field={field} value={draft[field.key]}
           onChange={value => setField(field.key, value)} />)}
 
+        {kind === 'climb' && !!sector.rocks?.length && <label>Boulder or cliff
+          <select value={draft.rockId} onChange={event => setField('rockId', event.target.value)}>
+            <option value="">Match by location</option>
+            {sector.rocks.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+        </label>}
         {kind === 'crag' && <fieldset>
           <legend>Parking</legend>
           <label>Parking coordinates<input placeholder="Latitude, longitude" value={draft.parking}
@@ -150,12 +182,22 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
               onChange={event => updateRow('details', index, 'text', event.target.value)} /></label>
             <label>Link<input value={row.url} maxLength={2048}
               onChange={event => updateRow('details', index, 'url', event.target.value)} /></label>
-            <button type="button" onClick={() => removeRow('details', index)}>Remove detail</button>
+            {rowButtons('details', index)}
           </fieldset>
         ))}
         <button type="button" onClick={() => addRow('details')}>Add detail</button>
 
         <h2>Photos</h2>
+        {available.size > 0 && <details>
+          <summary>Reuse a photo from {crag.name}</summary>
+          <div className="photo-library">
+            {Array.from(available.values(), ({ src, alt, isTopo }) =>
+              <button type="button" key={src} title={alt || src}
+                onClick={() => setField('photos', [...draft.photos, { src, alt: alt ?? '', caption: '', isTopo: Boolean(isTopo) }])}>
+                <img src={src} loading="lazy" alt={alt || src} />
+              </button>)}
+          </div>
+        </details>}
         {draft.photos.map((photo, index) => (
           <fieldset key={index}>
             <legend>Photo {index + 1}</legend>
@@ -167,7 +209,7 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
               onChange={event => updateRow('photos', index, 'caption', event.target.value)} /></label>
             <label className="photo-topo-option"><input type="checkbox" checked={photo.isTopo}
               onChange={event => updateRow('photos', index, 'isTopo', event.target.checked)} /> Photo has printed topo markings</label>
-            <button type="button" onClick={() => removeRow('photos', index)}>Remove photo</button>
+            {rowButtons('photos', index)}
           </fieldset>
         ))}
         <button type="button" onClick={() => addRow('photos')}>Add photo</button>

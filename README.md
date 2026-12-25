@@ -1,20 +1,18 @@
 # Wicklow Climbing
 
-A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, search by name or grade, filter by discipline, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
+A static React climbing guide for County Wicklow. Browse crags and sectors on an interactive map, search by name or grade, filter by discipline, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
 The catalogue covers Luggala and Lough Dan. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
-Requires JDK 17+, Node.js 22+ with npm, and curl. The start script builds the React frontend and compiles the Java editor. The first run installs npm packages and downloads and verifies Gson from Maven Central.
+Use Node.js 24 and npm. The start script installs dependencies as needed and runs Vite.
 
 ```sh
 ./scripts/start
 ```
 
-Open <http://localhost:8080>. The Java server serves both the compiled React app and its API. Stop it with Ctrl+C. Use `PORT=8081 ./scripts/start` to run on another port.
-
-For frontend development, run `./scripts/start` in one terminal and `npm --prefix frontend run dev` in another. Open the URL printed by Vite. Vite proxies API calls to port 8080 by default. Set `WICKLOW_API_URL` on the Vite process if you change the backend address.
+Open <http://localhost:8080>. Stop with Ctrl+C or set `PORT=8081` to change the port.
 
 ## Edit the guide
 
@@ -22,24 +20,33 @@ Entries are nested as **region → crag → sector**, with boulders, cliffs and 
 
 Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
-Open an entry in the local guide and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
+Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Open an entry and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
 
-**Save changes** writes directly to [backend/data/wicklow.json](backend/data/wicklow.json) or the file selected by `GUIDE_FILE`. Use the map tools below for pins and outlines. Editing is enabled by `./scripts/start` on localhost and disabled by `TOPO_EDIT=false ./scripts/start`. Cloudflare Pages serves a read-only copy of the guide.
+1. On the home page, choose **+ Add crag**. Inside a crag, choose **+ Add sector**. Inside a sector, choose **+ Add climb** or **+ Add boulder**. Creating a climb from a boulder links it automatically. Set **Boulder or cliff** to change the link.
+2. After creation, click the map or paste a latitude and longitude pair into either coordinate field. Select **Save location**. Close the location editor to skip placement. Use **Add parking** on a crag map to place the parking pin.
+3. **Organise** changes list order, moves entries to another parent or removes them. Moving to a different parent changes the share link. Renaming preserves it. **Review → Undo last save** can step back through up to ten saves in this tab before reload.
+
+**Save changes** stores a draft in this browser’s local storage, including a copy of the original guide. Select **Review** to see edited fields or switch back to the published guide. After a reload, choose **Draft → Resume editing**. Download a backup before clearing site data or changing devices. Each origin has its own draft.
+
+### Propose changes
+
+1. Select **Review → Submit changes** on the production website. Enter a public name or nickname and a short description. Leave the optional public email blank for privacy.
+2. Complete the Turnstile check and select **Create pull request**. Follow the returned GitHub link to track review. No contributor account is required. The branch and all submitted information are public.
+3. After merge and deployment, verify the published guide and discard your local draft. If another edit conflicts, reconcile it against the latest guide before submitting.
+
+**Download or submit manually** offers a patch, a full JSON download, and a GitHub editor link. The editor option requires signing into GitHub and pasting the updated file into a branch. A patch contains only edits and a digest identifying the base guide. To preview a downloaded patch against a matching checkout, run `node frontend/scripts/preview-patch.mjs /path/to/patch.json > /tmp/guide-preview.json`. Inspect the diff before replacing the catalogue.
 
 ### Photos and topos
 
-Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTP(S) image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
+Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTPS image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
 
-For a gallery photo, select **Edit topos** first. Use **Draw topo** to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`).
+For a gallery photo, select **Edit topos** first. Use **Draw topo** to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in your browser draft.
 
-The editor also shows the generated JSON for manual copying. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines appear automatically. Select a route line, start number or finish marker on a shared topo to open that climb. Tap the current route or empty rock to enlarge the photo.
-
-- `GET /api/guide` returns the catalogue as JSON.
-- `GET /api/health` checks that the Java process is responding.
+Choose **Edit line** to drag saved points, double-click a point to delete it, redraw the line or remove it. In the details editor, choose **Reuse a photo** to share an existing image without copying another route’s line. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines appear automatically. Select a route line, start number or finish marker on a shared topo to open that climb. Tap the current route or empty rock to enlarge the photo.
 
 ## Install the web app
 
-Open [Wicklow Climbing](https://wicklow-climbing.pages.dev/) in Safari on iPhone
+Open [Wicklow Climbing](https://wicklow.dreap.rocks/) in Safari on iPhone
 and choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if shown.
 On Android, use **Install app** in Chrome. Launch the new icon while connected,
 open **Downloads**, and download the crags you need. Wait for **Saved offline**
@@ -63,27 +70,27 @@ Map detail changes as you zoom anywhere in Wicklow. Crag pins appear below zoom 
 
 ### Add or move a map pin
 
-Open the climb, sector or crag you want to place. On a phone, select **Show map**. Select **Add location** or **Edit location** for that entry in the map toolbar.
+Open the climb, sector or crag you want to place. Open the map. Select **Place on map** or **Move pin**.
 
-Click or tap the map to place the pin, or enter latitude and longitude in decimal degrees. Select **Save location** to write the coordinates to `backend/data/wicklow.json` or your configured `GUIDE_FILE`. The editor uses the local `TOPO_EDIT` setting.
+Click or tap the map to place the pin, or enter latitude and longitude in decimal degrees. Select **Save location** to save the coordinates in your draft.
 
 Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. An individual pin inside or within 12 m of a mapped rock in the sector snaps to the nearest outline edge on the map. The saved coordinates keep the position you entered. Clicking the pin opens the climb and lists other climbs matched to that rock. When no climbs have individual coordinates, the sector pin stays visible at high zoom. Use the numbered topo to locate each start.
 
 ### Draw map outlines
 
-Open a crag or sector in the local guide. On a phone, select **Show map**. Then select **Edit map outlines**.
+Open a crag or sector in edit mode. Open the map. Then select **Edit map outlines**.
 
 1. Under **Shape**, choose the crag or sector boundary. On a sector page you can also choose **Add a boulder or cliff** and name the rock.
 2. Select **Draw outline** and tap around the outside of the area or rock in order. You can pan and zoom between corners. Use **Undo** to remove the last corner.
-3. Select **Save outline**. The editor closes the polygon and saves it directly to the catalogue. To change a saved shape, select it, choose **Edit outline**, then adjust by undoing corners or choosing **Redraw**.
+3. Select **Save outline**. The editor closes the polygon and saves it in your draft. To change a saved shape, select it, choose **Edit outline**, then adjust by undoing corners or choosing **Redraw**.
 
-Crag boundaries appear from zoom 11 to below 13, and sector boundaries appear from zoom 13 to below 17. The selected boundary stays visible while the outline editor is open. The editor stores GeoJSON polygons in longitude/latitude order. Local editing uses the same `TOPO_EDIT` setting as topo saving.
+Crag boundaries appear from zoom 11 to below 13, and sector boundaries appear from zoom 13 to below 17. The selected boundary stays visible while the outline editor is open. The editor stores GeoJSON polygons in longitude/latitude order.
 
 ## Publish to Cloudflare Pages
 
-The local Java editor remains the source of changes. Each branch push triggers
+Pushes outside `guide-submissions/**` trigger
 [GitHub Actions](.github/workflows/pages.yml). Push `main` to update the public site.
-Other branches receive public preview URLs. Only push material suitable for publication.
+Other eligible branches receive public preview URLs. Only push material suitable for publication.
 A new push supersedes an unfinished deployment on the same branch.
 
 ### Preview locally
@@ -98,8 +105,16 @@ npm --prefix frontend run preview:pages
 
 Open <http://localhost:8788>. Rebuild after changing the catalogue or a photo.
 The deployable folder is `build/pages`. It includes the React app, referenced photos,
-and static JSON responses for `/api/guide`, `/api/topos` and `/api/health`.
-The local editor uses a separate build in `frontend/dist`.
+and static files `wicklow.json` and `downloads.json`.
+
+### One-time submission setup
+
+The public site serves static files except for `/api/submit`. Wrangler bundles `frontend/functions` during deployment from the frontend directory. The function only accepts production hostnames. Local and preview builds support draft editing and downloads.
+
+1. Run `node frontend/scripts/setup-github.mjs`, open the printed loopback address while signed in as the repository owner, and register the private GitHub App. Install it only on `scottrw93/wicklow-climbing`. The app needs Contents and Pull requests write access. Keep the resulting `~/.wicklow-guide-app.json` private.
+2. Provide `PAGES_TOKEN` with Cloudflare Pages Edit and `TURNSTILE_TOKEN` with Turnstile Edit. These default to local files `~/.cloudeflare` and `~/.cloudflare-dns` respectively. For a `cfk_` Global API Key, the setup script uses `CLOUDFLARE_EMAIL` or the Git author email. Set `CLOUDFLARE_ACCOUNT_ID` if the Pages token cannot read the dreap.rocks zone.
+3. Run `node frontend/scripts/setup-submissions.mjs` to verify access. Add `--apply` to create or reuse the managed widget and set production bindings. The function uses `APP_ID` and `TURNSTILE_SITE_KEY` plus encrypted `APP_KEY` (base64 PKCS#8 DER) and `TURNSTILE_SECRET`. Keep secrets out of preview builds and Vite.
+4. Run `cd frontend && node --test` and deploy main. Verify a small submission and review its diff. The app creates a branch and PR with changes limited to `frontend/public/wicklow.json`. Check accuracy, links, photo rights and any new files before merging. Submission branches are excluded from automatic deployment.
 
 ### Deployment settings
 
@@ -120,6 +135,6 @@ The map was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklo
 
 The [MIT License](LICENSE) covers the original Wicklow Climbing software, build scripts and software documentation.
 
-The license excludes the climbing catalogue, route descriptions, coordinates, topo lines, photographs, artwork and guide PDFs. This includes the content in `backend/data/`, `frontend/public/photos/`, `images/` and `frontend/pwa/icon.png`, along with copies bundled into the web app. The project grants no permission to reuse these materials.
+The license excludes the climbing catalogue, route descriptions, coordinates, topo lines, photographs, artwork and guide PDFs. This includes the content in `frontend/public/wicklow.json`, `frontend/public/photos/`, `images/` and `frontend/pwa/icon.png`, along with copies bundled into the web app. The project grants no permission to reuse these materials.
 
 Third-party software, maps and tiles remain subject to their own licenses and attribution requirements.

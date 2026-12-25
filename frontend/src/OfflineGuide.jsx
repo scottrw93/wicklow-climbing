@@ -22,7 +22,7 @@ async function startOffline() {
   } finally {
     clearTimeout(timer);
   }
-  const response = await fetch('/api/downloads');
+  const response = await fetch('/downloads.json');
   if (!response.ok) throw new Error('Downloads unavailable');
   const packs = await response.json();
   const keys = await caches.keys();
