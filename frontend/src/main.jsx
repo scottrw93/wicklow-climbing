@@ -4,7 +4,7 @@ import ClimbPhotos, { isTopoPhoto } from './ClimbPhotos.jsx';
 import PhotoGallery from './PhotoGallery.jsx';
 import GuideDetails from './GuideDetails.jsx';
 import GuideEntryEditor from './GuideEntryEditor.jsx';
-import { climbNumber, rockForClimb } from './climbMarkers.js';
+import { climbNumber, guideNotes, rockForClimb } from './climbMarkers.js';
 import { galleryPhotos, sharedTopoLines } from './topoGeometry.js';
 import OfflineGuide from './OfflineGuide.jsx';
 import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useGuidePosition } from './GuideNavigation.jsx';
@@ -238,7 +238,7 @@ function App() {
   const detailEntry = climb || selectedRock || sector || crag;
   const kind = climb ? 'climb' : selectedRock ? 'boulder' : sector ? 'sector' : 'crag';
   const informationTitle = { climb: 'Route information', boulder: 'Boulder information', sector: 'Sector information', crag: 'Crag information' }[kind];
-  const guideDetails = detailEntry?.details ?? [];
+  const guideDetails = guideNotes(detailEntry, crag);
   const details = detailEntry && <GuideDetails title={informationTitle} entry={detailEntry} details={climb?.lengthMetres
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
@@ -256,6 +256,7 @@ function App() {
   </nav>;
   const onSaveTopo = canEdit ? saveTopo : undefined;
   const topos = <ClimbPhotos entryKey={selectionPath} id="entry-topo" title="Topo"
+    onRoute={sectorPage ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={sectorPage || Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = detailEntry && <PhotoGallery key={selectionPath} name={detailEntry.name}

@@ -54,6 +54,11 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
 
   function begin() {
     initial.current = initialValues(entry, fields);
+    if (kind === 'crag') {
+      const parking = entry.parking;
+      initial.current.parking = parking ? `${parking.latitude}, ${parking.longitude}` : '';
+      initial.current.parkingNote = parking?.note ?? '';
+    }
     setDraft(initial.current);
     setError('');
     setSaved(false);
@@ -83,6 +88,18 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
       JSON.stringify(value) !== JSON.stringify(initial.current[key])));
     for (const { key, kind } of fields) {
       if (kind === 'number' && key in changes) changes[key] = changes[key] === '' ? null : Number(changes[key]);
+    }
+    if ('parking' in changes || 'parkingNote' in changes) {
+      const location = draft.parking.trim();
+      const note = draft.parkingNote.trim();
+      const parts = location.split(',').map(part => part.trim());
+      if ((location || note) && (parts.length !== 2 || parts.some(part => !part || !Number.isFinite(Number(part)))
+        || Math.abs(Number(parts[0])) > 90 || Math.abs(Number(parts[1])) > 180)) {
+        setError('Enter parking as latitude, longitude or clear both parking fields.');
+        return;
+      }
+      changes.parking = location ? { latitude: Number(parts[0]), longitude: Number(parts[1]), note } : null;
+      delete changes.parkingNote;
     }
     if (!Object.keys(changes).length) {
       setDraft(null);
@@ -116,6 +133,13 @@ export default function GuideEntryEditor({ entry, kind, onSave }) {
         {fields.map(field => <EntryField key={field.key} field={field} value={draft[field.key]}
           onChange={value => setField(field.key, value)} />)}
 
+        {kind === 'crag' && <fieldset>
+          <legend>Parking</legend>
+          <label>Parking coordinates<input placeholder="Latitude, longitude" value={draft.parking}
+            onChange={event => setField('parking', event.target.value)} /></label>
+          <label>Parking note<textarea rows={2} maxLength={1000} value={draft.parkingNote}
+            onChange={event => setField('parkingNote', event.target.value)} /></label>
+        </fieldset>}
         <h2>Additional details</h2>
         {draft.details.map((row, index) => (
           <fieldset key={index}>

@@ -227,7 +227,7 @@ final class GuideCatalogue {
         return geometry;
     }
 
-    private static double coordinate(JsonElement input, int limit) {
+    static double coordinate(JsonElement input, int limit) {
         if (input == null || !input.isJsonPrimitive() || !input.getAsJsonPrimitive().isNumber()) {
             throw new IllegalArgumentException("Map coordinates must be numbers.");
         }

@@ -10,6 +10,11 @@
       "description": "Granite cliffs rise above the western shore of Lough Tay. North Gully has five steep sport routes. The Main Face and South Buttress also offer traditional climbing on slabs, walls and overhangs. This guide currently covers North Gully only.",
       "latitude": 53.1083056,
       "longitude": -6.2754721,
+      "parking": {
+        "latitude": 53.11746279863814,
+        "longitude": -6.301792546025301,
+        "note": "Trailhead on the Old Military Road. Break-ins have been reported here."
+      },
       "details": [
         {
           "label": "Access",
@@ -34,11 +39,6 @@
             {
               "label": "Approach",
               "text": "From the trailhead on Old Military Road, allow about 25 minutes to reach the summit. Follow the smaller trail to the left for another 15 minutes down to the top of the gully. Parts of the walk are boggy. Break-ins have been reported at the trailhead car park. Alternative roadside lay-bys are exposed."
-            },
-            {
-              "label": "Trailhead parking",
-              "text": "",
-              "url": "https://maps.app.goo.gl/M8UqpdF6gj7A1V9o6"
             },
             {
               "label": "Crag pin",
@@ -94,6 +94,16 @@
               "src": "/photos/luggala/north-gully-climbing.webp",
               "alt": "Climber on the overhanging North Gully granite",
               "caption": "Climbing in the North Gully"
+            },
+            {
+              "src": "/photos/luggala/north-gully-lough-tay.webp",
+              "alt": "A climber in blue on the granite face above Lough Tay and the autumn woods",
+              "caption": "Above Lough Tay"
+            },
+            {
+              "src": "/photos/luggala/north-gully-roof.webp",
+              "alt": "A climber silhouetted beneath the North Gully overhang with Lough Tay below",
+              "caption": "Under the North Gully roof"
             }
           ],
           "climbs": [
@@ -902,11 +912,6 @@
                       ]
                     ]
                   }
-                },
-                {
-                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-                  "alt": "Alternate view of the rock face at Squall, Lough Dan",
-                  "caption": "Squall · Alternate view"
                 }
               ],
               "details": [

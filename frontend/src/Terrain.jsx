@@ -4,7 +4,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import MapOutlineEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
 import MapLocationEditor from './MapLocationEditor.jsx';
-import { climbMapPosition, climbNumber, hasCoordinates, rockMapPosition } from './climbMarkers.js';
+import { climbMapPosition, climbNumber, coordinatesLink, hasCoordinates, rockMapPosition } from './climbMarkers.js';
 import { rockZoom, sectorZoom } from './mapZoom.js';
 
 setWorkerUrl(workerUrl);
@@ -34,17 +34,22 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `map-pin map-pin-${category} ${category === 'climb' ? 'numbered-map-pin' : ''} ${selected ? 'selected' : ''}`;
-  if (category !== 'crag') button.setAttribute('aria-pressed', String(selected));
+  if (category !== 'crag' && category !== 'parking') button.setAttribute('aria-pressed', String(selected));
 
   const dot = document.createElement('span');
   dot.className = 'pin-dot';
   dot.setAttribute('aria-hidden', 'true');
-  dot.textContent = category === 'crag' ? item.sectors.length : category === 'climb' ? number : '•';
+  dot.textContent = category === 'parking' ? 'P' : category === 'crag' ? item.sectors.length : category === 'climb' ? number : '•';
 
   const label = document.createElement('span');
   label.className = 'pin-name';
   label.textContent = item.name;
 
+  if (category === 'parking') {
+    button.setAttribute('aria-label', `Open ${item.name} parking in Google Maps`);
+    button.title = button.getAttribute('aria-label');
+    label.textContent = 'Parking';
+  }
   if (category !== 'rock') button.append(dot);
   if (category === 'climb') {
     const name = `${number}. ${item.name}`;
@@ -74,7 +79,8 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
   const [editor, setEditor] = useState(null);
   const entry = climb ?? rock ?? sector ?? crag;
   const sectorScope = crag ? `${crag.id}/${sector?.id ?? ''}` : `region:${allCrags.length}`;
-  const fitScope = rock ? `${sectorScope}/rock/${rock.id}` : sectorScope;
+  const fitScope = rock ? `${sectorScope}/rock/${rock.id}` : !sector && crag?.parking
+    ? `${sectorScope}/parking/${coordinates(crag.parking)}` : sectorScope;
   const editorScope = climb ? `${fitScope}/${climb.id}` : fitScope;
   const openEditor = editor?.scope === editorScope ? editor.mode : null;
   const editingArea = openEditor === 'outline' ? sector ?? crag : null;
@@ -147,8 +153,9 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
       const sectorPoints = sector ? [sector, ...sector.climbs].filter(hasCoordinates).map(coordinates).concat(rockPoints) : [];
       const boundary = (rock ?? sector ?? crag)?.outline?.coordinates?.[0];
       const rockPoint = rockMapPosition(rock);
-      const mapped = boundary?.length ? boundary : rockPoint ? [rockPoint]
+      const mapped = boundary?.length ? [...boundary] : rockPoint ? [rockPoint]
         : sectorPoints.length ? sectorPoints : points.filter(hasCoordinates).map(coordinates);
+      if (!sector && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
       if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
         const hasRockDetail = rockPoints.length || sector?.climbs.some(hasCoordinates);
         const zoom = hasRockDetail ? rockZoom + 1 : crag ? 15 : 10;
@@ -181,17 +188,21 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
     }
 
     const markers = [];
+    if (hasCoordinates(crag?.parking)) {
+      markers.push(addMarker(instance, { ...crag.parking, name: crag.name }, 'parking', false,
+        item => window.open(coordinatesLink(item), '_blank', 'noopener,noreferrer')));
+    }
     const coincident = new Map();
     for (const { crag: area, sectors } of groups) {
-      if (mapDetail === 'crag') {
+      if (mapDetail === 'crag' && !(area === crag && crag.parking)) {
         if (hasCoordinates(area)) markers.push(addMarker(instance, area, 'crag', area === crag, onCrag));
         continue;
       }
       for (const { sector: group, climbs } of sectors) {
-        if (hasCoordinates(group) && (mapDetail === 'sector' || !climbs.some(hasCoordinates))) {
+        if (hasCoordinates(group) && (mapDetail !== 'rock' || !climbs.some(hasCoordinates))) {
           markers.push(addMarker(instance, group, 'sector', group === sector, () => onSector(group, area)));
         }
-        if (mapDetail === 'sector') continue;
+        if (mapDetail !== 'rock') continue;
 
         for (const point of climbs) {
           const placement = climbMapPosition(point, group);

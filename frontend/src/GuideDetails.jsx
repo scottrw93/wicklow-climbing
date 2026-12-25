@@ -19,16 +19,16 @@ export default function GuideDetails({ title, entry, details = [] }) {
     <section className="guide-details" aria-label={title}>
       <h2>{title}</h2>
       <dl>
-        {details.map(({ label, text, url }, index) => {
+        {details.map(({ label, text, url, linkText }, index) => {
           const href = safeLink(url);
-          if (href && !text) return <div key={`${label}-${index}`}>
+          if (href && !text && !linkText) return <div key={`${label}-${index}`}>
             <dt><a href={href}>{label} ↗</a></dt>
           </div>;
           return <div key={`${label}-${index}`}>
             <dt>{label}</dt>
             <dd>
               {text && <span>{text}</span>}
-              {href && <a href={href}>Open link</a>}
+              {href && <a href={href} target={linkText ? '_blank' : undefined} rel="noopener noreferrer">{linkText ?? 'Open link'}</a>}
             </dd>
           </div>;
         })}

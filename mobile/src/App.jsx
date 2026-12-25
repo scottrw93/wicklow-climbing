@@ -7,7 +7,7 @@ import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-na
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
-import { climbNumber, coordinatesLink, hasCoordinates, rockForClimb, rockMapPosition } from '../generated/climbMarkers.js';
+import { climbNumber, coordinatesLink, guideNotes, hasCoordinates, rockForClimb, rockMapPosition } from '../generated/climbMarkers.js';
 import { galleryPhotos, sharedTopoLines } from '../generated/topoGeometry.js';
 import { bundledGuide, bundledPhotos, downloadGuide, entryScreen, findEntry, guideLink } from './catalogue';
 import { colors, ui } from './theme';
@@ -94,7 +94,7 @@ function Details({ title = 'Guide information', items, navigation }) {
         {item.text ? <Text style={item.prominent ? ui.body : ui.muted}>{item.text}</Text> : null}
         {(localPhoto || url) && <Pressable accessibilityRole="link" onPress={() =>
           localPhoto ? navigation.push('Photo', { photo: { src: item.url, alt: item.label } }) : openExternal(url)}>
-          <Text style={[ui.body, ui.link]}>{localPhoto ? 'View photo' : 'Open link'}</Text>
+          <Text style={[ui.body, ui.link]}>{localPhoto ? 'View photo' : item.linkText ?? 'Open link'}</Text>
         </Pressable>}
       </View>;
     })}
@@ -103,18 +103,20 @@ function Details({ title = 'Guide information', items, navigation }) {
 
 const isTopo = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 
-function PhotoSection({ title, items, navigation, routeNumber, sharedLines, expandOnTap = false }) {
+function PhotoSection({ title, items, navigation, sectorCragId, routeNumber, sharedLines, expandOnTap = false }) {
   const { online } = useContext(Catalogue);
   if (!items.length) return null;
   return <Section title={title}>
     {items.map(photo => {
       const relatedLines = sharedLines?.get(photo.src);
-      const open = () => navigation.push('Photo', { photo, routeNumber, relatedLines });
+      const open = () => navigation.push('Photo', { photo, routeNumber, relatedLines, sectorCragId });
       return <View key={photo.src} style={{ gap: 7, marginBottom: expandOnTap ? 0 : 8 }}>
         {(isTopo(photo) || relatedLines?.length > 0) && !expandOnTap && <View style={ui.row}>
           <Button label="Expand topo" onPress={open} />
         </View>}
-        <GuidePhoto photo={photo} online={online} onOpen={expandOnTap ? open : undefined}
+        <GuidePhoto onRoute={sectorCragId ? ({ sectorId, climbId }) =>
+          navigation.push('Climb', { cragId: sectorCragId, sectorId, climbId }) : undefined}
+          photo={photo} online={online} onOpen={expandOnTap ? open : undefined}
           routeNumber={routeNumber} relatedLines={relatedLines} />
       </View>;
     })}
@@ -199,7 +201,7 @@ function Entry({ navigation, route }) {
       <Text style={ui.muted}>{crag.name} · {sector.name}</Text>
     </View> : <Text accessibilityRole="header" style={ui.title}>{entry.name}</Text>}
     {!climb && sector && <Text style={ui.muted}>{rock ? `${crag.name} · ${sector.name}` : crag.name}</Text>}
-    {entry === sector && <PhotoSection items={topos} navigation={navigation} sharedLines={sharedLines} expandOnTap />}
+    {entry === sector && <PhotoSection sectorCragId={crag.id} items={topos} navigation={navigation} sharedLines={sharedLines} expandOnTap />}
     {!climb && entry.description ? <Text style={ui.body}>{entry.description}</Text> : null}
     {rock?.locationNote && <Text style={ui.muted}>{rock.locationNote}</Text>}
     {!climb && mapActions}
@@ -235,7 +237,7 @@ function Entry({ navigation, route }) {
       {!climbs.length && <Text style={ui.muted}>No climbs listed here yet.</Text>}
     </Section>}
     <GalleryGrid photos={galleryPhotos(entry, sharedLines)} name={entry.name} online={online} navigation={navigation} />
-    {!climb && <Details items={entry.details} navigation={navigation} />}
+    {!climb && <Details items={guideNotes(entry, crag)} navigation={navigation} />}
     {!climb && entry !== sector && <PhotoSection title="Topo" items={topos} navigation={navigation} sharedLines={sharedLines} />}
   </Page>;
 }
@@ -249,13 +251,22 @@ function MapScreen({ navigation, route }) {
     const firstCorner = entry?.outline?.coordinates?.[0]?.[0];
     const mappedRock = climb ? rockForClimb(climb, sector) : rock;
     const position = hasCoordinates(entry) ? [entry.longitude, entry.latitude] : rockMapPosition(mappedRock) ?? firstCorner;
-    return position ? { position, zoom: climb || rock ? 18 : sector ? 16 : 14 } : null;
+    if (entry === crag && hasCoordinates(crag?.parking)) {
+      const bounds = [crag.parking, crag, ...crag.sectors].filter(hasCoordinates).map(item => [item.longitude, item.latitude]);
+      return { bounds, cragId: crag.id };
+    }
+    return position ? { position, cragId: crag?.id, zoom: climb || rock ? 18 : sector ? 16 : 14 } : null;
   }, [guide, route.params]);
   const source = useMemo(() => ({ html: mapDocument(guide, focus) }), [guide, focus]);
 
   function select(event) {
     try {
       const { type, ids } = JSON.parse(event.nativeEvent.data);
+      if (type === 'parking') {
+        const url = coordinatesLink(guide.crags.find(area => area.id === ids?.cragId)?.parking);
+        if (url) openExternal(url);
+        return;
+      }
       if (type !== 'entry' || !ids || typeof ids.cragId !== 'string') return;
       const screen = entryScreen(ids);
       const entry = findEntry(guide, ids);
@@ -282,7 +293,7 @@ function MapScreen({ navigation, route }) {
   </SafeAreaView>;
 }
 
-function FullPhoto({ route }) {
+function FullPhoto({ route, navigation }) {
   const { online } = useContext(Catalogue);
   const [width, setWidth] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -295,7 +306,9 @@ function FullPhoto({ route }) {
     <View style={{ flex: 1 }} onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
       {width > 0 && <ScrollView horizontal scrollEnabled={zoom > 1} nestedScrollEnabled bounces={false}>
         <ScrollView style={{ width: width * zoom }} nestedScrollEnabled>
-          <GuidePhoto photo={route.params.photo} online={online} routeNumber={route.params.routeNumber}
+          <GuidePhoto onRoute={route.params.sectorCragId ? ({ sectorId, climbId }) =>
+            navigation.replace('Climb', { cragId: route.params.sectorCragId, sectorId, climbId }) : undefined}
+            photo={route.params.photo} online={online} routeNumber={route.params.routeNumber}
             relatedLines={route.params.relatedLines} />
         </ScrollView>
       </ScrollView>}

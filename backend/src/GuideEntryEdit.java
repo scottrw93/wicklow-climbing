@@ -19,7 +19,8 @@ final class GuideEntryEdit {
         JsonObject result = new JsonObject();
         for (var field : changes.entrySet()) {
             String key = field.getKey();
-            if (!COMMON_FIELDS.contains(key) && !(climb && CLIMB_FIELDS.contains(key))) {
+            boolean parking = key.equals("parking") && entry.has("sectors");
+            if (!parking && !COMMON_FIELDS.contains(key) && !(climb && CLIMB_FIELDS.contains(key))) {
                 throw new IllegalArgumentException("This field cannot be edited here: " + key);
             }
             JsonElement value = field.getValue();
@@ -28,6 +29,7 @@ final class GuideEntryEdit {
                 case "description", "start", "line", "locationNote" -> new JsonPrimitive(text(value, key, 6000, false));
                 case "type" -> discipline(value);
                 case "lengthMetres", "topoNumber" -> positiveNumber(value, key);
+                case "parking" -> parking(value);
                 case "details" -> details(value);
                 case "photos" -> photos(value, entry.getAsJsonArray("photos"));
                 default -> throw new IllegalStateException("Missing validation for " + key);
@@ -38,6 +40,16 @@ final class GuideEntryEdit {
             if (field.getValue().isJsonNull()) entry.remove(field.getKey());
             else entry.add(field.getKey(), field.getValue());
         }
+        return result;
+    }
+
+    private static JsonElement parking(JsonElement value) {
+        if (value.isJsonNull()) return JsonNull.INSTANCE;
+        JsonObject input = object(value, "Parking");
+        JsonObject result = new JsonObject();
+        result.addProperty("latitude", GuideCatalogue.coordinate(input.get("latitude"), 90));
+        result.addProperty("longitude", GuideCatalogue.coordinate(input.get("longitude"), 180));
+        result.addProperty("note", text(input.get("note"), "Parking note", 1000, false));
         return result;
     }
 

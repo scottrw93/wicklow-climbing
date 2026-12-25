@@ -11,6 +11,14 @@ export function coordinatesLink(entry) {
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([entry.latitude, entry.longitude].join(','));
 }
 
+export function guideNotes(entry, crag) {
+  const details = entry?.details ?? [];
+  const parking = crag?.parking;
+  if (!hasCoordinates(parking) || (entry !== crag && !crag.sectors.includes(entry))) return details;
+  const link = { label: 'Parking', url: coordinatesLink(parking), linkText: 'Open parking in Google Maps ↗' };
+  return entry === crag ? [{ ...link, text: parking.note }, ...details] : [...details, link];
+}
+
 export const climbNumber = (climb, sector) => climb.topoNumber ?? (sector.climbs.findIndex(item => item.id === climb.id) + 1);
 
 export function rockMapPosition(rock) {

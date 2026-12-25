@@ -18,6 +18,9 @@ export function mapDocument(guide, focus) {
 
   for (const crag of guide.crags) {
     const cragId = crag.id;
+    if (focus?.cragId === cragId && hasCoordinates(crag.parking)) {
+      for (const level of Object.keys(pins)) addPin(level, 'P', coordinates(crag.parking), { cragId, parking: true });
+    }
     if (hasCoordinates(crag)) addPin('crag', crag.name, coordinates(crag), { cragId });
     if (crag.outline) outlines.push({ type: 'Feature', geometry: crag.outline, properties: { level: 'crag' } });
     for (const sector of crag.sectors) {
@@ -47,6 +50,7 @@ export function mapDocument(guide, focus) {
 <style>
   body, #map { position:absolute; inset:0; margin:0; background:#e7eddf; }
   button.pin { position:absolute; transform:translate(-50%,-50%); border:1px solid #fffdf5; border-radius:12px; font:700 13px system-ui; padding:6px 9px; color:white; background:#234839; white-space:nowrap; box-shadow:0 1px 5px #1c322940; }
+  button.parking { background:#185ba4; border-radius:7px; font-size:17px; }
   button.numbered { min-width:29px; height:29px; border-radius:50%; padding:4px; background:#82472f; }
   button.rock { transform:translate(-50%,-100%); background:#fffdf5; border-color:#82472f; color:#1c3229; }
   #status { position:absolute; pointer-events:none; z-index:1000; top:12px; left:12px; max-width:calc(100% - 85px); margin:0; border-radius:9px; padding:8px 10px; background:#fffdf5; color:#1c3229; font:600 13px system-ui; }
@@ -61,7 +65,9 @@ const status = document.getElementById('status');
 const latLng = ([longitude, latitude]) => [latitude, longitude];
 try {
   const map = L.map('map', { maxZoom: 21, zoomControl: false });
-  if (!focus && pins.crag.length > 1) {
+  if (focus?.bounds) {
+    map.fitBounds(focus.bounds.map(latLng), { padding: [64, 86], maxZoom: 16 });
+  } else if (!focus && pins.crag.length > 1) {
     map.fitBounds(pins.crag.map(pin => latLng(pin.position)), { padding: [34, 52], maxZoom: ${sectorLevel - 1} });
   } else {
     map.setView(latLng(focus?.position ?? pins.crag[0]?.position ?? [-6.37, 53.045]), focus ? focus.zoom + 1 : 11);
@@ -103,12 +109,12 @@ try {
       const button = document.createElement('button');
       const numbered = item.number != null;
       button.type = 'button';
-      button.className = 'pin' + (numbered ? ' numbered' : item.ids.rockId ? ' rock' : '');
+      button.className = 'pin' + (item.ids.parking ? ' parking' : numbered ? ' numbered' : item.ids.rockId ? ' rock' : '');
       button.textContent = numbered ? item.number : item.label;
-      button.setAttribute('aria-label', numbered ? item.number + '. ' + item.label : item.label);
+      button.setAttribute('aria-label', item.ids.parking ? 'Open parking in Google Maps' : numbered ? item.number + '. ' + item.label : item.label);
       button.addEventListener('click', event => {
         event.stopPropagation();
-        window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'entry', ids: item.ids }));
+        window.ReactNativeWebView?.postMessage(JSON.stringify({ type: item.ids.parking ? 'parking' : 'entry', ids: item.ids }));
       });
       const stack = numbered ? groups.get(key(item)) : null;
       const horizontal = stack ? (stack.indexOf(item) - (stack.length - 1) / 2) * 30 : 0;

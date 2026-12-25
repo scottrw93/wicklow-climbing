@@ -104,6 +104,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .photo-frame canvas { pointer-events: none; }
 .topo-hit-area { cursor: crosshair; }
 .climb-photo figcaption { margin: 6px 0 10px; color: var(--muted); font-size: 12px; }
+.climb-photo > .topo-actions { margin-top: 8px; }
 .topo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .topo-actions button { padding: 6px 9px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 650; }
 .topo-actions button:disabled { opacity: .55; }
@@ -141,6 +142,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .map-pin { display: flex; align-items: center; gap: 4px; padding: 0; background: transparent; border: 0; color: var(--ink); border-radius: 18px; }
 .pin-dot { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 5px; border: 2px solid #fbfaf4; border-radius: 16px; background: #23483a; color: white; font-size: 12px; font-weight: 750; box-shadow: 0 2px 7px #2634214d; }
 .pin-name { border-radius: 6px; background: #fffef5; box-shadow: 0 2px 7px #2634212a; padding: 4px 7px; font-size: 12px; font-weight: 750; white-space: nowrap; }
+.map .map-pin-parking .pin-dot { background: #185ba4; border-radius: 7px; font-size: 17px; }
 .map-pin-rock .pin-name { border: 1px solid #a86a37; }
 .map-pin-rock.selected .pin-name, .map-pin-rock:hover .pin-name { background: #f3dfc9; }
 .map-pin:hover, .map-pin:focus-visible, .map-pin.selected { z-index: 1; }
@@ -194,6 +196,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
     margin-inline: auto;
   }
 }
+.topo-route-overlay { position: absolute; inset: 0; z-index: 1; }
 .topo-photo-trigger { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in; }
 .topo-photo-trigger:focus-visible { outline-offset: -4px; }
 .topo-viewer { width: min(96vw, 1440px); height: 94dvh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 12px; color: var(--ink); background: var(--surface); }
