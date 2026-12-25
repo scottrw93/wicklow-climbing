@@ -2,13 +2,6 @@
 /frontend/node_modules/
 /frontend/dist/
 .DS_Store
-/mobile/node_modules/
-/mobile/.expo/
-/mobile/generated/
-/mobile/dist/
-/mobile/ios/
-/mobile/android/
-/mobile/.env.local
 
 .wrangler/
 .dev.vars*

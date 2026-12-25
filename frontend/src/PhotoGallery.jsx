@@ -82,15 +82,14 @@ export default function PhotoGallery({ name, photos, editable, onSave }) {
   const [opened, setOpened] = useState(null);
   const [drawing, setDrawing] = useState(false);
   if (!photos.length) return null;
-  const localPhotos = photos.filter(photo => editable.some(item => item.src === photo.src));
   return <section className="gallery" aria-label="Photos">
     <div className="gallery-header">
       <h2>Photos</h2>
-      {onSave && localPhotos.length > 0 && <button type="button" onClick={() => setDrawing(!drawing)}>
+      {onSave && editable.length > 0 && <button type="button" onClick={() => setDrawing(!drawing)}>
         {drawing ? 'Back to gallery' : 'Edit topos'}
       </button>}
     </div>
-    {drawing && localPhotos.length ? localPhotos.map(photo => <ClimbPhoto key={photo.src} photo={photo} onSave={onSave} />)
+    {drawing && editable.length ? editable.map(photo => <ClimbPhoto key={photo.src} photo={photo} onSave={onSave} />)
       : <div className="gallery-grid" data-count={Math.min(3, photos.length)}>
         {photos.slice(0, 3).map((photo, i) => <button type="button" key={photo.src}
           aria-label={`Open photo ${i + 1} of ${photos.length}: ${photo.alt || photo.caption || name}`}

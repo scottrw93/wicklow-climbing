@@ -1,11 +1,11 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import ClimbPhotos, { isTopoPhoto } from './ClimbPhotos.jsx';
+import ClimbPhotos from './ClimbPhotos.jsx';
 import PhotoGallery from './PhotoGallery.jsx';
 import GuideDetails from './GuideDetails.jsx';
 import GuideEntryEditor from './GuideEntryEditor.jsx';
 import { climbNumber, guideNotes, rockForClimb } from './climbMarkers.js';
-import { galleryPhotos, sharedTopoLines } from './topoGeometry.js';
+import { entryPhotos, isTopoPhoto, sharedTopoLines } from './topoGeometry.js';
 import OfflineGuide from './OfflineGuide.jsx';
 import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useGuidePosition } from './GuideNavigation.jsx';
 import './styles.css';
@@ -56,7 +56,6 @@ function App() {
   const [selection, setSelection] = useState(readSelection);
   const [search, setSearch] = useState('');
   const [type, setType] = useState(filters[0]);
-  const [grade, setGrade] = useState('');
   const [desktop, setDesktop] = useState(() => matchMedia('(min-width: 721px)').matches);
   const [mapOpened, setMapOpened] = useState(false);
   useEffect(() => {
@@ -140,17 +139,14 @@ function App() {
   const rock = selectedRock || (climb && rockForClimb(climb, sector));
   const rockClimbs = rock ? sector.climbs.filter(item => rockForClimb(item, sector) === rock) : [];
   const allClimbs = crags.flatMap(item => item.sectors.flatMap(group => group.climbs));
-  const grades = [...new Set(allClimbs.filter(item => type === filters[0] || item.type === type)
-    .map(item => item.grade))].sort();
   const query = search.trim().toLowerCase();
-  const hasFilters = Boolean(query || grade || type !== filters[0]);
+  const hasFilters = Boolean(query || type !== filters[0]);
 
   const terms = query.split(/\s+/);
   function matchingClimbs(area, group) {
     if (!hasFilters) return group.climbs;
     return group.climbs.filter(item =>
       (type === filters[0] || item.type === type)
-      && (!grade || item.grade === grade)
       && terms.every(term => [area.name, group.name, item.name, item.grade, item.type, item.feature]
         .some(value => value?.toLowerCase().includes(term)))
     );
@@ -177,7 +173,6 @@ function App() {
   function resetFilters() {
     setSearch('');
     setType(filters[0]);
-    setGrade('');
   }
 
   function goHome() {
@@ -242,9 +237,7 @@ function App() {
   const details = detailEntry && <GuideDetails title={informationTitle} entry={detailEntry} details={climb?.lengthMetres
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
-  const entryPhotos = detailEntry?.photos ?? [];
-  const isEntryTopoPhoto = photo => isTopoPhoto(photo) || sharedLines.has(photo.src);
-  const topoPhotos = entryPhotos.filter(isEntryTopoPhoto);
+  const { topos: topoPhotos, gallery, editable } = entryPhotos(detailEntry, sharedLines);
   const sectorPage = Boolean(sector && !climb && !selectedRock && topoPhotos.length);
   const mobileView = sectorPage ? (sectorView === 'map' ? 'map' : 'list') : guideView;
   useGuidePosition(selectionPath, mobileView, detailEntry?.name, status === 'ready');
@@ -256,11 +249,11 @@ function App() {
   </nav>;
   const onSaveTopo = canEdit ? saveTopo : undefined;
   const topos = <ClimbPhotos entryKey={selectionPath} id="entry-topo" title="Topo"
-    onRoute={sectorPage ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
+    onRoute={sectorPage || climb ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={sectorPage || Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = detailEntry && <PhotoGallery key={selectionPath} name={detailEntry.name}
-    photos={galleryPhotos(detailEntry, sharedLines)} editable={entryPhotos} onSave={onSaveTopo} />;
+    photos={gallery} editable={editable} onSave={onSaveTopo} />;
   const entryEditor = canEdit && detailEntry
     ? <GuideEntryEditor key={selectionPath} entry={detailEntry} kind={kind} onSave={saveEntry} /> : null;
 
@@ -352,15 +345,9 @@ function App() {
                 <span aria-hidden="true" className="search-icon" />
                 <input type="search" placeholder="Search crags, sectors or climbs" aria-label="Search crags, sectors or climbs" value={search} onChange={event => setSearch(event.target.value)} />
               </label>
-              <div className="filters">
-                <div className="types" aria-label="Climb type">
-                  {types.map(label => <button key={label} type="button" aria-pressed={type === label}
-                    onClick={() => { setType(label); setGrade(''); }}>{label}</button>)}
-                </div>
-                <select aria-label="Grade" value={grade} onChange={event => setGrade(event.target.value)}>
-                  <option value="">Any grade</option>
-                  {grades.map(value => <option key={value}>{value}</option>)}
-                </select>
+              <div className="types" role="group" aria-label="Climb type">
+                {types.map(label => <button key={label} type="button" aria-pressed={type === label}
+                  onClick={() => setType(label)}>{label}</button>)}
               </div>
               <div className="result-heading">
                 <h2>{sector || hasFilters ? 'Climbs' : crag ? 'Sectors' : 'Crags'}</h2>

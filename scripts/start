@@ -1,6 +1,29 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-./scripts/compile-backend
+
+# Reuse installed packages on subsequent local starts.
+if [ ! -x frontend/node_modules/.bin/vite ] || [ frontend/package-lock.json -nt frontend/node_modules/.package-lock.json ] || [ frontend/package.json -nt frontend/node_modules/.package-lock.json ]; then
+  npm --prefix frontend ci
+fi
+npm --prefix frontend run build
+
+mkdir -p build/classes build/lib
+gson=build/lib/gson-2.15.0.jar
+if [ ! -f "$gson" ]; then
+  download=$(mktemp build/lib/gson.XXXXXX)
+  trap 'rm -f "$download"' EXIT
+  curl -fsSL https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar -o "$download"
+  checksum=96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d
+  if command -v sha256sum >/dev/null 2>&1; then
+    printf '%s  %s\n' "$checksum" "$download" | sha256sum -c -
+  else
+    printf '%s  %s\n' "$checksum" "$download" | LC_ALL=C shasum -a 256 -c -
+  fi
+  mv "$download" "$gson"
+fi
+
+javac --release 17 -cp 'build/lib/*' -d build/classes backend/src/*.java
+
 export TOPO_EDIT="${TOPO_EDIT:-true}"
 exec java -cp 'build/classes:build/lib/*' GuideServer

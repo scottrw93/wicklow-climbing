@@ -1,10 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   mutedTopoOpacity, topoLabels, topoStrokes, topoRed, topoHighlight,
-  topoHitTest, topoPath, topoFinishes, finishColor, finishOutline,
+  isTopoPhoto, topoLines, topoHitTest, topoPath, topoFinishes, finishColor, finishOutline,
 } from './topoGeometry.js';
 
-export const isTopoPhoto = photo => photo.isTopo || Boolean(photo.topo?.points?.length);
 const savedMessage = 'Topo saved to the local catalogue.';
 
 // Keep decoded neighbours available when a swipe crosses to a different face.
@@ -125,7 +124,6 @@ function TopoViewer({ photo, size, lines, onRoute, onClose }) {
           <button type="button" onClick={() => setZoom(zoom - 0.5)} disabled={zoom <= 1}>Zoom out</button>
           <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1}>Fit image</button>
           <button type="button" onClick={() => setZoom(zoom + 0.5)} disabled={zoom >= 4}>Zoom in</button>
-          <a href={photo.src} target="_blank" rel="noreferrer">Original image</a>
           <button type="button" onClick={() => dialog.current.close()}>Close</button>
         </div>
       </div>
@@ -159,9 +157,8 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, rout
     setFailed(false);
   }
   const editing = draft !== null;
-  const hasLines = Boolean(photo.topo?.points?.length || relatedLines.length);
-  const points = draft ?? photo.topo?.points;
-  const lines = [...relatedLines, ...(points?.length ? [{ points, routeNumber, selected: true }] : [])];
+  const isTopo = isTopoPhoto(photo, relatedLines);
+  const lines = topoLines(relatedLines, draft ?? photo.topo?.points, routeNumber);
   const note = photo.topo?.note;
 
   useLayoutEffect(() => {
@@ -218,11 +215,11 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onSave, fitOnScreen, rout
                 setSize(imageSize(event.currentTarget));
               }} />
             {size && <TopoCanvas size={size} lines={lines} />}
-            {size && (isTopoPhoto(photo) || hasLines) && !editing && <button className="topo-photo-trigger" type="button"
+            {size && isTopo && !editing && <button className="topo-photo-trigger" type="button"
               aria-label="Expand topo" title="Expand topo" {...topoActions(lines, size, onRoute, () => setExpanded(true))} />}
             {size && editing && <div className="topo-hit-area" aria-hidden="true" onClick={addPoint} />}
           </div>
-          {!isTopoPhoto(photo) && !hasLines && photo.caption && <figcaption>{photo.caption}</figcaption>}
+          {!isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
           {size && onSave && <div className="topo-actions">
             <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : []); }}>
               {editing ? 'Close drawing' : 'Draw topo'}

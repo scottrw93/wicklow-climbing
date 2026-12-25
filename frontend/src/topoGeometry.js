@@ -47,7 +47,7 @@ export function topoFinishes(lines, width, height) {
   return finishes;
 }
 
-// Canvas and native SVG draw the same three strokes, from outside in.
+// Draw the outline, base and dashes from outside in.
 export function topoStrokes(unit, selected) {
   return [
     { color: selected ? topoHighlight : '#34171899', width: (selected ? 4.5 : 2.6) * unit },
@@ -125,7 +125,9 @@ function hitSegments(points, width, height) {
 }
 
 export function topoHitTest(lines, width, height) {
-  const routes = lines.filter(line => line.climbId);
+  // Include the current route so shared start labels keep their drawn positions
+  // and a tap on the highlighted line cannot accidentally open a nearby route.
+  const routes = lines.filter(line => line.climbId || line.selected);
   const labels = topoLabels(routes, width, height);
   const paths = routes.map(line => ({ line, vertices: hitSegments(line.points, width, height) }));
   return (x, y, tolerance) => {
@@ -139,7 +141,7 @@ export function topoHitTest(lines, width, height) {
         hit = label.line;
       }
     }
-    if (hit) return hit;
+    if (hit) return hit.climbId ? hit : undefined;
     nearest = Math.max(width / 85, tolerance);
     for (const { line, vertices } of paths) {
       for (let i = 1; i < vertices.length; i++) {
@@ -155,16 +157,33 @@ export function topoHitTest(lines, width, height) {
         }
       }
     }
-    return hit;
+    return hit?.climbId ? hit : undefined;
   };
 }
 
-// A crag can preview its sectors' photos without duplicating them in the catalogue.
-export function galleryPhotos(entry, lines) {
-  const sectorPhotos = (entry?.sectors ?? []).flatMap(sector => sector.photos ?? []);
-  const photos = new Map();
-  for (const photo of [...(entry?.photos ?? []), ...sectorPhotos]) {
-    if (!photo.isTopo && !photo.topo?.points?.length && !lines.has(photo.src)) photos.set(photo.src, photo);
+export function isTopoPhoto(photo, relatedLines) {
+  return Boolean(photo.isTopo || photo.topo?.points?.length || relatedLines?.length);
+}
+
+export function topoLines(relatedLines, points, routeNumber) {
+  if (!points?.length) return relatedLines;
+  return [...relatedLines, { points, routeNumber, selected: true }];
+}
+
+// Crags also show their sectors' gallery photos. Topos and edits stay local
+// to the entry that owns the photo.
+export function entryPhotos(entry, sharedLines) {
+  const topos = [];
+  const gallery = new Map();
+  for (const photo of entry?.photos ?? []) {
+    if (isTopoPhoto(photo, sharedLines.get(photo.src))) topos.push(photo);
+    else gallery.set(photo.src, photo);
   }
-  return [...photos.values()];
+  const editable = [...gallery.values()];
+  for (const sector of entry?.sectors ?? []) {
+    for (const photo of sector.photos ?? []) {
+      if (!gallery.has(photo.src) && !isTopoPhoto(photo, sharedLines.get(photo.src))) gallery.set(photo.src, photo);
+    }
+  }
+  return { topos, gallery: [...gallery.values()], editable };
 }

@@ -1,27 +1,26 @@
 # Wicklow Climbing
 
-A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, filter by name, discipline or grade, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
+A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, search by name or grade, filter by discipline, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
 The catalogue covers Luggala and Lough Dan. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
-Requires JDK 17+, Node.js 22+ with npm, and curl. The first frontend build downloads npm dependencies. The first backend start downloads and verifies Gson from Maven Central.
+Requires JDK 17+, Node.js 22+ with npm, and curl. The start script builds the React frontend and compiles the Java editor. The first run installs npm packages and downloads and verifies Gson from Maven Central.
 
 ```sh
-./scripts/build
 ./scripts/start
 ```
 
 Open <http://localhost:8080>. The Java server serves both the compiled React app and its API. Stop it with Ctrl+C. Use `PORT=8081 ./scripts/start` to run on another port.
 
-For frontend development, run `./scripts/start` in one terminal and `npm --prefix frontend run dev` in another after building once. Open the URL printed by Vite. Vite proxies API calls to port 8080 by default. Set `WICKLOW_API_URL` on the Vite process if you change the backend address.
+For frontend development, run `./scripts/start` in one terminal and `npm --prefix frontend run dev` in another. Open the URL printed by Vite. Vite proxies API calls to port 8080 by default. Set `WICKLOW_API_URL` on the Vite process if you change the backend address.
 
 ## Edit the guide
 
 Entries are nested as **region → crag → sector**, with boulders, cliffs and individual climbs within a sector. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#lough-dan/main-buttress-west/hat-trick`.
 
-Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The supplied grades use Fontainebleau for boulders and UK trad for cliff routes. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
+Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
 Open an entry in the local guide and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
 
@@ -31,9 +30,9 @@ Open an entry in the local guide and select **Edit crag details**, **Edit sector
 
 Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTP(S) image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
 
-Use **Draw topo** on a photo to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`).
+For a gallery photo, select **Edit topos** first. Use **Draw topo** to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`).
 
-The editor also shows the generated JSON for manual copying. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines are visible when you reopen the climb and drafts are dashed. Set `draft` to `false` after verifying a line. Use `hiddenByDefault: true` to require readers to select **Show topo**, and `note` to explain an overlay.
+The editor also shows the generated JSON for manual copying. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines appear automatically. Select a route line, start number or finish marker on a shared topo to open that climb. Tap the current route or empty rock to enlarge the photo.
 
 - `GET /api/guide` returns the catalogue as JSON.
 - `GET /api/health` checks that the Java process is responding.
@@ -52,22 +51,6 @@ their photos change. External links and the basemap need a connection. Device
 storage can be cleared, so check the downloads before travelling.
 Swipe left on a climb for the next climb and right for the previous one.
 Swiping right from a sector’s first climb returns to that sector.
-
-## iOS and Android app
-
-The read-only Expo React Native app lives in [mobile](mobile/). It includes searchable crags, sectors, boulders and climbs, photos with route overlays, and a map that shows more detail as you zoom. The catalogue, local photos, map pins and outlines are bundled for offline use. The OpenStreetMap basemap requires an internet connection.
-
-```sh
-cd mobile
-npm ci
-npm start
-```
-
-Scan the Metro QR code with an Expo Go build that supports SDK 58 on a phone on the same network. The mobile app uses Node.js 22.13+ or 24.3+. With the native tools installed, use `npm run ios` or `npm run android` to open a simulator or emulator. `npm run export -- --platform ios --platform android` checks the production JavaScript bundles for both platforms.
-
-The app bundles the current `backend/data/wicklow.json` and its local photo files each time it starts or exports. Set `EXPO_PUBLIC_GUIDE_URL=https://your-guide.example` in `mobile/.env.local` before starting or building to let the app refresh from the hosted guide. It reads `/api/guide` and falls back to the bundled guide when offline. There are no editing controls or write requests in the app.
-
-The `preview` EAS build profile is for internal distribution and `production` builds for the stores. Signed builds require your Expo account and platform signing credentials.
 
 ## Map
 
@@ -115,24 +98,14 @@ npm --prefix frontend run preview:pages
 Open <http://localhost:8788>. Rebuild after changing the catalogue or a photo.
 The deployable folder is `build/pages`. It includes the React app, referenced photos,
 and static JSON responses for `/api/guide`, `/api/topos` and `/api/health`.
-The mobile app can use the deployed origin as `EXPO_PUBLIC_GUIDE_URL`.
 The local editor uses a separate build in `frontend/dist`.
 
-### One-time setup
+### Deployment settings
 
-1. Sign in with `gh auth login`. For a new repository, run
-   `gh repo create wicklow-climbing --private --source=. --remote=origin` without pushing yet.
-2. Copy your account ID from the Cloudflare dashboard. Create a
-   [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens)
-   with **Account → Cloudflare Pages → Edit** limited to that account.
-3. Run `./scripts/setup-pages` in a terminal. Enter the ID and token when prompted.
-   It creates a new Direct Upload project and sets the GitHub Actions repository
-   secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
-   If you already own the intended project, verify that its production branch is
-   `main` and set both secrets directly under GitHub Settings → Secrets and variables → Actions.
-   Leave Cloudflare Git integration off to avoid duplicate builds.
-4. Push with `git push -u origin main`. View **Actions → Deploy Wicklow Climbing**
-   for the deployment URL. Use **Run workflow** to redeploy without changing the guide.
+The workflow deploys directly to the Cloudflare Pages project `wicklow-climbing`.
+Keep `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in GitHub Actions repository
+secrets. The token needs Cloudflare Pages Edit access for the target account.
+Use **Actions → Deploy Wicklow Climbing → Run workflow** to redeploy manually.
 
 For subsequent edits, commit the catalogue and any new files under
 `frontend/public/photos/` together, then push. Missing local photos fail the build.
@@ -140,4 +113,12 @@ Keep the token out of the repository, frontend environment and chat.
 
 ## Credits
 
-The map and grade-filter workflow was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklow Mountains National Park](https://www.nationalparks.ie/wicklow/things-to-do/) and [Mountaineering Ireland](https://www.mountaineering.ie/shop/product/?ProdCode=1006) provide background on climbing in the region.
+The map was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklow Mountains National Park](https://www.nationalparks.ie/wicklow/things-to-do/) and [Mountaineering Ireland](https://www.mountaineering.ie/shop/product/?ProdCode=1006) provide background on climbing in the region.
+
+## License
+
+The [MIT License](LICENSE) covers the original Wicklow Climbing software, build scripts and software documentation.
+
+The license excludes the climbing catalogue, route descriptions, coordinates, topo lines, photographs, artwork and guide PDFs. This includes the content in `backend/data/`, `frontend/public/photos/`, `images/` and `frontend/pwa/icon.png`, along with copies bundled into the web app. The project grants no permission to reuse these materials.
+
+Third-party software, maps and tiles remain subject to their own licenses and attribution requirements.

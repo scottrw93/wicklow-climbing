@@ -1,9 +1,39 @@
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
-import { repo, guide, copyPhotos, photoPaths } from '../../scripts/guide-assets.mjs';
+
+const repo = fileURLToPath(new URL('../../', import.meta.url));
+const publicRoot = resolve(repo, 'frontend/public');
+const source = resolve(repo, 'backend/data/wicklow.json');
+const guide = JSON.parse(await readFile(source, 'utf8'));
+
+function photoPaths(crags) {
+  const sectors = crags.flatMap(crag => crag.sectors);
+  const entries = [guide, ...crags, ...sectors, ...sectors.flatMap(sector => [...(sector.rocks ?? []), ...sector.climbs])];
+
+  return [...new Set(entries.flatMap(entry => [
+    ...(entry.photos ?? []).map(photo => photo.src),
+    ...(entry.details ?? []).map(detail => detail.url).filter(url => /\.(jpeg|jpg|png|webp|avif)$/i.test(url ?? '')),
+  ])
+    .filter(src => src.startsWith('/photos/')))].sort();
+}
+
+async function copyPhotos(target) {
+  const files = photoPaths(guide.crags);
+  for (const src of files) {
+    const file = resolve(publicRoot, src.slice(1));
+    const copied = resolve(target, src.slice(1));
+    if (!file.startsWith(resolve(publicRoot, 'photos') + sep) || !copied.startsWith(resolve(target, 'photos') + sep)) {
+      throw new Error(`Invalid photo path: ${src}`);
+    }
+    await mkdir(dirname(copied), { recursive: true });
+    await copyFile(file, copied);
+  }
+  return files;
+}
 
 // Keep this output separate from the Java editor's frontend/dist.
 const outDir = resolve(repo, 'build/pages');
@@ -28,7 +58,7 @@ console.log(`Built read-only guide with ${guide.crags.length} crags and ${photos
 // Generate an installable, read-only site only for Pages. The Java editor
 // must never be controlled by a service worker or serve a cached catalogue.
 const output = path => resolve(outDir, path);
-const icon = resolve(repo, 'mobile/assets/icon.png');
+const icon = resolve(repo, 'frontend/pwa/icon.png');
 for (const size of [180, 192, 512]) {
   await sharp(icon).resize(size).png().toFile(output(`icon-${size}.png`));
 }

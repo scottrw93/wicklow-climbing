@@ -45,9 +45,8 @@ h1 { font: 500 clamp(35px, 3.8vw, 52px)/1.04 Georgia, serif; letter-spacing: -0.
 .search input::placeholder { color: var(--muted); }
 .search-icon { width: 13px; height: 13px; border: 1.5px solid #4f6556; border-radius: 50%; position: relative; flex: none; }
 .search-icon::after { content: ""; width: 6px; height: 1.5px; position: absolute; right: -5px; bottom: -3px; background: #4f6556; transform: rotate(45deg); }
-.filters { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 11px 0 22px; }
-.types { display: flex; gap: 5px; }
-.types button, .filters select, .empty button { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; padding: 7px 9px; font-weight: 650; }
+.types { display: flex; flex-wrap: wrap; gap: 5px; margin: 11px 0 22px; }
+.types button, .empty button { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; padding: 7px 9px; font-weight: 650; }
 .types button[aria-pressed=true] { color: #fff; background: #315444; border-color: #315444; }
 .result-heading { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 16px 0 10px; }
 h2 { font-size: 16px; margin: 0; font-weight: 750; }
@@ -204,7 +203,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .topo-viewer::backdrop { background: #121e19cc; }
 .topo-viewer-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
 .topo-viewer-bar .topo-actions { align-items: center; }
-.topo-viewer-bar a { padding: 5px; font-size: 13px; text-decoration: underline; }
 .topo-stage { flex: 1; min-height: 0; overflow: auto; container-type: size; background: #19251f; }
 .topo-stage .photo-frame { width: calc(min(100cqw, 100cqh * var(--topo-aspect)) * var(--topo-zoom)); max-width: none; margin-inline: auto; border-radius: 0; }
 .topo-stage .photo-frame img { width: 100%; }
