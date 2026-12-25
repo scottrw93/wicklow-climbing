@@ -2,7 +2,7 @@
 
 A small, read-only climbing guide for County Wicklow. Browse crags and sectors on an interactive map, filter by name, discipline or grade, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
-The catalogue covers Luggala, Lough Dan and Camaderry. Guide pins are approximate unless a source pin is provided.
+The catalogue covers Luggala and Lough Dan. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
