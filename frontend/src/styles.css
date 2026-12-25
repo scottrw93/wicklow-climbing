@@ -17,6 +17,7 @@ button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid #a95d31; outline-offset: 3px; }
 .topbar {
   height: 69px;
+  gap: 12px;
   padding: 0 28px;
   background: #19342b;
   color: #faf8ee;
@@ -68,8 +69,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .card:hover, .card:focus-visible { border-color: #71917c; background: #f3f6ed; }
 .card strong, .card small { display: block; }
 .card strong { font-size: 14px; margin-bottom: 3px; }
-.crag-icon, .grade { display: grid; place-items: center; min-width: 37px; height: 37px; padding: 0 5px; border-radius: 7px; background: #e7ecdc; color: #315444; font-weight: 750; }
-.grade { background: #dfe8dd; font-size: 12px; }
+.grade { display: grid; place-items: center; min-width: 37px; height: 37px; padding: 0 5px; border-radius: 7px; color: #315444; font-weight: 750; background: #dfe8dd; font-size: 12px; }
 .arrow { color: #627969; font-size: 22px; }
 .climb-detail { border-top: 1px solid var(--line); padding-top: 16px; }
 .rock-summary { padding: 10px 12px; margin-bottom: 14px; border-radius: 8px; background: #edf2e7; }
@@ -153,18 +153,17 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .map .maplibregl-ctrl-attrib a { text-decoration: underline; }
 .mobile-toggle { display: none; }
 @media (max-width: 720px) {
-  .topbar { height: 59px; padding: 0 16px; }
-  .brand { font-size: 16px; }
+  .topbar { height: 59px; padding: 0 12px; gap: 4px; }
+  .brand { font-size: 16px; gap: 8px; }
   .workspace { display: block; min-height: calc(100dvh - 59px); }
-  .sidebar { padding: 22px 16px 88px; border-right: 0; }
+  .sidebar { padding: 16px 16px calc(86px + env(safe-area-inset-bottom)); border-right: 0; }
   .map { position: relative; height: calc(100dvh - 59px); }
-  .mobile-list .map { position: fixed; inset: 59px 0 auto; visibility: hidden; pointer-events: none; }
+  .mobile-list .map { position: fixed; inset: 59px 0 auto; visibility: hidden; pointer-events: none; contain: strict; }
   .mobile-map .sidebar { display: none; }
   .map .maplibregl-ctrl-bottom-left { bottom: 24px; }
-  .mobile-toggle { display: block; position: fixed; bottom: 17px; left: 50%; transform: translateX(-50%); z-index: 2; }
 }
 
-.entry-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.entry-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .entry-heading:has(.climb-grade) { margin-bottom: 4px; }
 .climb-map-toggle { flex-shrink: 0; }
 .climb-grade { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 28px; padding: 0 8px; font-family: system-ui, sans-serif; letter-spacing: normal; white-space: nowrap; }
@@ -210,7 +209,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 
 .downloads-open {
   display: inline-flex; gap: 6px; align-items: center; padding: 9px;
-  margin-left: auto; color: #e6ebcf; border: 0; background: transparent; font-size: 13px; font-weight: 650;
+  color: #e6ebcf; border: 0; background: transparent; font-size: 13px; font-weight: 650;
 }
 .downloads {
   width: min(390px, calc(100% - 28px)); border: 0; border-radius: 18px; padding: 22px;
@@ -237,7 +236,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
   .reader .climb-detail > .back-link { display: none; }
   .reader .climb-detail:has(.route-layout) { padding-top: 0; border-top: 0; }
   .reader .route-layout > #entry-topo > figure { margin-top: 0; touch-action: pan-y pinch-zoom; }
-  .reader .climb-map-toggle-mobile { margin-top: 8px; }
   .reader .route-layout #entry-topo .topo-image-selection { margin-bottom: 10px; }
   .reader .climb-detail > .route-layout .topo-stage { touch-action: auto; }
 }

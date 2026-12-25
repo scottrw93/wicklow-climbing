@@ -8,7 +8,6 @@ export const colors = {
   ink: '#1c3229',
   muted: '#4d6055',
   line: '#d9dfd4',
-  accent: '#82472f',
 };
 
 export const ui = StyleSheet.create({

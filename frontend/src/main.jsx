@@ -124,6 +124,7 @@ function App() {
 
   const terms = query.split(/\s+/);
   function matchingClimbs(area, group) {
+    if (!hasFilters) return group.climbs;
     return group.climbs.filter(item =>
       (type === filters[0] || item.type === type)
       && (!grade || item.grade === grade)
@@ -145,8 +146,7 @@ function App() {
   })).filter(area => area.sectors.length) : guideGroups;
   const visibleCount = results.length;
 
-  function navigate(...ids) {
-    const href = linkTo(...ids);
+  function navigate(href) {
     if (location.hash === href) setMobileView('list');
     else location.hash = href;
   }
@@ -227,7 +227,7 @@ function App() {
   const isEntryTopoPhoto = photo => isTopoPhoto(photo) || sharedLines.has(photo.src);
   const topoPhotos = entryPhotos.filter(isEntryTopoPhoto);
   const onSaveTopo = canEdit ? saveTopo : undefined;
-  const topos = <ClimbPhotos key="topo" entryKey={selectionPath} id="entry-topo" title="Topo"
+  const topos = <ClimbPhotos entryKey={selectionPath} id="entry-topo" title="Topo"
     photos={topoPhotos} onSave={onSaveTopo} newlySavedPhoto={newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
   const photos = <ClimbPhotos key={`photos:${selectionPath}`} title="Photos"
@@ -249,7 +249,7 @@ function App() {
       {picker && <GuidePicker crags={crags} selected={linkTo(...selection)} close={() => setPicker(false)}
         choose={href => {
           resetFilters();
-          navigate(...href.slice(1).split('/'));
+          navigate(href);
         }} />}
       <main className={`workspace mobile-${mobileView} ${climb ? (showClimbMap ? 'climb-with-map' : 'climb-focus') : ''}`}>
         <aside className={canEdit ? 'sidebar' : 'sidebar reader'} aria-label="Climbing guide">
@@ -342,15 +342,16 @@ function App() {
               {visibleCount === 0 && (hasFilters || (sector ? !sector.climbs.length : crag ? !crag.sectors.length : !crags.length)) ? (
                 <div className="empty"><p>{hasFilters ? 'No climbs match these filters.' : 'No climbs available here yet.'}</p></div>
               ) : sector || hasFilters ? (
-                <div className="cards">{results.map(({ area, group, item }) => (
-                  <a className="card" key={linkTo(area.id, group.id, item.id)} href={linkTo(area.id, group.id, item.id)}>
+                <div className="cards">{results.map(({ area, group, item }) => {
+                  const href = linkTo(area.id, group.id, item.id);
+                  return <a className="card" key={href} href={href}>
                     <span className="grade">{item.grade}</span>
                     <span><strong>{item.name}</strong><small>{sector
                       ? [item.type, item.lengthMetres ? `${item.lengthMetres} m` : item.feature].filter(Boolean).join(' · ')
                       : [!crag && area.name, group.name].filter(Boolean).join(' · ')}</small></span>
                     <span className="arrow" aria-hidden="true">›</span>
-                  </a>
-                ))}</div>
+                  </a>;
+                })}</div>
               ) : crag ? (
                 <div className="cards">{crag.sectors.map(group => (
                   <a className="card" key={group.id} href={linkTo(crag.id, group.id)}>
@@ -383,10 +384,10 @@ function App() {
               if (window.matchMedia('(max-width: 720px)').matches) setMobileView('list');
               else setShowClimbMap(false);
             } : undefined}
-            onCrag={area => navigate(area.id)}
-            onSector={(group, area) => navigate(area.id, group.id)}
-            onRock={(item, group, area) => navigate(area.id, group.id, 'rock', item.id)}
-            onClimb={(item, group, area) => navigate(area.id, group.id, item.id)}
+            onCrag={area => navigate(linkTo(area.id))}
+            onSector={(group, area) => navigate(linkTo(area.id, group.id))}
+            onRock={(item, group, area) => navigate(linkTo(area.id, group.id, 'rock', item.id))}
+            onClimb={(item, group, area) => navigate(linkTo(area.id, group.id, item.id))}
             onSaveOutline={canEdit && crag && !climb ? saveOutline : undefined}
             onSaveLocation={canEdit && crag ? saveLocation : undefined} />
         </Suspense>}

@@ -19,19 +19,19 @@ For frontend development, run `./scripts/start` in one terminal and `npm --prefi
 
 ## Edit the guide
 
-Entries are nested as **region → crag → sector**, with boulders, cliffs and individual climbs within a sector. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#glendalough/miners-boulders/quartz-step`.
+Entries are nested as **region → crag → sector**, with boulders, cliffs and individual climbs within a sector. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#lough-dan/main-buttress-west/hat-trick`.
 
 Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The supplied grades use Fontainebleau for boulders and UK trad for cliff routes. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
 Open an entry in the local guide and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
 
-**Save changes** writes directly to [backend/data/wicklow.json](backend/data/wicklow.json) or the file selected by `GUIDE_FILE`. Use the map tools below for pins and outlines. Editing is enabled by `./scripts/start` on localhost and disabled by `TOPO_EDIT=false ./scripts/start`. The hosted container serves the guide in read-only mode.
+**Save changes** writes directly to [backend/data/wicklow.json](backend/data/wicklow.json) or the file selected by `GUIDE_FILE`. Use the map tools below for pins and outlines. Editing is enabled by `./scripts/start` on localhost and disabled by `TOPO_EDIT=false ./scripts/start`. Cloudflare Pages serves a read-only copy of the guide.
 
 ### Photos and topos
 
 Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTP(S) image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
 
-Use **Draw topo** on a photo to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`). Local saving is enabled by `./scripts/start` on localhost. Use `TOPO_EDIT=false ./scripts/start` for a read-only local guide. The hosted container starts in read-only mode.
+Use **Draw topo** on a photo to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in `backend/data/wicklow.json` (or the file selected by `GUIDE_FILE`).
 
 The editor also shows the generated JSON for manual copying. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines are visible when you reopen the climb and drafts are dashed. Set `draft` to `false` after verifying a line. Use `hiddenByDefault: true` to require readers to select **Show topo**, and `note` to explain an overlay.
 
@@ -138,13 +138,6 @@ For subsequent edits, commit the catalogue and any new files under
 `frontend/public/photos/` together, then push. Missing local photos fail the build.
 Keep the token out of the repository, frontend environment and chat.
 
-## Optional Docker hosting
-
-The Docker build packages the frontend, Java backend and catalogue into one image.
-
-```sh
-docker build -t wicklow-climbing .
-docker run --rm -p 127.0.0.1:8080:8080 wicklow-climbing
-```
+## Credits
 
 The map and grade-filter workflow was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklow Mountains National Park](https://www.nationalparks.ie/wicklow/things-to-do/) and [Mountaineering Ireland](https://www.mountaineering.ie/shop/product/?ProdCode=1006) provide background on climbing in the region.
