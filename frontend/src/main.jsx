@@ -1,5 +1,5 @@
 import { BoulderEditor, BoulderList } from './Boulders.jsx';
-import { boulderFor, boulderPhotos } from './boulders.js';
+import { boulderFor, boulderPhotos, moveToBoulder } from './boulders.js';
 import Approach from './Approach.jsx';
 import { GradeEditor } from './GradeFields.jsx';
 import CreateDialog from './CreateEntry.jsx';
@@ -118,7 +118,7 @@ function App() {
     setGuideView('map');
   }
   const pendingDraw = useRef(null);
-  const [editingRock, setEditingRock] = useState(null);
+  const [boulderForm, setBoulderForm] = useState({});
   const [newClimbRock, setNewClimbRock] = useState(null);
   const [tool, setTool] = useState(null);
   useEffect(() => { if (!canEdit) setTool(null); }, [canEdit]);
@@ -263,6 +263,14 @@ function App() {
     else if (field === 'climbs') updateEntry(group => ({ ...group, climbs: numberClimbs(items) }), [crag.id, sector.id]);
     else updateEntry(area => ({ ...area, sectors: items }), [crag.id]);
   }
+  function openBoulder(rock, initialClimb) {
+    setBoulderForm({ rock, initialClimb });
+    setTool('boulder');
+  }
+  const transferClimb = canEdit && sector && bouldering && !hasFilters && ((item, rockId) => {
+    if (!rockId) openBoulder(null, item);
+    else saveOrder('climbs', moveToBoulder(sector, item, rockId));
+  });
   function saveRegion(fields) {
     editor.save({ ...guide, ...fields });
   }
@@ -520,14 +528,17 @@ function App() {
                 </div>
               </div>
               {canEdit && bouldering && !hasFilters && <div className="boulder-tools">
-                <button className="section-add" onClick={() => { setEditingRock(null); setTool('boulder'); }}>+ Add boulder</button>
+                <button className="section-add" data-drop-group="" onClick={() => openBoulder(null)}>+ Add boulder</button>
                 {grouped && add('climb')}
               </div>}
-              {canEdit && !grouped && (hasFilters || (sector?.climbs ?? crag?.sectors ?? crags).length > 1) &&
+              {transferClimb && sector.climbs.length > 0 && <small className="order-hint">
+                Drag a climb’s handle onto {grouped ? 'a boulder or ' : ''}<strong>+ Add boulder</strong>.
+              </small>}
+              {canEdit && !transferClimb && !grouped && (hasFilters || (sector?.climbs ?? crag?.sectors ?? crags).length > 1) &&
                 <small className="order-hint">{hasFilters ? 'Clear filters to reorder the full list.' : 'Drag the handles to reorder or focus one and use ↑ ↓.'}</small>}
               {grouped && (!hasFilters || visibleCount) ? (
                 <BoulderList sector={sector} items={results.map(row => row.item)} face={face} choose={showBoulder}
-                  edit={canEdit && !hasFilters && (rock => { setEditingRock(rock); setTool('boulder'); })}
+                  edit={canEdit && !hasFilters && openBoulder} transfer={transferClimb}
                   add={rock => { setNewClimbRock(rock); setTool('climb'); }}
                   remove={item => remove(crag, sector, item)}
                   reorder={canEdit && !hasFilters && (items => saveOrder('climbs', items))}>
@@ -536,7 +547,7 @@ function App() {
               ) : visibleCount === 0 && (hasFilters || (sector ? !sector.climbs.length : crag ? !crag.sectors.length : !crags.length)) ? (
                 <div className="empty"><p>{hasFilters ? 'No climbs match these filters.' : 'No climbs available here yet.'}</p></div>
               ) : sector || hasFilters ? (
-                <OrderList className="cards" label="Climbs" actions={item => remove(crag, sector, item)} items={sector?.climbs ?? []}
+                <OrderList className="cards" label="Climbs" onTransfer={transferClimb} actions={item => remove(crag, sector, item)} items={sector?.climbs ?? []}
                   onOrder={canEdit && sector && !hasFilters ? items => saveOrder('climbs', items) : null}>{listedRoutes.map(({ area, group, item }) => {
                   const href = linkTo(area.id, group.id, item.id);
                   if (sectorPage) return climbRow(item);
@@ -604,7 +615,7 @@ function App() {
       </main>
       {canEdit && tool === 'draw' && climb && <TopoEditor sector={sector}
         crag={crag} climb={climb} close={() => setTool(null)} save={saveNewTopo} />}
-      {canEdit && tool === 'boulder' && sector && <BoulderEditor crag={crag} sector={sector} rock={editingRock}
+      {canEdit && tool === 'boulder' && sector && <BoulderEditor crag={crag} sector={sector} {...boulderForm}
         saveSectors={sectors => saveOrder('sectors', sectors)}
         close={() => setTool(null)} save={saveEntry} />}
       {canEdit && tool && !['draw','boulder'].includes(tool) && <CreateDialog rock={newClimbRock} initialKind={tool} currentFace={showTopo ? face : null} guide={guide}

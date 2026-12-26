@@ -64,3 +64,16 @@ export function groupSector(crag, target, source, name) {
   };
   return crag.sectors.filter(item => item !== source).map(item => item === target ? merged : item);
 }
+
+// Append to the destination's problems without changing the route's topo geometry.
+export function moveToBoulder(sector, item, rockId) {
+  const { climbs, rocks } = sector;
+  if (item.type !== 'Boulder' || item.rockId === rockId || !rocks?.some(r => r.id === rockId)) return climbs;
+  const from = climbs.findIndex(route => route.id === item.id);
+  if (from < 0) return climbs;
+  const next = climbs.slice();
+  const [route] = next.splice(from, 1);
+  const last = next.findLastIndex(other => other.rockId === rockId);
+  next.splice(last < 0 ? next.length : last + 1, 0, { ...route, rockId });
+  return next;
+}

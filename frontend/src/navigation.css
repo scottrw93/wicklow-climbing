@@ -203,3 +203,6 @@ body:has(.picker[open]) { overflow: hidden; }
 .sector-return { display: inline-block; font-weight: 650; font-size: 14px; margin-block: 16px; }
 .sector-return:hover { text-decoration: underline; }
 .map-pin-boulder .pin-dot { transform: scale(.7); }
+
+.boulder-empty { display: block; padding: 10px; text-align: center; color: var(--muted); border: 1px dashed #9cae98; border-radius: 8px; margin-top: 4px; }
+[data-drop-group][data-drop=group] { outline: 2px solid #33724c; outline-offset: 3px; border-radius: 9px; background: #e6f4df; }

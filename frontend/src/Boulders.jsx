@@ -5,8 +5,8 @@ import { hasCoordinates } from './climbMarkers.js';
 import GuideImage from './GuideImage.jsx';
 import OrderList from './OrderList.jsx';
 
-export function BoulderEditor({ crag, sector, rock, close, save, saveSectors }) {
-  const sources = rock ? [] : crag.sectors.filter(item => canGroup(item, sector));
+export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, saveSectors }) {
+  const sources = rock || initialClimb ? [] : crag.sectors.filter(item => canGroup(item, sector));
   const [sourceId, setSourceId] = useState('');
   const source = sources.find(item => item.id === sourceId);
   const [error, setError] = useState('');
@@ -42,7 +42,7 @@ export function BoulderEditor({ crag, sector, rock, close, save, saveSectors }) 
           {sector.climbs.filter(item => item.type === 'Boulder').map(item => {
             const owner = boulderFor(sector, item);
             return <label key={item.id}>
-              <input type="checkbox" name="climbs" value={item.id} defaultChecked={!!rock && owner === rock} />
+              <input type="checkbox" name="climbs" value={item.id} defaultChecked={initialClimb ? initialClimb.id === item.id : !!rock && owner === rock} />
               {item.photos?.[0] && <GuideImage src={item.photos[0].src} alt="" />}
               {item.name} {owner && owner !== rock && <small>{owner.name}</small>}
             </label>;
@@ -62,14 +62,14 @@ export function BoulderEditor({ crag, sector, rock, close, save, saveSectors }) 
   </EditorDialog>;
 }
 
-export function BoulderList({ sector, items, face, choose, edit, add, remove, reorder, children }) {
+export function BoulderList({ sector, items, face, choose, edit, add, remove, reorder, transfer, children }) {
   return [...sector.rocks, null].map(rock => {
     const routes = items.filter(item => rock ? item.rockId === rock.id : !item.rockId);
     if (!routes.length && (!rock || !edit)) return null;
     const photos = rock ? boulderPhotos(sector, rock) : [];
     const active = photos.some(photo => photo.src === face?.src);
     const title = rock?.name ?? 'Other climbs';
-    return <section key={rock?.id ?? ''} className="boulder-group" aria-label={title}>
+    return <section key={rock?.id ?? ''} className="boulder-group" data-drop-group={edit && rock ? rock.id : undefined} aria-label={title}>
       <div className="boulder-head">
         <button type="button" disabled={!photos.length} aria-pressed={active} onClick={() => choose(photos[0])}>
           {photos.length > 0 && <GuideImage src={photos[0].src} alt="" />}
@@ -80,7 +80,8 @@ export function BoulderList({ sector, items, face, choose, edit, add, remove, re
           <button aria-label={'Add climb to ' + title} onClick={() => add(rock)}>+ Climb</button>
         </>}
       </div>
-      <OrderList items={routes} label={title} className="cards" actions={remove}
+      {edit && !routes.length && <small className="boulder-empty">Drop a climb here</small>}
+      <OrderList items={routes} onTransfer={transfer} label={title} className="cards" actions={remove}
         onOrder={reorder && (ordered => {
           let i = 0;
           reorder(sector.climbs.map(item => routes.includes(item) ? ordered[i++] : item));

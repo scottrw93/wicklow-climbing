@@ -2300,7 +2300,8 @@
                   }
                 }
               ],
-              "topoNumber": 1
+              "topoNumber": 1,
+              "rockId": "dark-angle"
             },
             {
               "id": "dark-angle-stand",
@@ -2336,7 +2337,8 @@
                   }
                 }
               ],
-              "topoNumber": 2
+              "topoNumber": 2,
+              "rockId": "dark-angle"
             },
             {
               "id": "dark-angel-stand-start",
@@ -2376,131 +2378,8 @@
                   }
                 }
               ],
-              "topoNumber": 3
-            },
-            {
-              "id": "right-slap",
-              "name": "Right Slap",
-              "type": "Boulder",
-              "grade": "6C",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/dark-angle-51331.jpg",
-                  "alt": "Dark Angle · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3902,
-                        0.5092
-                      ],
-                      [
-                        0.5187,
-                        0.4197
-                      ],
-                      [
-                        0.222,
-                        0.3013
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 4
-            },
-            {
-              "id": "slabby-bulge",
-              "name": "Slabby Bulge",
-              "type": "Boulder",
-              "grade": "5",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/dark-angle-51362.jpg",
-                  "alt": "Dark Angle · View 3",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4658,
-                        0.7734
-                      ],
-                      [
-                        0.4618,
-                        0.0187
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 5
-            },
-            {
-              "id": "muppetree",
-              "name": "Muppetree",
-              "type": "Boulder",
-              "grade": "7A+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/dark-angle-109952.jpg",
-                  "alt": "Dark Angle · View 4",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.35397,
-                        0.46842
-                      ],
-                      [
-                        0.90304,
-                        0.29605
-                      ],
-                      [
-                        0.88435,
-                        0.19079
-                      ],
-                      [
-                        0.78855,
-                        0.09211
-                      ],
-                      [
-                        0.77687,
-                        0.04342
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 6
-            },
-            {
-              "id": "curving-arete",
-              "name": "Curving Arete",
-              "type": "Boulder",
-              "grade": "5+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/dark-angle-51331.jpg",
-                  "alt": "Dark Angle · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8014,
-                        0.5355
-                      ],
-                      [
-                        0.2196,
-                        0.3
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 7
+              "topoNumber": 3,
+              "rockId": "dark-angle"
             },
             {
               "id": "right-angle",
@@ -2537,7 +2416,8 @@
                   }
                 }
               ],
-              "topoNumber": 8
+              "topoNumber": 4,
+              "rockId": "dark-angle"
             },
             {
               "id": "dank-ankle",
@@ -2595,7 +2475,154 @@
                   }
                 }
               ],
-              "topoNumber": 9
+              "topoNumber": 5,
+              "rockId": "dark-angle"
+            },
+            {
+              "id": "right-slap",
+              "name": "Right Slap",
+              "type": "Boulder",
+              "grade": "6C",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/dark-angle-51331.jpg",
+                  "alt": "Dark Angle · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3902,
+                        0.5092
+                      ],
+                      [
+                        0.5187,
+                        0.4197
+                      ],
+                      [
+                        0.222,
+                        0.3013
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6,
+              "rockId": "right-slap"
+            },
+            {
+              "id": "curving-arete",
+              "name": "Curving Arete",
+              "type": "Boulder",
+              "grade": "5+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/dark-angle-51331.jpg",
+                  "alt": "Dark Angle · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8014,
+                        0.5355
+                      ],
+                      [
+                        0.2196,
+                        0.3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 7,
+              "rockId": "right-slap"
+            },
+            {
+              "id": "muppetree",
+              "name": "Muppetree",
+              "type": "Boulder",
+              "grade": "7A+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/dark-angle-109952.jpg",
+                  "alt": "Dark Angle · View 4",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.35397,
+                        0.46842
+                      ],
+                      [
+                        0.90304,
+                        0.29605
+                      ],
+                      [
+                        0.88435,
+                        0.19079
+                      ],
+                      [
+                        0.78855,
+                        0.09211
+                      ],
+                      [
+                        0.77687,
+                        0.04342
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 8,
+              "rockId": "muppetree"
+            },
+            {
+              "id": "slabby-bulge",
+              "name": "Slabby Bulge",
+              "type": "Boulder",
+              "grade": "5",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/dark-angle-51362.jpg",
+                  "alt": "Dark Angle · View 3",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4658,
+                        0.7734
+                      ],
+                      [
+                        0.4618,
+                        0.0187
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 9,
+              "rockId": "slabby-bulge"
+            }
+          ],
+          "rocks": [
+            {
+              "id": "dark-angle",
+              "name": "Dark Angle"
+            },
+            {
+              "id": "right-slap",
+              "name": "Right Slap"
+            },
+            {
+              "id": "muppetree",
+              "name": "Muppetree"
+            },
+            {
+              "id": "slabby-bulge",
+              "name": "Slabby Bulge"
             }
           ]
         },

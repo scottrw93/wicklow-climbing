@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { moveItem } from './guideDraft.js';
 
-export default function OrderList({ items, onOrder, children, actions, className = '', label }) {
+export default function OrderList({ items, onOrder, onTransfer, children, actions, className = '', label }) {
   const list = useRef(null);
   const drag = useRef(null);
   const [message, setMessage] = useState('');
   useEffect(() => () => reset(), []);
-  if (!onOrder || (!actions && items.length < 2)) return <div className={className}>{children}</div>;
+  if (!onOrder || (!actions && !onTransfer && items.length < 2)) return <div className={className}>{children}</div>;
   const name = item => item.name || item.label || item.alt;
   function reset() {
     const current = drag.current;
@@ -29,6 +29,16 @@ export default function OrderList({ items, onOrder, children, actions, className
     const { x, y, from, row } = current;
     current.target?.removeAttribute('data-drop');
     current.destination = from;
+    current.group = undefined;
+    if (onTransfer && items[from].type === 'Boulder') {
+      const group = document.elementFromPoint(x, y)?.closest('[data-drop-group]');
+      if (group && group.dataset.dropGroup !== items[from].rockId) {
+        current.target = group;
+        current.group = group.dataset.dropGroup;
+        group.dataset.drop = 'group';
+        return;
+      }
+    }
     const bounds = list.current.getBoundingClientRect();
     if (x < bounds.left - 20 || x > bounds.right + 20 || y < bounds.top - 30 || y > bounds.bottom + 30) return;
     const rows = [...list.current.querySelectorAll(':scope > .order-row')];
@@ -72,9 +82,10 @@ export default function OrderList({ items, onOrder, children, actions, className
   }
   return <div ref={list} className={'order-list ' + className} aria-label={label}>
     {React.Children.map(children, (child, index) => {
+      const transferable = onTransfer && items[index].type === 'Boulder';
       const title = 'Reorder ' + name(items[index]);
       return <div className="order-row" data-actions={actions ? true : undefined}>
-        {items.length > 1 && <button type="button" className="drag-grip" title="Drag to reorder or use ↑ and ↓" aria-label={title}
+        {(items.length > 1 || transferable) && <button type="button" className="drag-grip" title={transferable ? "Drag onto a boulder or + Add boulder" : "Drag to reorder or use ↑ and ↓"} aria-label={title}
           onPointerDown={event => {
             if (event.button !== 0 || !event.isPrimary) return;
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -85,7 +96,9 @@ export default function OrderList({ items, onOrder, children, actions, className
             point(event);
             const current = drag.current;
             reset();
-            if (current?.frame) move(current.from, current.destination);
+            if (!current?.frame) return;
+            if (current.group !== undefined) onTransfer(items[current.from], current.group);
+            else move(current.from, current.destination);
           }}
           aria-keyshortcuts="ArrowUp ArrowDown" onKeyDown={event => {
             if (event.key === 'Escape') reset();
