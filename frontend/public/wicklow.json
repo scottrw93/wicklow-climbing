@@ -2503,6 +2503,10 @@
             {
               "src": "/photos/the-scalp/doms-wall-217797.jpg",
               "alt": "Dom's Wall · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/north-face-traverse-268548.jpg",
+              "alt": "North Face Traverse · View 1"
             }
           ],
           "climbs": [
@@ -3148,6 +3152,58 @@
               ],
               "topoNumber": 14,
               "rockId": "doms-wall"
+            },
+            {
+              "id": "the-north-face-traverse",
+              "name": "The North Face Traverse",
+              "type": "Boulder",
+              "grade": "5+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/north-face-traverse-268548.jpg",
+                  "alt": "North Face Traverse · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.885,
+                        0.457
+                      ],
+                      [
+                        0.853,
+                        0.398
+                      ],
+                      [
+                        0.744,
+                        0.356
+                      ],
+                      [
+                        0.637,
+                        0.307
+                      ],
+                      [
+                        0.521,
+                        0.308
+                      ],
+                      [
+                        0.407,
+                        0.276
+                      ],
+                      [
+                        0.302,
+                        0.241
+                      ],
+                      [
+                        0.277,
+                        0.212
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 15,
+              "rockId": "north-face-traverse"
             }
           ],
           "rocks": [
@@ -3177,6 +3233,13 @@
               "name": "Dom's Wall",
               "latitude": 53.218605,
               "longitude": -6.179115,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "north-face-traverse",
+              "name": "North Face Traverse",
+              "latitude": 53.218445,
+              "longitude": -6.178612,
               "locationPrecision": "approximate"
             }
           ]
@@ -3817,72 +3880,6 @@
               "latitude": 53.218291,
               "longitude": -6.180325,
               "locationPrecision": "approximate"
-            }
-          ]
-        },
-        {
-          "id": "north-face-traverse",
-          "name": "North Face Traverse",
-          "latitude": 53.218445,
-          "longitude": -6.178612,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/north-face-traverse-268548.jpg",
-              "alt": "North Face Traverse · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "the-north-face-traverse",
-              "name": "The North Face Traverse",
-              "type": "Boulder",
-              "grade": "5+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/north-face-traverse-268548.jpg",
-                  "alt": "North Face Traverse · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.885,
-                        0.457
-                      ],
-                      [
-                        0.853,
-                        0.398
-                      ],
-                      [
-                        0.744,
-                        0.356
-                      ],
-                      [
-                        0.637,
-                        0.307
-                      ],
-                      [
-                        0.521,
-                        0.308
-                      ],
-                      [
-                        0.407,
-                        0.276
-                      ],
-                      [
-                        0.302,
-                        0.241
-                      ],
-                      [
-                        0.277,
-                        0.212
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
             }
           ]
         },
