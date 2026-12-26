@@ -72,6 +72,7 @@ test('only desktop allows editing and saves boulder pins', async ({ page }, info
   }
   await click('Edit');
   await click('Start editing');
+  await page.reload();
   await click('+ Add boulder');
   await page.getByLabel('Boulder name').fill('Test boulder');
   await click('Save & place on map');
@@ -83,8 +84,6 @@ test('only desktop allows editing and saves boulder pins', async ({ page }, info
   await click('Save location');
   await expect(page.getByText('Location saved.')).toBeVisible();
   await page.reload();
-  await click('Draft');
-  await click('Resume editing');
   await click('Place Test boulder on map');
   await expect(inputs.first()).toHaveValue(coords[0]);
   await expect(inputs.last()).toHaveValue(coords[1]);
@@ -180,11 +179,17 @@ test('draw the first line on an existing shared topo photo', async ({ page }, in
   await button('Save topo').click();
   await expect(button('Edit line')).toBeVisible();
   await page.reload();
-  await button('Draft').click();
-  await button('Resume editing').click();
   await button('Edit line').click();
   await expect(page.locator('#entry-topo .topo-handle')).toHaveCount(2);
   await button('Cancel').click();
   await page.goto(url + routes[1].id);
+  await expect(button('Draw line')).toBeVisible();
+  await button('Review').click();
+  await button('View published guide').click();
+  await page.reload();
+  await expect(button('Draft')).toBeVisible();
+  await expect(button('Draw line')).toHaveCount(0);
+  await button('Draft').click();
+  await button('Resume editing').click();
   await expect(button('Draw line')).toBeVisible();
 });

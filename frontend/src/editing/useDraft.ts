@@ -4,9 +4,26 @@ import { maxPhotos, newUploads } from './uploads.js';
 import { draftKey } from './guideDraft.js';
 import type { Guide } from '../guide/types.ts';
 type Draft = { base: Guide; guide: Guide } | null;
+const editingKey = 'wicklow.editing';
+
 export function useDraft(published: Guide | null) {
   const history = useRef<Draft[]>([]);
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditingState] = useState(() => {
+    try {
+      return sessionStorage.getItem(editingKey) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  function setEditing(active: boolean) {
+    setEditingState(active);
+    try {
+      if (active) sessionStorage.setItem(editingKey, 'true');
+      else sessionStorage.removeItem(editingKey);
+    } catch {
+      // Editing still works in memory when session storage is disabled.
+    }
+  }
   const [draft, setDraft] = useState<Draft>(() => {
     try {
       return JSON.parse(localStorage.getItem(draftKey) ?? 'null');
