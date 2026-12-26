@@ -1,3 +1,4 @@
+import { numberClimbs } from './guideDraft.js';
 import RemoveButton from './RemoveButton.jsx';
 import React, { useState } from 'react';
 import { linkTo } from './GuideNavigation.jsx';
@@ -28,6 +29,13 @@ export default function EntryTools({ guide, crag, sector, climb, save, go, row =
         if (target.some(other => other.id === item.id)) throw new Error('An entry with the same link exists there.');
         target.push(item);
       } else if (action !== 'remove') source.splice(index + action, 0, item);
+      if (climb) {
+        container(up).climbs = numberClimbs(source);
+        if (action === 'move') {
+          const group = container(destination);
+          group.climbs = numberClimbs(group.climbs);
+        }
+      }
       save(next);
       setError('');
       if (!row && action === 'remove') go(linkTo(...up));

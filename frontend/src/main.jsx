@@ -6,7 +6,7 @@ import TopoEditor from './TopoEditor.jsx';
 import GuideImage from './GuideImage.jsx';
 import EntryTools from './EntryTools.jsx';
 import DraftMenu, { useDraft } from './DraftMenu.jsx';
-import { attachTopo, attachRouteTopo, editDetails, editOutline } from './guideDraft.js';
+import { attachTopo, attachRouteTopo, editDetails, editOutline, numberClimbs, positionClimb } from './guideDraft.js';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ClimbPhotos from './ClimbPhotos.jsx';
@@ -221,12 +221,17 @@ function App() {
   const entryIds = [crag?.id, sector?.id, climb?.id].filter(Boolean);
   function saveOrder(field, items) {
     if (field === 'crags') editor.save({ ...guide, crags: items });
-    else updateEntry(parent => ({ ...parent, [field]: items }), field === 'sectors' ? [crag.id] : [crag.id, sector.id]);
+    else if (field === 'climbs') updateEntry(group => ({ ...group, climbs: numberClimbs(items) }), [crag.id, sector.id]);
+    else updateEntry(area => ({ ...area, sectors: items }), [crag.id]);
   }
   function saveRegion(fields) {
     editor.save({ ...guide, ...fields });
   }
   function saveEntry(changes) {
+    if (climb && 'topoNumber' in changes) {
+      updateEntry(group => ({ ...group, climbs: positionClimb(group.climbs, climb, changes.topoNumber) }), [crag.id, sector.id]);
+      return;
+    }
     updateEntry(entry => editDetails(entry, changes), entryIds);
   }
 
@@ -359,7 +364,11 @@ function App() {
         </a>
         <button className="find-guide" type="button" aria-label="Search guide" aria-keyshortcuts="Meta+k Control+k"
           onClick={() => setPicker(true)}><span className="search-icon" aria-hidden="true" /><span>Find a climb</span></button>
-        {desktopEditor && published && <DraftMenu editor={editor} />}
+        {desktopEditor && published && <DraftMenu editor={editor} onLoad={() => {
+          goHome();
+          setMapTool(null);
+          navigate('#');
+        }} />}
         {import.meta.env.MODE === 'pages' && window.isSecureContext && <OfflineGuide />}
       </header>
       {picker && <GuidePicker crags={crags} selected={linkTo(...selection)} close={() => setPicker(false)}

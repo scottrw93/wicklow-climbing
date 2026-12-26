@@ -187,3 +187,17 @@ export function moveItem(items, from, to) {
   ordered.splice(to, 0, item);
   return ordered;
 }
+
+// A topo number is the climb's position in the full sector, across all views.
+export function numberClimbs(climbs) {
+  return climbs.map((item, index) => item.topoNumber === index + 1
+    ? item : { ...item, topoNumber: index + 1 });
+}
+
+export function positionClimb(climbs, climb, number) {
+  const others = climbs.filter(item => item.id !== climb.id);
+  if (!Number.isInteger(number) || number < 1 || number > others.length + 1)
+    throw new Error('Choose a topo number between 1 and ' + (others.length + 1) + '.');
+  others.splice(number - 1, 0, climb);
+  return numberClimbs(others);
+}

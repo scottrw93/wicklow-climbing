@@ -1,6 +1,6 @@
 import { GradeFields } from './GradeFields.jsx';
 import React, { useState } from 'react';
-import { newEntry } from './guideDraft.js';
+import { newEntry, positionClimb } from './guideDraft.js';
 import { linkTo } from './GuideNavigation.jsx';
 import { hasCoordinates } from './climbMarkers.js';
 import GuideImage from './GuideImage.jsx';
@@ -32,7 +32,7 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }
   const [error, setError] = useState('');
   const routes = parent.climbs ?? [];
   const photos = parent.photos ?? [];
-  const nextNumber = Math.max(0, ...routes.map(route => route.topoNumber ?? 0)) + 1;
+  const nextNumber = routes.length + 1;
   function submit(event) {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
@@ -57,7 +57,7 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }
         <div className="coordinate-fields" key={parent.id}>
           <GradeFields initialType={routes.at(-1)?.type ?? 'Trad'} />
           <label>Length (m)<input name="lengthMetres" type="number" step="any" min="0.01" /></label>
-          <label>Topo number<input name="topoNumber" type="number" min="1" defaultValue={nextNumber} /></label>
+          <label>Topo number<input name="topoNumber" type="number" min="1" max={nextNumber} required defaultValue={nextNumber} /></label>
         </div>
         <label>Start<textarea name="start" required rows={2} maxLength={6000} /></label>
       </> : <label>Description<textarea name="description" rows={3} maxLength={6000} /></label>}
@@ -86,7 +86,8 @@ export default function CreateDialog({ currentFace, initialKind, guide, crag, se
     const next = structuredClone(guide);
     const target = next.crags.find(item => item.id === areaId);
     const container = inSector ? target.sectors.find(item => item.id === group.id) : kind === 'sector' ? target : next;
-    container[kind + 's'].push(item);
+    if (inSector) container.climbs = positionClimb(container.climbs, item, item.topoNumber);
+    else container[kind + 's'].push(item);
     save(next);
     if (action === 'another') {
       setNotice(item.name + ' saved to draft. Add another ' + kind + ' below.');

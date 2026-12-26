@@ -40,7 +40,7 @@ export default function EditableDetails({ title, entry, kind, crag, save, saveLo
     <h2>{title}</h2>
     {kind === 'climb' && <div className="climb-fields">
       <QuickText {...field} label="Length" field="lengthMetres" type="number" suffix=" m" />
-      <QuickText {...field} label="Topo number" field="topoNumber" type="number" />
+      <QuickText {...field} label="Topo number" field="topoNumber" type="number" required />
       <GradeEditor {...field} changeType />
       <QuickText {...field} label="Rock or feature" field="feature" type="text" required />
     </div>}

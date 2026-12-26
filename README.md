@@ -26,7 +26,7 @@ Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button
 
 1. On the home page, choose **+ Add crag**. Inside a crag, choose **+ Add sector**. Inside a sector, choose **+ Add climb**.
 2. After creation, click the map or paste a latitude and longitude pair into either coordinate field. Select **Save location**. Close the location editor to skip placement. Use **Add parking** on a crag map to place the parking pin.
-3. Drag the six-dot handles to reorder crags, sectors, climbs, notes and photos. To use the keyboard, focus a handle and press ↑ or ↓. Clear search filters first. Reordering preserves links and explicit topo numbers. The list next to a climb’s topo also supports reordering.
+3. Drag the six-dot handles to reorder crags, sectors, climbs, notes and photos. To use the keyboard, focus a handle and press ↑ or ↓. Clear search filters first. Each sector numbers climbs from 1 across all its views. Reordering preserves links and updates topo numbers. Editing a number moves the climb to that position. The list next to a climb’s topo also supports reordering.
 4. **Organise** changes list order, moves entries to another parent or removes them. Moving to a different parent changes the share link. Renaming preserves it. **Review → Undo last save** can step back through up to ten saves in this tab before reload.
 
 **Save changes** stores a draft in this browser’s local storage, including a copy of the original guide. Select **Review** to see edited fields or switch back to the published guide. After a reload, choose **Draft → Resume editing**. Download a backup before clearing site data or changing devices. Each origin has its own draft.
@@ -37,7 +37,9 @@ Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button
 2. Complete the Turnstile check and select **Create pull request**. Follow the returned GitHub link to track review. No contributor account is required. The branch and all submitted information are public.
 3. After merge and deployment, verify the published guide and discard your local draft. If another edit conflicts, reconcile it against the latest guide before submitting.
 
-**Download or submit manually** offers a patch, a full JSON download, and a GitHub editor link. The editor option requires signing into GitHub and pasting the updated file into a branch. A patch contains edits, a digest identifying the base guide and any newly uploaded WebPs. The full JSON download only contains photo paths. The manual GitHub editor is available for drafts without new uploads. To preview a downloaded patch against a matching checkout, run `node frontend/scripts/preview-patch.mjs /path/to/patch.json /tmp/guide-files > /tmp/guide-preview.json`. Inspect the diff and any photos extracted to /tmp/guide-files/photos/uploads before copying them into frontend/public.
+Select **Edit → Download JSON** to save a copy of the current guide or draft. **Load JSON** accepts a complete Wicklow guide. Review additions and removals, then choose **Load as draft**. Compatible edits from an existing draft are kept. Conflicts stop the import. The file contains photo paths, so the images must be available separately.
+
+**Download or submit manually** offers a patch and a GitHub editor link. The editor option requires signing into GitHub and pasting the updated file into a branch. A patch contains edits, a digest identifying the base guide and any newly uploaded WebPs. The full JSON download only contains photo paths. The manual GitHub editor is available for drafts without new uploads. To preview a downloaded patch against a matching checkout, run `node frontend/scripts/preview-patch.mjs /path/to/patch.json /tmp/guide-files > /tmp/guide-preview.json`. Inspect the diff and any photos extracted to /tmp/guide-files/photos/uploads before copying them into frontend/public.
 
 ### Photos and topos
 

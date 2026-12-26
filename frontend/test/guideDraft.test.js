@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { moveItem, attachRouteTopo, attachTopo, editDetails, editOutline, newEntry, reviewDraft } from '../src/guideDraft.js';
+import { numberClimbs, positionClimb, moveItem, attachRouteTopo, attachTopo, editDetails, editOutline, newEntry, reviewDraft } from '../src/guideDraft.js';
 
 const base = { crags: [{ id: 'a', name: 'A', sectors: [{ id: 'west', name: 'West', description: 'Old' }] }, { id: 'b', name: 'B' }] };
 const guide = structuredClone(base);
@@ -106,12 +106,15 @@ test('topo edits keep existing photo metadata and remove only the chosen line', 
   assert.throws(() => attachTopo(updated, photo, [[0, 0]]));
 });
 
-test('moving routes preserves IDs and explicit topo numbers, even across a remote rename', () => {
+test('moving routes preserves IDs and renumbers the sector, even across a remote rename', () => {
   const routes = [{ id: 'a', name: 'A', topoNumber: 1 }, { id: 'b', name: 'B', topoNumber: 2 }, { id: 'c', name: 'C', topoNumber: 3 }];
-  const moved = moveItem(routes, 0, 2);
-  assert.deepEqual(moved.map(item => item.topoNumber), [2,3,1]);
+  const moved = numberClimbs(moveItem(routes, 0, 2));
+  assert.deepEqual(moved.map(item => item.topoNumber), [1,2,3]);
   assert.deepEqual(routes.map(item => item.id), ['a','b','c']);
-  assert.deepEqual(moveItem(moved, 2, 0), routes);
+  assert.deepEqual(positionClimb(moved, moved[2], 1), routes);
+  assert.deepEqual(numberClimbs(routes.slice(1)).map(x => x.topoNumber), [1,2]);
+  assert.deepEqual(positionClimb(routes, { id: 'new' }, 2).map(x => x.id), ['a','new','b','c']);
+  assert.throws(() => positionClimb(routes, routes[0], 4));
   const wrap = climbs => ({ crags: [{ id: 'x', sectors: [{ id: 'y', climbs }] }] });
   const result = reviewDraft({ base: wrap(routes), guide: wrap(moved) },
     wrap(routes.map(item => item.id === 'a' ? { ...item, name: 'Updated' } : item)));

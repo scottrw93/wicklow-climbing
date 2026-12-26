@@ -230,3 +230,6 @@ body:has(.editor-dialog[open]) { overflow: hidden; }
 .grade-selects label + label { flex: 0 0 78px; }
 .create-entry .coordinate-fields:has(.grade-selects) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .climb-fields form.type-field { grid-column: 1 / -1; }
+
+.guide-files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.draft-menu .draft-actions button:last-child:not(:only-child) { background: #234438; color: white; }

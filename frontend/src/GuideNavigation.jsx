@@ -215,7 +215,7 @@ export function SectorRoutes({ crag, sector, climb, onOrder }) {
     <a className="sector-name" href={linkTo(crag.id, sector.id)}>{sector.name}</a>
     <OrderList items={sector.climbs} onOrder={onOrder} className="route-list" label="Climb order">{sector.climbs.map(item =>
       <a key={item.id} href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
-        <span>{item.name}</span><small>{item.grade}</small>
+        <span>{item.topoNumber && item.topoNumber + ". "}{item.name}</span><small>{item.grade}</small>
       </a>
     )}</OrderList>
   </nav>;
