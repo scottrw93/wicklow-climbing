@@ -1726,166 +1726,743 @@
       ],
       "sectors": [
         {
-          "id": "crimp-narris",
-          "name": "Crimp Narris",
-          "latitude": 53.218137,
-          "longitude": -6.178522,
+          "id": "warm-up-boulder",
+          "name": "Warm-up Boulder",
+          "latitude": 53.218684,
+          "longitude": -6.180143,
           "locationPrecision": "approximate",
           "photos": [
             {
-              "src": "/photos/the-scalp/crimp-narris-49913.jpg",
-              "alt": "Crimp Narris · View 1"
+              "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+              "alt": "Warm-up Boulder · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
+              "alt": "Warm-up Boulder · View 2"
+            },
+            {
+              "src": "/photos/the-scalp/short-people-64874.jpg",
+              "alt": "Short People · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/gillyweed-249382.jpg",
+              "alt": "Gillyweed · View 1"
             }
           ],
           "climbs": [
             {
-              "id": "crimp-narris",
-              "name": "Crimp Narris",
+              "id": "warm-up-traverse",
+              "name": "Warm-up Traverse",
               "type": "Boulder",
-              "grade": "6C+",
+              "grade": "4",
               "gradeSystem": "Font",
+              "start": "Begin on the left.",
+              "line": "Traverse to the centre and finish there.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
-                  "alt": "Crimp Narris · View 1",
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.5981,
-                        0.6224
+                        0.1816,
+                        0.5257
                       ],
                       [
-                        0.3224,
-                        0.2895
+                        0.3803,
+                        0.5607
                       ],
                       [
-                        0.271,
-                        0.1605
+                        0.5013,
+                        0.5164
                       ],
                       [
-                        0.4579,
-                        0.0803
+                        0.5092,
+                        0.1846
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 1
+              "topoNumber": 1,
+              "rockId": "warm-up-boulder"
             },
             {
-              "id": "bottlebank-traverse",
-              "name": "Bottlebank Traverse",
+              "id": "cream-eggs",
+              "name": "Cream Eggs",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "line": "Avoid the arête.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7066,
+                        0.6425
+                      ],
+                      [
+                        0.6592,
+                        0.0724
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2,
+              "rockId": "warm-up-boulder"
+            },
+            {
+              "id": "je-mange-une-orange",
+              "name": "Je mange une orange",
               "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "start": "Begin at the right arête.",
+              "line": "Cross to the far left to finish, avoiding the crescent-shaped feature.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
-                  "alt": "Crimp Narris · View 1",
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.1355,
-                        0.4947
+                        0.7671,
+                        0.5537
                       ],
                       [
-                        0.3458,
-                        0.5145
+                        0.2,
+                        0.4977
                       ],
                       [
-                        0.6776,
-                        0.4961
+                        0.1724,
+                        0.4883
                       ],
                       [
-                        0.528,
-                        0.3184
-                      ],
-                      [
-                        0.3598,
-                        0.1947
-                      ],
-                      [
-                        0.5467,
-                        0.1105
+                        0.1632,
+                        0.3598
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 2
+              "topoNumber": 3,
+              "rockId": "warm-up-boulder"
             },
             {
-              "id": "bottlebank",
-              "name": "Bottlebank",
+              "id": "chris-arete",
+              "name": "Chris' Arete",
+              "type": "Boulder",
+              "grade": "5",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7724,
+                        0.6495
+                      ],
+                      [
+                        0.7171,
+                        0.0421
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4,
+              "rockId": "warm-up-boulder"
+            },
+            {
+              "id": "lautre-orange",
+              "name": "L'autre orange",
+              "type": "Boulder",
+              "grade": "6B+",
+              "gradeSystem": "Font",
+              "start": "Match the top on the left.",
+              "line": "Traverse right into Cream Eggs without the horizontal crescent or right arête.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.1474,
+                        0.4509
+                      ],
+                      [
+                        0.725,
+                        0.5187
+                      ],
+                      [
+                        0.6842,
+                        0.035
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5,
+              "rockId": "warm-up-boulder"
+            },
+            {
+              "id": "unknown",
+              "name": "Unknown",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "start": "On the right, take the crack with the left hand and reach around the corner with the right.",
+              "line": "Use the undercling and pocket to reach the pointed jug and mantle.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.76623,
+                        0.46885
+                      ],
+                      [
+                        0.69386,
+                        0.45016
+                      ],
+                      [
+                        0.52939,
+                        0.40343
+                      ],
+                      [
+                        0.51623,
+                        0.20249
+                      ],
+                      [
+                        0.52149,
+                        0.16044
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6,
+              "rockId": "warm-up-boulder"
+            },
+            {
+              "id": "no-jump-start",
+              "name": "No jump start",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "start": "Left hand on the rounded sloper, right pinching the bulge with three fingers.",
+              "line": "Stand on the small right foothold and reach for the chalked crimp.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
+                  "alt": "Warm-up Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4886,
+                        0.87072
+                      ],
+                      [
+                        0.52675,
+                        0.44315
+                      ],
+                      [
+                        0.50833,
+                        0.17212
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 7,
+              "rockId": "warm-up-boulder"
+            },
+            {
+              "id": "big-if-true",
+              "name": "Big If True",
               "type": "Boulder",
               "grade": "4",
               "gradeSystem": "Font",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
-                  "alt": "Crimp Narris · View 1",
+                  "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
+                  "alt": "Warm-up Boulder · View 2",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.6682,
-                        0.4921
+                        0.7079,
+                        0.6098
                       ],
                       [
-                        0.3598,
-                        0.2026
+                        0.6158,
+                        0.3925
                       ],
                       [
-                        0.5234,
-                        0.1
+                        0.5145,
+                        0.3598
+                      ],
+                      [
+                        0.3684,
+                        0.3388
+                      ],
+                      [
+                        0.2803,
+                        0.2991
+                      ],
+                      [
+                        0.3592,
+                        0.1799
+                      ],
+                      [
+                        0.3961,
+                        0.1121
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 3
+              "topoNumber": 8,
+              "rockId": "warm-up-boulder"
             },
             {
-              "id": "crimp-narris-direct",
-              "name": "Crimp Narris (Direct)",
+              "id": "an-ode-to-short-people",
+              "name": "An Ode To Short People",
               "type": "Boulder",
-              "grade": "7A",
+              "grade": "4",
               "gradeSystem": "Font",
-              "line": "Climb the direct line without the positive hold on the right.",
+              "start": "Begin at the low break.",
+              "line": "Follow the rounded arête.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
-                  "alt": "Crimp Narris · View 1",
+                  "src": "/photos/the-scalp/short-people-64874.jpg",
+                  "alt": "Short People · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.6075,
-                        0.6289
+                        0.6724,
+                        0.6098
                       ],
                       [
-                        0.3178,
-                        0.45
+                        0.6276,
+                        0.4813
                       ],
                       [
-                        0.2243,
-                        0.2605
+                        0.5539,
+                        0.3341
                       ],
                       [
-                        0.2523,
-                        0.1342
+                        0.5276,
+                        0.229
                       ],
                       [
-                        0.4065,
-                        0.0789
+                        0.5118,
+                        0.1145
+                      ],
+                      [
+                        0.4987,
+                        0.0678
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 4
+              "topoNumber": 9,
+              "rockId": "short-people"
+            },
+            {
+              "id": "long-bottom",
+              "name": "Long bottom",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "Stand with a hand on the lip and the other on the low left sidepull.",
+              "line": "Climb up and finish left.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
+                  "alt": "Gillyweed · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.048,
+                        0.592
+                      ],
+                      [
+                        0.3,
+                        0.481
+                      ],
+                      [
+                        0.352,
+                        0.37
+                      ],
+                      [
+                        0.315,
+                        0.309
+                      ],
+                      [
+                        0.308,
+                        0.249
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 10,
+              "rockId": "gillyweed"
+            },
+            {
+              "id": "gillyweed",
+              "name": "Gillyweed",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Sit at the low crimps.",
+              "line": "Use the arête to finish on the right.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
+                  "alt": "Gillyweed · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.744,
+                        0.6
+                      ],
+                      [
+                        0.836,
+                        0.43
+                      ],
+                      [
+                        0.817,
+                        0.325
+                      ],
+                      [
+                        0.808,
+                        0.289
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 11,
+              "rockId": "gillyweed"
+            }
+          ],
+          "rocks": [
+            {
+              "id": "warm-up-boulder",
+              "name": "Warm-up Boulder",
+              "latitude": 53.218684,
+              "longitude": -6.180143,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "short-people",
+              "name": "Short People",
+              "latitude": 53.218648,
+              "longitude": -6.179913,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "gillyweed",
+              "name": "Gillyweed",
+              "latitude": 53.218803,
+              "longitude": -6.179479,
+              "locationPrecision": "approximate"
+            }
+          ]
+        },
+        {
+          "id": "ldf",
+          "name": "LDF",
+          "latitude": 53.218381,
+          "longitude": -6.180271,
+          "locationPrecision": "approximate",
+          "photos": [
+            {
+              "src": "/photos/the-scalp/ldf-54025.jpg",
+              "alt": "LDF · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/ahabs-261584.jpg",
+              "alt": "Ahab's"
+            }
+          ],
+          "climbs": [
+            {
+              "id": "ldf",
+              "name": "LDF",
+              "type": "Boulder",
+              "grade": "6C+",
+              "gradeSystem": "Font",
+              "start": "Sit on the lowest edge.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ldf-54025.jpg",
+                  "alt": "LDF · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5079,
+                        0.6931
+                      ],
+                      [
+                        0.5,
+                        0.5941
+                      ],
+                      [
+                        0.4263,
+                        0.3564
+                      ],
+                      [
+                        0.4684,
+                        0.3327
+                      ],
+                      [
+                        0.5026,
+                        0.297
+                      ],
+                      [
+                        0.5447,
+                        0.2455
+                      ],
+                      [
+                        0.5105,
+                        0.1901
+                      ],
+                      [
+                        0.5053,
+                        0.103
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 1,
+              "rockId": "ldf"
+            },
+            {
+              "id": "manhole",
+              "name": "Manhole",
+              "type": "Boulder",
+              "grade": "6B+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ldf-54025.jpg",
+                  "alt": "LDF · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5026,
+                        0.6673
+                      ],
+                      [
+                        0.3816,
+                        0.5188
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2,
+              "rockId": "ldf"
+            },
+            {
+              "id": "moonshot",
+              "name": "Moonshot",
+              "type": "Boulder",
+              "grade": "7B+",
+              "gradeSystem": "Font",
+              "start": "Place your feet on the lower block.",
+              "line": "Reach right to a crimp, throw to the sidepull and slap for the top. Winter seepage can affect this line.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ldf-54025.jpg",
+                  "alt": "LDF · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.50197,
+                        0.68713
+                      ],
+                      [
+                        0.62171,
+                        0.60198
+                      ],
+                      [
+                        0.66776,
+                        0.25743
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 3,
+              "rockId": "ldf"
+            },
+            {
+              "id": "ahabs",
+              "name": "Ahab's",
+              "type": "Boulder",
+              "grade": "7B+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ahabs-261584.jpg",
+                  "alt": "Ahab's",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.564,
+                        0.693
+                      ],
+                      [
+                        0.486,
+                        0.586
+                      ],
+                      [
+                        0.45,
+                        0.398
+                      ],
+                      [
+                        0.517,
+                        0.208
+                      ],
+                      [
+                        0.537,
+                        0.154
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4,
+              "rockId": "ahabs"
+            },
+            {
+              "id": "traverse-dahab",
+              "name": "Traverse d'Ahab",
+              "type": "Boulder",
+              "grade": "5+",
+              "gradeSystem": "Font",
+              "start": "Stand on the left below the high jug.",
+              "line": "Follow the lip right to its far end and mantle.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ahabs-261584.jpg",
+                  "alt": "Ahab's",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.14,
+                        0.374
+                      ],
+                      [
+                        0.248,
+                        0.234
+                      ],
+                      [
+                        0.389,
+                        0.16
+                      ],
+                      [
+                        0.545,
+                        0.148
+                      ],
+                      [
+                        0.671,
+                        0.141
+                      ],
+                      [
+                        0.75,
+                        0.139
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5,
+              "rockId": "ahabs"
+            },
+            {
+              "id": "lock-it-in",
+              "name": "Lock It In",
+              "type": "Boulder",
+              "grade": "6C",
+              "gradeSystem": "Font",
+              "start": "Sit on the right at the jug and crimp.",
+              "line": "Move right before climbing up.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/ahabs-261584.jpg",
+                  "alt": "Ahab's",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.595,
+                        0.646
+                      ],
+                      [
+                        0.75,
+                        0.484
+                      ],
+                      [
+                        0.815,
+                        0.377
+                      ],
+                      [
+                        0.829,
+                        0.146
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6,
+              "rockId": "ahabs"
+            }
+          ],
+          "rocks": [
+            {
+              "id": "ldf",
+              "name": "LDF",
+              "latitude": 53.218381,
+              "longitude": -6.180271,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "ahabs",
+              "name": "Ahab's",
+              "latitude": 53.218291,
+              "longitude": -6.180325,
+              "locationPrecision": "approximate"
             }
           ]
         },
@@ -2283,67 +2860,75 @@
           ]
         },
         {
-          "id": "gen-tilly",
-          "name": "Gen Tilly",
-          "latitude": 53.217771,
-          "longitude": -6.179413,
+          "id": "shady-bitch",
+          "name": "Shady Bitch",
+          "latitude": 53.218189,
+          "longitude": -6.179123,
           "locationPrecision": "approximate",
           "photos": [
             {
-              "src": "/photos/the-scalp/gen-tilly-56905.jpg",
-              "alt": "Gen Tilly · View 1"
+              "src": "/photos/the-scalp/shady-bitch-51327.jpg",
+              "alt": "Shady Bitch · View 1"
             },
             {
-              "src": "/photos/the-scalp/gen-tilly-60883.jpg",
-              "alt": "Gen Tilly · View 2"
+              "src": "/photos/the-scalp/shady-bitch-51328.jpg",
+              "alt": "Shady Bitch · View 2"
             },
             {
-              "src": "/photos/the-scalp/gen-tilly-60882.jpg",
-              "alt": "Gen Tilly · View 3"
-            },
-            {
-              "src": "/photos/the-scalp/gen-tilly-215801.jpg",
-              "alt": "Gen Tilly · View 4"
+              "src": "/photos/the-scalp/shady-bitch-194266.jpg",
+              "alt": "Shady Bitch · View 3"
             }
           ],
           "climbs": [
             {
-              "id": "gen-tilly",
-              "name": "Gen Tilly",
+              "id": "shady-bitch",
+              "name": "Shady Bitch",
               "type": "Boulder",
-              "grade": "6B+",
+              "grade": "7A+",
               "gradeSystem": "Font",
-              "start": "Sit low on the left.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/gen-tilly-56905.jpg",
-                  "alt": "Gen Tilly · View 1",
+                  "src": "/photos/the-scalp/shady-bitch-51327.jpg",
+                  "alt": "Shady Bitch · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.2789,
-                        0.8067
+                        0.6039,
+                        0.6565
                       ],
                       [
-                        0.3158,
-                        0.6272
+                        0.6921,
+                        0.3458
                       ],
                       [
-                        0.3684,
-                        0.5089
+                        0.6882,
+                        0.271
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "src": "/photos/the-scalp/shady-bitch-51328.jpg",
+                  "alt": "Shady Bitch · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4907,
+                        0.5987
                       ],
                       [
-                        0.4,
-                        0.3984
+                        0.465,
+                        0.4066
                       ],
                       [
-                        0.4132,
-                        0.2801
+                        0.6215,
+                        0.3421
                       ],
                       [
-                        0.4184,
-                        0.2327
+                        0.729,
+                        0.2776
                       ]
                     ]
                   }
@@ -2352,25 +2937,25 @@
               "topoNumber": 1
             },
             {
-              "id": "plank-arete",
-              "name": "Plank Arete",
+              "id": "baby-dragon",
+              "name": "Baby Dragon",
               "type": "Boulder",
-              "grade": "6A",
+              "grade": "6B",
               "gradeSystem": "Font",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/gen-tilly-60883.jpg",
-                  "alt": "Gen Tilly · View 2",
+                  "src": "/photos/the-scalp/shady-bitch-51327.jpg",
+                  "alt": "Shady Bitch · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.5224,
-                        0.7687
+                        0.2079,
+                        0.4393
                       ],
                       [
-                        0.5197,
-                        0.2079
+                        0.4434,
+                        0.1449
                       ]
                     ]
                   }
@@ -2379,25 +2964,42 @@
               "topoNumber": 2
             },
             {
-              "id": "natural-born-crimpers",
-              "name": "Natural Born Crimpers",
+              "id": "problem-4",
+              "name": "Problem 4",
               "type": "Boulder",
-              "grade": "6A",
+              "grade": "6C",
               "gradeSystem": "Font",
+              "start": "Sit on the right below the underclings.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/gen-tilly-60882.jpg",
-                  "alt": "Gen Tilly · View 3",
+                  "src": "/photos/the-scalp/shady-bitch-51328.jpg",
+                  "alt": "Shady Bitch · View 2",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.4813,
-                        0.4697
+                        0.96355,
+                        0.54684
                       ],
                       [
-                        0.5491,
-                        0.2382
+                        0.93551,
+                        0.45605
+                      ],
+                      [
+                        0.91682,
+                        0.27711
+                      ],
+                      [
+                        0.94486,
+                        0.25474
+                      ],
+                      [
+                        0.97991,
+                        0.23368
+                      ],
+                      [
+                        0.96355,
+                        0.22053
                       ]
                     ]
                   }
@@ -2406,78 +3008,338 @@
               "topoNumber": 3
             },
             {
-              "id": "plank-transverse",
-              "name": "Plank transverse",
+              "id": "heeling-potion",
+              "name": "Heeling Potion",
               "type": "Boulder",
-              "grade": "6B",
+              "grade": "6A+",
               "gradeSystem": "Font",
-              "start": "Sit with the left hand on the arête and the right on a sidepull.",
-              "line": "Slap for the jug and move left.",
+              "start": "Sit at the large sidepull.",
+              "line": "Climb up and follow the arête to the right.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/gen-tilly-60883.jpg",
-                  "alt": "Gen Tilly · View 2",
+                  "src": "/photos/the-scalp/shady-bitch-194266.jpg",
+                  "alt": "Shady Bitch · View 3",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.60741,
-                        0.69713
+                        0.35404,
+                        0.62403
                       ],
                       [
-                        0.59259,
-                        0.69219
+                        0.26248,
+                        0.53095
                       ],
                       [
-                        0.475,
-                        0.4242
+                        0.45272,
+                        0.45346
                       ],
                       [
-                        0.22685,
-                        0.34363
+                        0.58294,
+                        0.38973
                       ],
                       [
-                        0.1787,
-                        0.09207
+                        0.71418,
+                        0.32783
+                      ],
+                      [
+                        0.74572,
+                        0.29161
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 4
-            },
+            }
+          ]
+        },
+        {
+          "id": "holly-tree-roof",
+          "name": "Holly Tree Roof",
+          "latitude": 53.217932,
+          "longitude": -6.178994,
+          "locationPrecision": "approximate",
+          "photos": [
             {
-              "id": "piebald-pony",
-              "name": "Piebald Pony",
+              "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
+              "alt": "Holly Tree Roof · View 1"
+            }
+          ],
+          "climbs": [
+            {
+              "id": "holly-tree-roof-low-start",
+              "name": "Holly Tree Roof (low start)",
               "type": "Boulder",
-              "grade": "3",
+              "grade": "7A",
               "gradeSystem": "Font",
-              "start": "On the roadside slab, take the small crimp left of the shallow ledge.",
-              "line": "Climb directly above it.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/gen-tilly-215801.jpg",
-                  "alt": "Gen Tilly · View 4",
+                  "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
+                  "alt": "Holly Tree Roof · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.51569,
-                        0.59657
+                        0.715,
+                        0.6539
                       ],
                       [
-                        0.58672,
-                        0.49586
+                        0.6262,
+                        0.6211
                       ],
                       [
-                        0.49234,
-                        0.31087
+                        0.5304,
+                        0.5789
+                      ],
+                      [
+                        0.4182,
+                        0.475
+                      ],
+                      [
+                        0.3855,
+                        0.4132
+                      ],
+                      [
+                        0.3808,
+                        0.2842
+                      ],
+                      [
+                        0.4486,
+                        0.1974
+                      ],
+                      [
+                        0.486,
+                        0.1513
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 5
+              "topoNumber": 1
+            },
+            {
+              "id": "holly-tree-roof",
+              "name": "Holly Tree Roof",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
+                  "alt": "Holly Tree Roof · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.64786,
+                        0.67989
+                      ],
+                      [
+                        0.71328,
+                        0.66015
+                      ],
+                      [
+                        0.81609,
+                        0.6312
+                      ],
+                      [
+                        0.86048,
+                        0.59962
+                      ],
+                      [
+                        0.89319,
+                        0.55357
+                      ],
+                      [
+                        0.91889,
+                        0.53383
+                      ],
+                      [
+                        0.85347,
+                        0.42199
+                      ],
+                      [
+                        0.79272,
+                        0.36147
+                      ],
+                      [
+                        0.68525,
+                        0.27462
+                      ],
+                      [
+                        0.64085,
+                        0.24305
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2
+            }
+          ]
+        },
+        {
+          "id": "crimp-narris",
+          "name": "Crimp Narris",
+          "latitude": 53.218137,
+          "longitude": -6.178522,
+          "locationPrecision": "approximate",
+          "photos": [
+            {
+              "src": "/photos/the-scalp/crimp-narris-49913.jpg",
+              "alt": "Crimp Narris · View 1"
+            }
+          ],
+          "climbs": [
+            {
+              "id": "crimp-narris",
+              "name": "Crimp Narris",
+              "type": "Boulder",
+              "grade": "6C+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
+                  "alt": "Crimp Narris · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5981,
+                        0.6224
+                      ],
+                      [
+                        0.3224,
+                        0.2895
+                      ],
+                      [
+                        0.271,
+                        0.1605
+                      ],
+                      [
+                        0.4579,
+                        0.0803
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 1
+            },
+            {
+              "id": "bottlebank-traverse",
+              "name": "Bottlebank Traverse",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
+                  "alt": "Crimp Narris · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.1355,
+                        0.4947
+                      ],
+                      [
+                        0.3458,
+                        0.5145
+                      ],
+                      [
+                        0.6776,
+                        0.4961
+                      ],
+                      [
+                        0.528,
+                        0.3184
+                      ],
+                      [
+                        0.3598,
+                        0.1947
+                      ],
+                      [
+                        0.5467,
+                        0.1105
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2
+            },
+            {
+              "id": "bottlebank",
+              "name": "Bottlebank",
+              "type": "Boulder",
+              "grade": "4",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
+                  "alt": "Crimp Narris · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.6682,
+                        0.4921
+                      ],
+                      [
+                        0.3598,
+                        0.2026
+                      ],
+                      [
+                        0.5234,
+                        0.1
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 3
+            },
+            {
+              "id": "crimp-narris-direct",
+              "name": "Crimp Narris (Direct)",
+              "type": "Boulder",
+              "grade": "7A",
+              "gradeSystem": "Font",
+              "line": "Climb the direct line without the positive hold on the right.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/crimp-narris-49913.jpg",
+                  "alt": "Crimp Narris · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.6075,
+                        0.6289
+                      ],
+                      [
+                        0.3178,
+                        0.45
+                      ],
+                      [
+                        0.2243,
+                        0.2605
+                      ],
+                      [
+                        0.2523,
+                        0.1342
+                      ],
+                      [
+                        0.4065,
+                        0.0789
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4
             }
           ]
         },
@@ -2925,7 +3787,137 @@
                 }
               ],
               "topoNumber": 8,
-              "rockId": "southern-cross-boulder"
+              "rockId": "southern-cross-boulder",
+              "latitude": 53.218491,
+              "longitude": -6.1794535
+            },
+            {
+              "id": "southern-cross",
+              "name": "Southern Cross",
+              "type": "Boulder",
+              "grade": "8A+",
+              "gradeSystem": "Font",
+              "start": "As per daggers in the sand",
+              "rockId": "southern-cross-boulder",
+              "topoNumber": 9,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/southern-cross-boulder-249381.jpg",
+                  "alt": "Southern Cross Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4221,
+                        0.6145
+                      ],
+                      [
+                        0.4119,
+                        0.5427
+                      ],
+                      [
+                        0.273,
+                        0.5228
+                      ],
+                      [
+                        0.1747,
+                        0.4923
+                      ],
+                      [
+                        0.1612,
+                        0.4006
+                      ],
+                      [
+                        0.2086,
+                        0.3349
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "line": "Finish left on small crimps"
+            },
+            {
+              "id": "a-real-crimp-problem",
+              "name": "A Real Crimp Problem",
+              "type": "Boulder",
+              "grade": "7B",
+              "gradeSystem": "Font",
+              "start": "Middle of the Southern Cross boulder from a sit start with a heel toe cam",
+              "rockId": "southern-cross-boulder",
+              "topoNumber": 10,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/southern-cross-boulder-249381.jpg",
+                  "alt": "Southern Cross Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4187,
+                        0.6283
+                      ],
+                      [
+                        0.4153,
+                        0.5488
+                      ],
+                      [
+                        0.5136,
+                        0.4969
+                      ],
+                      [
+                        0.744,
+                        0.4449
+                      ],
+                      [
+                        0.5949,
+                        0.3701
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "line": "Finish right towards jug"
+            },
+            {
+              "id": "daggers-in-the-sand",
+              "name": "Daggers In The Sand",
+              "type": "Boulder",
+              "grade": "7C",
+              "gradeSystem": "Font",
+              "start": "Middle of boulder from a sit start with a heel-toe cam",
+              "rockId": "southern-cross-boulder",
+              "topoNumber": 11,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/southern-cross-boulder-249381.jpg",
+                  "alt": "Southern Cross Boulder · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4187,
+                        0.6267
+                      ],
+                      [
+                        0.4119,
+                        0.5412
+                      ],
+                      [
+                        0.4322,
+                        0.4648
+                      ],
+                      [
+                        0.5339,
+                        0.4037
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "line": "Finish direct",
+              "latitude": 53.218491,
+              "longitude": -6.1794535
             },
             {
               "id": "up-the-crack",
@@ -2964,7 +3956,7 @@
                   }
                 }
               ],
-              "topoNumber": 9,
+              "topoNumber": 12,
               "rockId": "blind-and-tricky-boulder"
             },
             {
@@ -3000,7 +3992,7 @@
                   }
                 }
               ],
-              "topoNumber": 10,
+              "topoNumber": 13,
               "rockId": "blind-and-tricky-boulder"
             },
             {
@@ -3028,7 +4020,7 @@
                   }
                 }
               ],
-              "topoNumber": 11,
+              "topoNumber": 14,
               "rockId": "blind-and-tricky-boulder"
             },
             {
@@ -3084,7 +4076,7 @@
                   }
                 }
               ],
-              "topoNumber": 12,
+              "topoNumber": 15,
               "rockId": "blind-and-tricky-boulder"
             },
             {
@@ -3122,7 +4114,7 @@
                   }
                 }
               ],
-              "topoNumber": 13,
+              "topoNumber": 16,
               "rockId": "blind-and-tricky-boulder"
             },
             {
@@ -3150,7 +4142,7 @@
                   }
                 }
               ],
-              "topoNumber": 14,
+              "topoNumber": 17,
               "rockId": "doms-wall"
             },
             {
@@ -3202,7 +4194,7 @@
                   }
                 }
               ],
-              "topoNumber": 15,
+              "topoNumber": 18,
               "rockId": "north-face-traverse"
             }
           ],
@@ -3245,1768 +4237,221 @@
           ]
         },
         {
-          "id": "holly-tree-roof",
-          "name": "Holly Tree Roof",
-          "latitude": 53.217932,
-          "longitude": -6.178994,
+          "id": "gen-tilly",
+          "name": "Gen Tilly",
+          "latitude": 53.217771,
+          "longitude": -6.179413,
           "locationPrecision": "approximate",
           "photos": [
             {
-              "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
-              "alt": "Holly Tree Roof · View 1"
+              "src": "/photos/the-scalp/gen-tilly-56905.jpg",
+              "alt": "Gen Tilly · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/gen-tilly-60883.jpg",
+              "alt": "Gen Tilly · View 2"
+            },
+            {
+              "src": "/photos/the-scalp/gen-tilly-60882.jpg",
+              "alt": "Gen Tilly · View 3"
+            },
+            {
+              "src": "/photos/the-scalp/gen-tilly-215801.jpg",
+              "alt": "Gen Tilly · View 4"
             }
           ],
           "climbs": [
             {
-              "id": "holly-tree-roof-low-start",
-              "name": "Holly Tree Roof (low start)",
+              "id": "gen-tilly",
+              "name": "Gen Tilly",
               "type": "Boulder",
-              "grade": "7A",
+              "grade": "6B+",
               "gradeSystem": "Font",
+              "start": "Sit low on the left.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
-                  "alt": "Holly Tree Roof · View 1",
+                  "src": "/photos/the-scalp/gen-tilly-56905.jpg",
+                  "alt": "Gen Tilly · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.715,
-                        0.6539
+                        0.2789,
+                        0.8067
                       ],
                       [
-                        0.6262,
-                        0.6211
+                        0.3158,
+                        0.6272
                       ],
                       [
-                        0.5304,
-                        0.5789
+                        0.3684,
+                        0.5089
                       ],
                       [
-                        0.4182,
-                        0.475
+                        0.4,
+                        0.3984
                       ],
                       [
-                        0.3855,
-                        0.4132
+                        0.4132,
+                        0.2801
                       ],
                       [
-                        0.3808,
-                        0.2842
-                      ],
-                      [
-                        0.4486,
-                        0.1974
-                      ],
-                      [
-                        0.486,
-                        0.1513
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "holly-tree-roof",
-              "name": "Holly Tree Roof",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/holly-tree-roof-51324.jpg",
-                  "alt": "Holly Tree Roof · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.64786,
-                        0.67989
-                      ],
-                      [
-                        0.71328,
-                        0.66015
-                      ],
-                      [
-                        0.81609,
-                        0.6312
-                      ],
-                      [
-                        0.86048,
-                        0.59962
-                      ],
-                      [
-                        0.89319,
-                        0.55357
-                      ],
-                      [
-                        0.91889,
-                        0.53383
-                      ],
-                      [
-                        0.85347,
-                        0.42199
-                      ],
-                      [
-                        0.79272,
-                        0.36147
-                      ],
-                      [
-                        0.68525,
-                        0.27462
-                      ],
-                      [
-                        0.64085,
-                        0.24305
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            }
-          ]
-        },
-        {
-          "id": "into-the-abyss",
-          "name": "Into The Abyss",
-          "latitude": 53.217693,
-          "longitude": -6.177975,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
-              "alt": "Into The Abyss · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
-              "alt": "Into The Abyss · View 2"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "tilted-towers",
-              "name": "Tilted Towers",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
-                  "alt": "Into The Abyss · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.414,
-                        0.638
-                      ],
-                      [
-                        0.409,
-                        0.431
-                      ],
-                      [
-                        0.392,
-                        0.378
-                      ],
-                      [
-                        0.371,
-                        0.286
-                      ],
-                      [
-                        0.363,
-                        0.225
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "roblox",
-              "name": "Roblox",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
-                  "alt": "Into The Abyss · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.335,
-                        0.672
-                      ],
-                      [
-                        0.3,
-                        0.468
-                      ],
-                      [
-                        0.261,
-                        0.332
-                      ],
-                      [
-                        0.226,
-                        0.186
-                      ],
-                      [
-                        0.241,
-                        0.128
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            },
-            {
-              "id": "dont-look-down",
-              "name": "Don’t Look Down",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "On the east side of the Let’s Have Ya traverse.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
-                  "alt": "Into The Abyss · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.516,
-                        0.815
-                      ],
-                      [
-                        0.507,
-                        0.555
-                      ],
-                      [
-                        0.522,
-                        0.402
-                      ],
-                      [
-                        0.54,
-                        0.236
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 3
-            },
-            {
-              "id": "wobbly-corridor",
-              "name": "Wobbly Corridor",
-              "type": "Boulder",
-              "grade": "5",
-              "gradeSystem": "Font",
-              "start": "Sit on the right arête inside the corridor.",
-              "line": "Climb diagonally left and exit on the opposite side.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
-                  "alt": "Into The Abyss · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.456,
-                        0.757
-                      ],
-                      [
-                        0.45,
-                        0.584
-                      ],
-                      [
-                        0.467,
-                        0.487
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
-                  "alt": "Into The Abyss · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.526,
-                        0.683
-                      ],
-                      [
-                        0.418,
-                        0.626
-                      ],
-                      [
-                        0.344,
-                        0.53
-                      ],
-                      [
-                        0.256,
-                        0.475
-                      ],
-                      [
-                        0.217,
-                        0.437
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 4
-            },
-            {
-              "id": "shark-fin",
-              "name": "Shark Fin",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "Sit at the tall arête.",
-              "line": "Take the left face directly.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
-                  "alt": "Into The Abyss · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.526,
-                        0.679
-                      ],
-                      [
-                        0.503,
-                        0.528
-                      ],
-                      [
-                        0.543,
-                        0.386
-                      ],
-                      [
-                        0.537,
-                        0.261
-                      ],
-                      [
-                        0.542,
-                        0.176
-                      ],
-                      [
-                        0.53,
-                        0.164
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 5
-            }
-          ]
-        },
-        {
-          "id": "ldf",
-          "name": "LDF",
-          "latitude": 53.218381,
-          "longitude": -6.180271,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/ldf-54025.jpg",
-              "alt": "LDF · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/ahabs-261584.jpg",
-              "alt": "Ahab's"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "ldf",
-              "name": "LDF",
-              "type": "Boulder",
-              "grade": "6C+",
-              "gradeSystem": "Font",
-              "start": "Sit on the lowest edge.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/ldf-54025.jpg",
-                  "alt": "LDF · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5079,
-                        0.6931
-                      ],
-                      [
-                        0.5,
-                        0.5941
-                      ],
-                      [
-                        0.4263,
-                        0.3564
-                      ],
-                      [
-                        0.4684,
-                        0.3327
-                      ],
-                      [
-                        0.5026,
-                        0.297
-                      ],
-                      [
-                        0.5447,
-                        0.2455
-                      ],
-                      [
-                        0.5105,
-                        0.1901
-                      ],
-                      [
-                        0.5053,
-                        0.103
+                        0.4184,
+                        0.2327
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 1,
-              "rockId": "ldf"
+              "rockId": "gen-tilly"
             },
             {
-              "id": "manhole",
-              "name": "Manhole",
+              "id": "plank-arete",
+              "name": "Plank Arete",
               "type": "Boulder",
-              "grade": "6B+",
+              "grade": "6A",
               "gradeSystem": "Font",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/ldf-54025.jpg",
-                  "alt": "LDF · View 1",
+                  "src": "/photos/the-scalp/gen-tilly-60883.jpg",
+                  "alt": "Gen Tilly · View 2",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.5026,
-                        0.6673
+                        0.5224,
+                        0.7687
                       ],
                       [
-                        0.3816,
-                        0.5188
+                        0.5197,
+                        0.2079
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 2,
-              "rockId": "ldf"
+              "rockId": "plank-arete"
             },
             {
-              "id": "moonshot",
-              "name": "Moonshot",
+              "id": "natural-born-crimpers",
+              "name": "Natural Born Crimpers",
               "type": "Boulder",
-              "grade": "7B+",
+              "grade": "6A",
               "gradeSystem": "Font",
-              "start": "Place your feet on the lower block.",
-              "line": "Reach right to a crimp, throw to the sidepull and slap for the top. Winter seepage can affect this line.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/ldf-54025.jpg",
-                  "alt": "LDF · View 1",
+                  "src": "/photos/the-scalp/gen-tilly-60882.jpg",
+                  "alt": "Gen Tilly · View 3",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.50197,
-                        0.68713
+                        0.4813,
+                        0.4697
                       ],
                       [
-                        0.62171,
-                        0.60198
-                      ],
-                      [
-                        0.66776,
-                        0.25743
+                        0.5491,
+                        0.2382
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 3,
-              "rockId": "ldf"
+              "rockId": "natual-born-crimpers",
+              "latitude": 53.2179757,
+              "longitude": -6.1796233
             },
             {
-              "id": "ahabs",
-              "name": "Ahab's",
+              "id": "plank-transverse",
+              "name": "Plank transverse",
               "type": "Boulder",
-              "grade": "7B+",
+              "grade": "6B",
               "gradeSystem": "Font",
+              "start": "Sit with the left hand on the arête and the right on a sidepull.",
+              "line": "Slap for the jug and move left.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/ahabs-261584.jpg",
-                  "alt": "Ahab's",
+                  "src": "/photos/the-scalp/gen-tilly-60883.jpg",
+                  "alt": "Gen Tilly · View 2",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.564,
-                        0.693
+                        0.60741,
+                        0.69713
                       ],
                       [
-                        0.486,
-                        0.586
+                        0.59259,
+                        0.69219
                       ],
                       [
-                        0.45,
-                        0.398
+                        0.475,
+                        0.4242
                       ],
                       [
-                        0.517,
-                        0.208
+                        0.22685,
+                        0.34363
                       ],
                       [
-                        0.537,
-                        0.154
+                        0.1787,
+                        0.09207
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 4,
-              "rockId": "ahabs"
+              "rockId": "plank-arete"
             },
             {
-              "id": "traverse-dahab",
-              "name": "Traverse d'Ahab",
+              "id": "piebald-pony",
+              "name": "Piebald Pony",
               "type": "Boulder",
-              "grade": "5+",
+              "grade": "3",
               "gradeSystem": "Font",
-              "start": "Stand on the left below the high jug.",
-              "line": "Follow the lip right to its far end and mantle.",
+              "start": "On the roadside slab, take the small crimp left of the shallow ledge.",
+              "line": "Climb directly above it.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/ahabs-261584.jpg",
-                  "alt": "Ahab's",
+                  "src": "/photos/the-scalp/gen-tilly-215801.jpg",
+                  "alt": "Gen Tilly · View 4",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.14,
-                        0.374
+                        0.51569,
+                        0.59657
                       ],
                       [
-                        0.248,
-                        0.234
+                        0.58672,
+                        0.49586
                       ],
                       [
-                        0.389,
-                        0.16
-                      ],
-                      [
-                        0.545,
-                        0.148
-                      ],
-                      [
-                        0.671,
-                        0.141
-                      ],
-                      [
-                        0.75,
-                        0.139
+                        0.49234,
+                        0.31087
                       ]
                     ]
                   }
                 }
               ],
-              "topoNumber": 5,
-              "rockId": "ahabs"
-            },
-            {
-              "id": "lock-it-in",
-              "name": "Lock It In",
-              "type": "Boulder",
-              "grade": "6C",
-              "gradeSystem": "Font",
-              "start": "Sit on the right at the jug and crimp.",
-              "line": "Move right before climbing up.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/ahabs-261584.jpg",
-                  "alt": "Ahab's",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.595,
-                        0.646
-                      ],
-                      [
-                        0.75,
-                        0.484
-                      ],
-                      [
-                        0.815,
-                        0.377
-                      ],
-                      [
-                        0.829,
-                        0.146
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 6,
-              "rockId": "ahabs"
+              "topoNumber": 5
             }
           ],
           "rocks": [
             {
-              "id": "ldf",
-              "name": "LDF",
-              "latitude": 53.218381,
-              "longitude": -6.180271,
-              "locationPrecision": "approximate"
+              "id": "gen-tilly",
+              "name": "Gen Tilly"
             },
             {
-              "id": "ahabs",
-              "name": "Ahab's",
-              "latitude": 53.218291,
-              "longitude": -6.180325,
-              "locationPrecision": "approximate"
-            }
-          ]
-        },
-        {
-          "id": "petrol-station",
-          "name": "Petrol Station",
-          "latitude": 53.21954,
-          "longitude": -6.181653,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/petrol-station-57019.jpg",
-              "alt": "Petrol Station · View 1"
+              "id": "plank-arete",
+              "name": "Plank Arete"
             },
             {
-              "src": "/photos/the-scalp/petrol-station-57020.jpg",
-              "alt": "Petrol Station · View 2"
-            },
-            {
-              "src": "/photos/the-scalp/petrol-station-57333.jpg",
-              "alt": "Petrol Station · View 3"
-            },
-            {
-              "src": "/photos/the-scalp/petrol-station-108562.jpg",
-              "alt": "Petrol Station · View 4"
-            },
-            {
-              "src": "/photos/the-scalp/petrol-station-64514.jpg",
-              "alt": "Petrol Station · View 5"
-            },
-            {
-              "src": "/photos/the-scalp/petrol-station-126610.jpg",
-              "alt": "Petrol Station · View 6"
-            },
-            {
-              "src": "/photos/the-scalp/petrol-station-258707.jpg",
-              "alt": "Petrol Station · View 7"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "whackbat",
-              "name": "Whackbat",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-57019.jpg",
-                  "alt": "Petrol Station · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.568,
-                        0.6171
-                      ],
-                      [
-                        0.5641,
-                        0.4368
-                      ],
-                      [
-                        0.5345,
-                        0.2579
-                      ],
-                      [
-                        0.5483,
-                        0.1816
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "kristofferson",
-              "name": "Kristofferson",
-              "type": "Boulder",
-              "grade": "6B+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-57020.jpg",
-                  "alt": "Petrol Station · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.6331,
-                        0.6987
-                      ],
-                      [
-                        0.4813,
-                        0.5013
-                      ],
-                      [
-                        0.4753,
-                        0.3474
-                      ],
-                      [
-                        0.5523,
-                        0.2605
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            },
-            {
-              "id": "nimh",
-              "name": "NIMH",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-57333.jpg",
-                  "alt": "Petrol Station · View 3",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3842,
-                        0.8318
-                      ],
-                      [
-                        0.3066,
-                        0.5935
-                      ],
-                      [
-                        0.2895,
-                        0.3738
-                      ],
-                      [
-                        0.2776,
-                        0.2827
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 3
-            },
-            {
-              "id": "nicodemus",
-              "name": "Nicodemus",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-57333.jpg",
-                  "alt": "Petrol Station · View 3",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5526,
-                        0.6098
-                      ],
-                      [
-                        0.5974,
-                        0.3715
-                      ],
-                      [
-                        0.4882,
-                        0.2009
-                      ],
-                      [
-                        0.4566,
-                        0.1121
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 4
-            },
-            {
-              "id": "jams-crack",
-              "name": "Jams' Crack",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-108562.jpg",
-                  "alt": "Petrol Station · View 4",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.31425,
-                        0.19368
-                      ],
-                      [
-                        0.58294,
-                        0.76605
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 5
-            },
-            {
-              "id": "red-knuckle-ride",
-              "name": "Red Knuckle Ride",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "Begin at the rounded arête right of the cave.",
-              "line": "Reach the crack and negotiate the awkward finish.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-64514.jpg",
-                  "alt": "Petrol Station · View 5",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.6947,
-                        0.5361
-                      ],
-                      [
-                        0.6921,
-                        0.4242
-                      ],
-                      [
-                        0.6829,
-                        0.3574
-                      ],
-                      [
-                        0.6618,
-                        0.3051
-                      ],
-                      [
-                        0.6395,
-                        0.2599
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 6
-            },
-            {
-              "id": "downtime-low-start",
-              "name": "Downtime (low start)",
-              "type": "Boulder",
-              "grade": "7A+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-126610.jpg",
-                  "alt": "Petrol Station · View 6",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.19883,
-                        0.52193
-                      ],
-                      [
-                        0.50175,
-                        0.69035
-                      ],
-                      [
-                        0.2,
-                        0.53596
-                      ],
-                      [
-                        0.77895,
-                        0.07807
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 7
-            },
-            {
-              "id": "downtime",
-              "name": "Downtime",
-              "type": "Boulder",
-              "grade": "7A",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-126610.jpg",
-                  "alt": "Petrol Station · View 6",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.44561,
-                        0.65877
-                      ],
-                      [
-                        0.27135,
-                        0.45439
-                      ],
-                      [
-                        0.8655,
-                        0.01404
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 8
-            },
-            {
-              "id": "peoples-elbow",
-              "name": "People's Elbow",
-              "type": "Boulder",
-              "grade": "7B",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-258707.jpg",
-                  "alt": "Petrol Station · View 7",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.523,
-                        0.518
-                      ],
-                      [
-                        0.672,
-                        0.435
-                      ],
-                      [
-                        0.804,
-                        0.376
-                      ],
-                      [
-                        0.87,
-                        0.341
-                      ],
-                      [
-                        0.861,
-                        0.319
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 9
-            },
-            {
-              "id": "peoples-elbow-low-start",
-              "name": "People's Elbow Low Start",
-              "type": "Boulder",
-              "grade": "7C+",
-              "gradeSystem": "Font",
-              "start": "Sit with the right hand on a low crimp and the left on the sidepull rail.",
-              "line": "Two moves lead into People’s Elbow.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-258707.jpg",
-                  "alt": "Petrol Station · View 7",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.397,
-                        0.563
-                      ],
-                      [
-                        0.615,
-                        0.467
-                      ],
-                      [
-                        0.851,
-                        0.36
-                      ],
-                      [
-                        0.863,
-                        0.325
-                      ],
-                      [
-                        0.828,
-                        0.319
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 10
-            },
-            {
-              "id": "whackbat-low",
-              "name": "Whackbat Low",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "start": "Stand low and left of the usual Whackbat jug.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/petrol-station-57019.jpg",
-                  "alt": "Petrol Station · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.345,
-                        0.819
-                      ],
-                      [
-                        0.358,
-                        0.716
-                      ],
-                      [
-                        0.401,
-                        0.65
-                      ],
-                      [
-                        0.489,
-                        0.608
-                      ],
-                      [
-                        0.567,
-                        0.602
-                      ],
-                      [
-                        0.545,
-                        0.441
-                      ],
-                      [
-                        0.551,
-                        0.334
-                      ],
-                      [
-                        0.54,
-                        0.254
-                      ],
-                      [
-                        0.558,
-                        0.19
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 11
-            }
-          ]
-        },
-        {
-          "id": "primer",
-          "name": "Primer",
-          "latitude": 53.217411,
-          "longitude": -6.179863,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/primer-51359.jpg",
-              "alt": "Primer · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51360.jpg",
-              "alt": "Primer · View 2"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51361.jpg",
-              "alt": "Primer · View 3"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51358.jpg",
-              "alt": "Primer · View 4"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51332.jpg",
-              "alt": "Primer · View 5"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51330.jpg",
-              "alt": "Primer · View 6"
-            },
-            {
-              "src": "/photos/the-scalp/primer-51333.jpg",
-              "alt": "Primer · View 7"
-            },
-            {
-              "src": "/photos/the-scalp/primer-78099.jpg",
-              "alt": "Primer · View 8"
-            },
-            {
-              "src": "/photos/the-scalp/primer-196371.jpg",
-              "alt": "Primer · View 9"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "primer",
-              "name": "Primer",
-              "type": "Boulder",
-              "grade": "7C",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51359.jpg",
-                  "alt": "Primer · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3855,
-                        0.4711
-                      ],
-                      [
-                        0.2056,
-                        0.4447
-                      ],
-                      [
-                        0.1776,
-                        0.4368
-                      ],
-                      [
-                        0.3084,
-                        0.3618
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "src": "/photos/the-scalp/primer-51360.jpg",
-                  "alt": "Primer · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7803,
-                        0.5234
-                      ],
-                      [
-                        0.7158,
-                        0.4509
-                      ],
-                      [
-                        0.6118,
-                        0.3762
-                      ],
-                      [
-                        0.5053,
-                        0.215
-                      ],
-                      [
-                        0.4671,
-                        0.1051
-                      ],
-                      [
-                        0.4421,
-                        0.0631
-                      ],
-                      [
-                        0.4329,
-                        0.0164
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "alison-curtis",
-              "name": "Alison Curtis",
-              "type": "Boulder",
-              "grade": "7A",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51361.jpg",
-                  "alt": "Primer · View 3",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5678,
-                        0.7711
-                      ],
-                      [
-                        0.5654,
-                        0.5763
-                      ],
-                      [
-                        0.6565,
-                        0.4079
-                      ],
-                      [
-                        0.7477,
-                        0.2921
-                      ],
-                      [
-                        0.7687,
-                        0.1829
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            },
-            {
-              "id": "kasbah",
-              "name": "Kasbah",
-              "type": "Boulder",
-              "grade": "6C",
-              "gradeSystem": "Font",
-              "line": "Climb the arête.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51358.jpg",
-                  "alt": "Primer · View 4",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8201,
-                        0.7237
-                      ],
-                      [
-                        0.6355,
-                        0.5118
-                      ],
-                      [
-                        0.5888,
-                        0.3658
-                      ],
-                      [
-                        0.4603,
-                        0.2197
-                      ],
-                      [
-                        0.2664,
-                        0.0882
-                      ],
-                      [
-                        0.2453,
-                        0.0645
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 3
-            },
-            {
-              "id": "any-given-sunday",
-              "name": "Any Given Sunday",
-              "type": "Boulder",
-              "grade": "5+",
-              "gradeSystem": "Font",
-              "start": "Below the large quartz shield on the undercut slab.",
-              "line": "Highball slab.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51332.jpg",
-                  "alt": "Primer · View 5",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.6822,
-                        0.5829
-                      ],
-                      [
-                        0.6495,
-                        0.4487
-                      ],
-                      [
-                        0.6238,
-                        0.3592
-                      ],
-                      [
-                        0.6168,
-                        0.2724
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 4
-            },
-            {
-              "id": "space-machine",
-              "name": "Space Machine",
-              "type": "Boulder",
-              "grade": "7C",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51330.jpg",
-                  "alt": "Primer · View 6",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.35,
-                        0.5761
-                      ],
-                      [
-                        0.3829,
-                        0.4316
-                      ],
-                      [
-                        0.4224,
-                        0.3333
-                      ],
-                      [
-                        0.4908,
-                        0.2293
-                      ],
-                      [
-                        0.5539,
-                        0.1985
-                      ],
-                      [
-                        0.6171,
-                        0.1985
-                      ],
-                      [
-                        0.6842,
-                        0.1985
-                      ],
-                      [
-                        0.7355,
-                        0.1965
-                      ],
-                      [
-                        0.7118,
-                        0.183
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 5
-            },
-            {
-              "id": "night-crawlin",
-              "name": "Night Crawlin",
-              "type": "Boulder",
-              "grade": "7C",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51333.jpg",
-                  "alt": "Primer · View 7",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.2126,
-                        0.7158
-                      ],
-                      [
-                        0.3131,
-                        0.5934
-                      ],
-                      [
-                        0.3925,
-                        0.4763
-                      ],
-                      [
-                        0.229,
-                        0.3
-                      ],
-                      [
-                        0.2079,
-                        0.2776
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 6
-            },
-            {
-              "id": "space-walk",
-              "name": "Space Walk",
-              "type": "Boulder",
-              "grade": "5+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51330.jpg",
-                  "alt": "Primer · View 6",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.2684,
-                        0.5761
-                      ],
-                      [
-                        0.3368,
-                        0.1272
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 7
-            },
-            {
-              "id": "one-for-the-road",
-              "name": "One for the Road",
-              "type": "Boulder",
-              "grade": "6C",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51330.jpg",
-                  "alt": "Primer · View 6",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3421,
-                        0.7322
-                      ],
-                      [
-                        0.275,
-                        0.5472
-                      ],
-                      [
-                        0.3355,
-                        0.1233
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 8
-            },
-            {
-              "id": "long-sharp-arete",
-              "name": "Long Sharp Arete",
-              "type": "Boulder",
-              "grade": "4",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51333.jpg",
-                  "alt": "Primer · View 7",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.9883,
-                        0.6895
-                      ],
-                      [
-                        0.9556,
-                        0.6342
-                      ],
-                      [
-                        0.9136,
-                        0.5961
-                      ],
-                      [
-                        0.8575,
-                        0.5474
-                      ],
-                      [
-                        0.8224,
-                        0.5013
-                      ],
-                      [
-                        0.7897,
-                        0.45
-                      ],
-                      [
-                        0.7687,
-                        0.4211
-                      ],
-                      [
-                        0.7477,
-                        0.3895
-                      ],
-                      [
-                        0.7407,
-                        0.3553
-                      ],
-                      [
-                        0.7453,
-                        0.3224
-                      ],
-                      [
-                        0.7243,
-                        0.2474
-                      ],
-                      [
-                        0.7056,
-                        0.2132
-                      ],
-                      [
-                        0.6822,
-                        0.1882
-                      ],
-                      [
-                        0.6379,
-                        0.1526
-                      ],
-                      [
-                        0.5841,
-                        0.1342
-                      ],
-                      [
-                        0.5304,
-                        0.1289
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 9
-            },
-            {
-              "id": "primer-ss",
-              "name": "Primer (SS)",
-              "type": "Boulder",
-              "grade": "7C",
-              "gradeSystem": "Font",
-              "start": "Sit start.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-51359.jpg",
-                  "alt": "Primer · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4439,
-                        0.6197
-                      ],
-                      [
-                        0.3972,
-                        0.4711
-                      ],
-                      [
-                        0.1799,
-                        0.4395
-                      ],
-                      [
-                        0.3107,
-                        0.3566
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "src": "/photos/the-scalp/primer-51360.jpg",
-                  "alt": "Primer · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7671,
-                        0.9953
-                      ],
-                      [
-                        0.7816,
-                        0.528
-                      ],
-                      [
-                        0.4618,
-                        0.1238
-                      ],
-                      [
-                        0.4408,
-                        0.0023
-                      ],
-                      [
-                        0.4408,
-                        0.0023
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 10
-            },
-            {
-              "id": "cough-medicine",
-              "name": "Cough Medicine",
-              "type": "Boulder",
-              "grade": "6B+",
-              "gradeSystem": "Font",
-              "start": "Sit on the crimp rail.",
-              "line": "Move right, catch the lip and mantle.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-78099.jpg",
-                  "alt": "Primer · View 8",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4579,
-                        0.6
-                      ],
-                      [
-                        0.5447,
-                        0.5789
-                      ],
-                      [
-                        0.6158,
-                        0.5456
-                      ],
-                      [
-                        0.6671,
-                        0.4421
-                      ],
-                      [
-                        0.6868,
-                        0.3561
-                      ],
-                      [
-                        0.6658,
-                        0.2719
-                      ],
-                      [
-                        0.6368,
-                        0.1825
-                      ],
-                      [
-                        0.5921,
-                        0.1246
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 11
-            },
-            {
-              "id": "every-other-saturday-direct",
-              "name": "Every Other Saturday (direct)",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "On the steeper slab left of Any Given Sunday.",
-              "line": "Follow quartz and rounded crimps between the arêtes without using either edge.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-196371.jpg",
-                  "alt": "Primer · View 9",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.64167,
-                        0.65156
-                      ],
-                      [
-                        0.57778,
-                        0.51198
-                      ],
-                      [
-                        0.56667,
-                        0.37448
-                      ],
-                      [
-                        0.45556,
-                        0.28385
-                      ],
-                      [
-                        0.42593,
-                        0.21719
-                      ],
-                      [
-                        0.425,
-                        0.18125
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 12
-            },
-            {
-              "id": "every-other-saturday",
-              "name": "Every Other Saturday",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Use the undercling and small sloper on the right.",
-              "line": "Move left to join the direct line.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/primer-196371.jpg",
-                  "alt": "Primer · View 9",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.97685,
-                        0.61478
-                      ],
-                      [
-                        0.60926,
-                        0.5423
-                      ],
-                      [
-                        0.55185,
-                        0.41559
-                      ],
-                      [
-                        0.44907,
-                        0.25916
-                      ],
-                      [
-                        0.43056,
-                        0.19033
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 13
+              "id": "natual-born-crimpers",
+              "name": "Natual Born Crimpers"
             }
           ]
         },
@@ -5353,75 +4798,54 @@
           ]
         },
         {
-          "id": "shady-bitch",
-          "name": "Shady Bitch",
-          "latitude": 53.218189,
-          "longitude": -6.179123,
+          "id": "into-the-abyss",
+          "name": "Into The Abyss",
+          "latitude": 53.217693,
+          "longitude": -6.177975,
           "locationPrecision": "approximate",
           "photos": [
             {
-              "src": "/photos/the-scalp/shady-bitch-51327.jpg",
-              "alt": "Shady Bitch · View 1"
+              "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
+              "alt": "Into The Abyss · View 1"
             },
             {
-              "src": "/photos/the-scalp/shady-bitch-51328.jpg",
-              "alt": "Shady Bitch · View 2"
-            },
-            {
-              "src": "/photos/the-scalp/shady-bitch-194266.jpg",
-              "alt": "Shady Bitch · View 3"
+              "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
+              "alt": "Into The Abyss · View 2"
             }
           ],
           "climbs": [
             {
-              "id": "shady-bitch",
-              "name": "Shady Bitch",
+              "id": "tilted-towers",
+              "name": "Tilted Towers",
               "type": "Boulder",
-              "grade": "7A+",
+              "grade": "6A",
               "gradeSystem": "Font",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/shady-bitch-51327.jpg",
-                  "alt": "Shady Bitch · View 1",
+                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
+                  "alt": "Into The Abyss · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.6039,
-                        0.6565
+                        0.414,
+                        0.638
                       ],
                       [
-                        0.6921,
-                        0.3458
+                        0.409,
+                        0.431
                       ],
                       [
-                        0.6882,
-                        0.271
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "src": "/photos/the-scalp/shady-bitch-51328.jpg",
-                  "alt": "Shady Bitch · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4907,
-                        0.5987
+                        0.392,
+                        0.378
                       ],
                       [
-                        0.465,
-                        0.4066
+                        0.371,
+                        0.286
                       ],
                       [
-                        0.6215,
-                        0.3421
-                      ],
-                      [
-                        0.729,
-                        0.2776
+                        0.363,
+                        0.225
                       ]
                     ]
                   }
@@ -5430,25 +4854,37 @@
               "topoNumber": 1
             },
             {
-              "id": "baby-dragon",
-              "name": "Baby Dragon",
+              "id": "roblox",
+              "name": "Roblox",
               "type": "Boulder",
-              "grade": "6B",
+              "grade": "6A+",
               "gradeSystem": "Font",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/shady-bitch-51327.jpg",
-                  "alt": "Shady Bitch · View 1",
+                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
+                  "alt": "Into The Abyss · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.2079,
-                        0.4393
+                        0.335,
+                        0.672
                       ],
                       [
-                        0.4434,
-                        0.1449
+                        0.3,
+                        0.468
+                      ],
+                      [
+                        0.261,
+                        0.332
+                      ],
+                      [
+                        0.226,
+                        0.186
+                      ],
+                      [
+                        0.241,
+                        0.128
                       ]
                     ]
                   }
@@ -5457,42 +4893,34 @@
               "topoNumber": 2
             },
             {
-              "id": "problem-4",
-              "name": "Problem 4",
+              "id": "dont-look-down",
+              "name": "Don’t Look Down",
               "type": "Boulder",
-              "grade": "6C",
+              "grade": "6A",
               "gradeSystem": "Font",
-              "start": "Sit on the right below the underclings.",
+              "start": "On the east side of the Let’s Have Ya traverse.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/shady-bitch-51328.jpg",
-                  "alt": "Shady Bitch · View 2",
+                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
+                  "alt": "Into The Abyss · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.96355,
-                        0.54684
+                        0.516,
+                        0.815
                       ],
                       [
-                        0.93551,
-                        0.45605
+                        0.507,
+                        0.555
                       ],
                       [
-                        0.91682,
-                        0.27711
+                        0.522,
+                        0.402
                       ],
                       [
-                        0.94486,
-                        0.25474
-                      ],
-                      [
-                        0.97991,
-                        0.23368
-                      ],
-                      [
-                        0.96355,
-                        0.22053
+                        0.54,
+                        0.236
                       ]
                     ]
                   }
@@ -5501,49 +4929,1238 @@
               "topoNumber": 3
             },
             {
-              "id": "heeling-potion",
-              "name": "Heeling Potion",
+              "id": "wobbly-corridor",
+              "name": "Wobbly Corridor",
               "type": "Boulder",
-              "grade": "6A+",
+              "grade": "5",
               "gradeSystem": "Font",
-              "start": "Sit at the large sidepull.",
-              "line": "Climb up and follow the arête to the right.",
+              "start": "Sit on the right arête inside the corridor.",
+              "line": "Climb diagonally left and exit on the opposite side.",
               "photos": [
                 {
-                  "src": "/photos/the-scalp/shady-bitch-194266.jpg",
-                  "alt": "Shady Bitch · View 3",
+                  "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
+                  "alt": "Into The Abyss · View 1",
                   "topo": {
                     "draft": true,
                     "points": [
                       [
-                        0.35404,
-                        0.62403
+                        0.456,
+                        0.757
                       ],
                       [
-                        0.26248,
-                        0.53095
+                        0.45,
+                        0.584
                       ],
                       [
-                        0.45272,
-                        0.45346
+                        0.467,
+                        0.487
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
+                  "alt": "Into The Abyss · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.526,
+                        0.683
                       ],
                       [
-                        0.58294,
-                        0.38973
+                        0.418,
+                        0.626
                       ],
                       [
-                        0.71418,
-                        0.32783
+                        0.344,
+                        0.53
                       ],
                       [
-                        0.74572,
-                        0.29161
+                        0.256,
+                        0.475
+                      ],
+                      [
+                        0.217,
+                        0.437
                       ]
                     ]
                   }
                 }
               ],
               "topoNumber": 4
+            },
+            {
+              "id": "shark-fin",
+              "name": "Shark Fin",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "Sit at the tall arête.",
+              "line": "Take the left face directly.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/into-the-abyss-262042.jpg",
+                  "alt": "Into The Abyss · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.526,
+                        0.679
+                      ],
+                      [
+                        0.503,
+                        0.528
+                      ],
+                      [
+                        0.543,
+                        0.386
+                      ],
+                      [
+                        0.537,
+                        0.261
+                      ],
+                      [
+                        0.542,
+                        0.176
+                      ],
+                      [
+                        0.53,
+                        0.164
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5
+            }
+          ]
+        },
+        {
+          "id": "petrol-station",
+          "name": "Petrol Station",
+          "latitude": 53.21954,
+          "longitude": -6.181653,
+          "locationPrecision": "approximate",
+          "photos": [
+            {
+              "src": "/photos/the-scalp/petrol-station-57019.jpg",
+              "alt": "Petrol Station · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-57020.jpg",
+              "alt": "Petrol Station · View 2"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-57333.jpg",
+              "alt": "Petrol Station · View 3"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-108562.jpg",
+              "alt": "Petrol Station · View 4"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-64514.jpg",
+              "alt": "Petrol Station · View 5"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-126610.jpg",
+              "alt": "Petrol Station · View 6"
+            },
+            {
+              "src": "/photos/the-scalp/petrol-station-258707.jpg",
+              "alt": "Petrol Station · View 7"
+            }
+          ],
+          "climbs": [
+            {
+              "id": "whackbat",
+              "name": "Whackbat",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-57019.jpg",
+                  "alt": "Petrol Station · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.568,
+                        0.6171
+                      ],
+                      [
+                        0.5641,
+                        0.4368
+                      ],
+                      [
+                        0.5345,
+                        0.2579
+                      ],
+                      [
+                        0.5483,
+                        0.1816
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 1
+            },
+            {
+              "id": "whackbat-low",
+              "name": "Whackbat Low",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "start": "Stand low and left of the usual Whackbat jug.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-57019.jpg",
+                  "alt": "Petrol Station · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.345,
+                        0.819
+                      ],
+                      [
+                        0.358,
+                        0.716
+                      ],
+                      [
+                        0.401,
+                        0.65
+                      ],
+                      [
+                        0.489,
+                        0.608
+                      ],
+                      [
+                        0.567,
+                        0.602
+                      ],
+                      [
+                        0.545,
+                        0.441
+                      ],
+                      [
+                        0.551,
+                        0.334
+                      ],
+                      [
+                        0.54,
+                        0.254
+                      ],
+                      [
+                        0.558,
+                        0.19
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2
+            },
+            {
+              "id": "kristofferson",
+              "name": "Kristofferson",
+              "type": "Boulder",
+              "grade": "6B+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-57020.jpg",
+                  "alt": "Petrol Station · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.6331,
+                        0.6987
+                      ],
+                      [
+                        0.4813,
+                        0.5013
+                      ],
+                      [
+                        0.4753,
+                        0.3474
+                      ],
+                      [
+                        0.5523,
+                        0.2605
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 3
+            },
+            {
+              "id": "nimh",
+              "name": "NIMH",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-57333.jpg",
+                  "alt": "Petrol Station · View 3",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3842,
+                        0.8318
+                      ],
+                      [
+                        0.3066,
+                        0.5935
+                      ],
+                      [
+                        0.2895,
+                        0.3738
+                      ],
+                      [
+                        0.2776,
+                        0.2827
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4
+            },
+            {
+              "id": "nicodemus",
+              "name": "Nicodemus",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-57333.jpg",
+                  "alt": "Petrol Station · View 3",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5526,
+                        0.6098
+                      ],
+                      [
+                        0.5974,
+                        0.3715
+                      ],
+                      [
+                        0.4882,
+                        0.2009
+                      ],
+                      [
+                        0.4566,
+                        0.1121
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5
+            },
+            {
+              "id": "jams-crack",
+              "name": "Jams' Crack",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-108562.jpg",
+                  "alt": "Petrol Station · View 4",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.31425,
+                        0.19368
+                      ],
+                      [
+                        0.58294,
+                        0.76605
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6
+            },
+            {
+              "id": "red-knuckle-ride",
+              "name": "Red Knuckle Ride",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "Begin at the rounded arête right of the cave.",
+              "line": "Reach the crack and negotiate the awkward finish.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-64514.jpg",
+                  "alt": "Petrol Station · View 5",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.6947,
+                        0.5361
+                      ],
+                      [
+                        0.6921,
+                        0.4242
+                      ],
+                      [
+                        0.6829,
+                        0.3574
+                      ],
+                      [
+                        0.6618,
+                        0.3051
+                      ],
+                      [
+                        0.6395,
+                        0.2599
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 7
+            },
+            {
+              "id": "downtime-low-start",
+              "name": "Downtime (low start)",
+              "type": "Boulder",
+              "grade": "7A+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-126610.jpg",
+                  "alt": "Petrol Station · View 6",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.19883,
+                        0.52193
+                      ],
+                      [
+                        0.50175,
+                        0.69035
+                      ],
+                      [
+                        0.2,
+                        0.53596
+                      ],
+                      [
+                        0.77895,
+                        0.07807
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 8
+            },
+            {
+              "id": "downtime",
+              "name": "Downtime",
+              "type": "Boulder",
+              "grade": "7A",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-126610.jpg",
+                  "alt": "Petrol Station · View 6",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.44561,
+                        0.65877
+                      ],
+                      [
+                        0.27135,
+                        0.45439
+                      ],
+                      [
+                        0.8655,
+                        0.01404
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 9
+            },
+            {
+              "id": "peoples-elbow",
+              "name": "People's Elbow",
+              "type": "Boulder",
+              "grade": "7B",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-258707.jpg",
+                  "alt": "Petrol Station · View 7",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.523,
+                        0.518
+                      ],
+                      [
+                        0.672,
+                        0.435
+                      ],
+                      [
+                        0.804,
+                        0.376
+                      ],
+                      [
+                        0.87,
+                        0.341
+                      ],
+                      [
+                        0.861,
+                        0.319
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 10
+            },
+            {
+              "id": "peoples-elbow-low-start",
+              "name": "People's Elbow Low Start",
+              "type": "Boulder",
+              "grade": "7C+",
+              "gradeSystem": "Font",
+              "start": "Sit with the right hand on a low crimp and the left on the sidepull rail.",
+              "line": "Two moves lead into People’s Elbow.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/petrol-station-258707.jpg",
+                  "alt": "Petrol Station · View 7",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.397,
+                        0.563
+                      ],
+                      [
+                        0.615,
+                        0.467
+                      ],
+                      [
+                        0.851,
+                        0.36
+                      ],
+                      [
+                        0.863,
+                        0.325
+                      ],
+                      [
+                        0.828,
+                        0.319
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 11
+            }
+          ]
+        },
+        {
+          "id": "primer",
+          "name": "Primer",
+          "latitude": 53.217411,
+          "longitude": -6.179863,
+          "locationPrecision": "approximate",
+          "photos": [
+            {
+              "src": "/photos/the-scalp/primer-51359.jpg",
+              "alt": "Primer · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51360.jpg",
+              "alt": "Primer · View 2"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51361.jpg",
+              "alt": "Primer · View 3"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51358.jpg",
+              "alt": "Primer · View 4"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51332.jpg",
+              "alt": "Primer · View 5"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51330.jpg",
+              "alt": "Primer · View 6"
+            },
+            {
+              "src": "/photos/the-scalp/primer-51333.jpg",
+              "alt": "Primer · View 7"
+            },
+            {
+              "src": "/photos/the-scalp/primer-78099.jpg",
+              "alt": "Primer · View 8"
+            },
+            {
+              "src": "/photos/the-scalp/primer-196371.jpg",
+              "alt": "Primer · View 9"
+            }
+          ],
+          "climbs": [
+            {
+              "id": "primer",
+              "name": "Primer",
+              "type": "Boulder",
+              "grade": "7C",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51359.jpg",
+                  "alt": "Primer · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3855,
+                        0.4711
+                      ],
+                      [
+                        0.2056,
+                        0.4447
+                      ],
+                      [
+                        0.1776,
+                        0.4368
+                      ],
+                      [
+                        0.3084,
+                        0.3618
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "src": "/photos/the-scalp/primer-51360.jpg",
+                  "alt": "Primer · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7803,
+                        0.5234
+                      ],
+                      [
+                        0.7158,
+                        0.4509
+                      ],
+                      [
+                        0.6118,
+                        0.3762
+                      ],
+                      [
+                        0.5053,
+                        0.215
+                      ],
+                      [
+                        0.4671,
+                        0.1051
+                      ],
+                      [
+                        0.4421,
+                        0.0631
+                      ],
+                      [
+                        0.4329,
+                        0.0164
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 1
+            },
+            {
+              "id": "primer-ss",
+              "name": "Primer (SS)",
+              "type": "Boulder",
+              "grade": "7C",
+              "gradeSystem": "Font",
+              "start": "Sit start.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51359.jpg",
+                  "alt": "Primer · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4439,
+                        0.6197
+                      ],
+                      [
+                        0.3972,
+                        0.4711
+                      ],
+                      [
+                        0.1799,
+                        0.4395
+                      ],
+                      [
+                        0.3107,
+                        0.3566
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "src": "/photos/the-scalp/primer-51360.jpg",
+                  "alt": "Primer · View 2",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7671,
+                        0.9953
+                      ],
+                      [
+                        0.7816,
+                        0.528
+                      ],
+                      [
+                        0.4618,
+                        0.1238
+                      ],
+                      [
+                        0.4408,
+                        0.0023
+                      ],
+                      [
+                        0.4408,
+                        0.0023
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2
+            },
+            {
+              "id": "alison-curtis",
+              "name": "Alison Curtis",
+              "type": "Boulder",
+              "grade": "7A",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51361.jpg",
+                  "alt": "Primer · View 3",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5678,
+                        0.7711
+                      ],
+                      [
+                        0.5654,
+                        0.5763
+                      ],
+                      [
+                        0.6565,
+                        0.4079
+                      ],
+                      [
+                        0.7477,
+                        0.2921
+                      ],
+                      [
+                        0.7687,
+                        0.1829
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 3
+            },
+            {
+              "id": "kasbah",
+              "name": "Kasbah",
+              "type": "Boulder",
+              "grade": "6C",
+              "gradeSystem": "Font",
+              "line": "Climb the arête.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51358.jpg",
+                  "alt": "Primer · View 4",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8201,
+                        0.7237
+                      ],
+                      [
+                        0.6355,
+                        0.5118
+                      ],
+                      [
+                        0.5888,
+                        0.3658
+                      ],
+                      [
+                        0.4603,
+                        0.2197
+                      ],
+                      [
+                        0.2664,
+                        0.0882
+                      ],
+                      [
+                        0.2453,
+                        0.0645
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4
+            },
+            {
+              "id": "any-given-sunday",
+              "name": "Any Given Sunday",
+              "type": "Boulder",
+              "grade": "5+",
+              "gradeSystem": "Font",
+              "start": "Below the large quartz shield on the undercut slab.",
+              "line": "Highball slab.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51332.jpg",
+                  "alt": "Primer · View 5",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.6822,
+                        0.5829
+                      ],
+                      [
+                        0.6495,
+                        0.4487
+                      ],
+                      [
+                        0.6238,
+                        0.3592
+                      ],
+                      [
+                        0.6168,
+                        0.2724
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5
+            },
+            {
+              "id": "space-machine",
+              "name": "Space Machine",
+              "type": "Boulder",
+              "grade": "7C",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51330.jpg",
+                  "alt": "Primer · View 6",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.35,
+                        0.5761
+                      ],
+                      [
+                        0.3829,
+                        0.4316
+                      ],
+                      [
+                        0.4224,
+                        0.3333
+                      ],
+                      [
+                        0.4908,
+                        0.2293
+                      ],
+                      [
+                        0.5539,
+                        0.1985
+                      ],
+                      [
+                        0.6171,
+                        0.1985
+                      ],
+                      [
+                        0.6842,
+                        0.1985
+                      ],
+                      [
+                        0.7355,
+                        0.1965
+                      ],
+                      [
+                        0.7118,
+                        0.183
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6
+            },
+            {
+              "id": "space-walk",
+              "name": "Space Walk",
+              "type": "Boulder",
+              "grade": "5+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51330.jpg",
+                  "alt": "Primer · View 6",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.2684,
+                        0.5761
+                      ],
+                      [
+                        0.3368,
+                        0.1272
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 7
+            },
+            {
+              "id": "one-for-the-road",
+              "name": "One for the Road",
+              "type": "Boulder",
+              "grade": "6C",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51330.jpg",
+                  "alt": "Primer · View 6",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3421,
+                        0.7322
+                      ],
+                      [
+                        0.275,
+                        0.5472
+                      ],
+                      [
+                        0.3355,
+                        0.1233
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 8
+            },
+            {
+              "id": "night-crawlin",
+              "name": "Night Crawlin",
+              "type": "Boulder",
+              "grade": "7C",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51333.jpg",
+                  "alt": "Primer · View 7",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.2126,
+                        0.7158
+                      ],
+                      [
+                        0.3131,
+                        0.5934
+                      ],
+                      [
+                        0.3925,
+                        0.4763
+                      ],
+                      [
+                        0.229,
+                        0.3
+                      ],
+                      [
+                        0.2079,
+                        0.2776
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 9
+            },
+            {
+              "id": "long-sharp-arete",
+              "name": "Long Sharp Arete",
+              "type": "Boulder",
+              "grade": "4",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-51333.jpg",
+                  "alt": "Primer · View 7",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.9883,
+                        0.6895
+                      ],
+                      [
+                        0.9556,
+                        0.6342
+                      ],
+                      [
+                        0.9136,
+                        0.5961
+                      ],
+                      [
+                        0.8575,
+                        0.5474
+                      ],
+                      [
+                        0.8224,
+                        0.5013
+                      ],
+                      [
+                        0.7897,
+                        0.45
+                      ],
+                      [
+                        0.7687,
+                        0.4211
+                      ],
+                      [
+                        0.7477,
+                        0.3895
+                      ],
+                      [
+                        0.7407,
+                        0.3553
+                      ],
+                      [
+                        0.7453,
+                        0.3224
+                      ],
+                      [
+                        0.7243,
+                        0.2474
+                      ],
+                      [
+                        0.7056,
+                        0.2132
+                      ],
+                      [
+                        0.6822,
+                        0.1882
+                      ],
+                      [
+                        0.6379,
+                        0.1526
+                      ],
+                      [
+                        0.5841,
+                        0.1342
+                      ],
+                      [
+                        0.5304,
+                        0.1289
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 10
+            },
+            {
+              "id": "cough-medicine",
+              "name": "Cough Medicine",
+              "type": "Boulder",
+              "grade": "6B+",
+              "gradeSystem": "Font",
+              "start": "Sit on the crimp rail.",
+              "line": "Move right, catch the lip and mantle.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-78099.jpg",
+                  "alt": "Primer · View 8",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4579,
+                        0.6
+                      ],
+                      [
+                        0.5447,
+                        0.5789
+                      ],
+                      [
+                        0.6158,
+                        0.5456
+                      ],
+                      [
+                        0.6671,
+                        0.4421
+                      ],
+                      [
+                        0.6868,
+                        0.3561
+                      ],
+                      [
+                        0.6658,
+                        0.2719
+                      ],
+                      [
+                        0.6368,
+                        0.1825
+                      ],
+                      [
+                        0.5921,
+                        0.1246
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 11
+            },
+            {
+              "id": "every-other-saturday-direct",
+              "name": "Every Other Saturday (direct)",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "On the steeper slab left of Any Given Sunday.",
+              "line": "Follow quartz and rounded crimps between the arêtes without using either edge.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-196371.jpg",
+                  "alt": "Primer · View 9",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.64167,
+                        0.65156
+                      ],
+                      [
+                        0.57778,
+                        0.51198
+                      ],
+                      [
+                        0.56667,
+                        0.37448
+                      ],
+                      [
+                        0.45556,
+                        0.28385
+                      ],
+                      [
+                        0.42593,
+                        0.21719
+                      ],
+                      [
+                        0.425,
+                        0.18125
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 12
+            },
+            {
+              "id": "every-other-saturday",
+              "name": "Every Other Saturday",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Use the undercling and small sloper on the right.",
+              "line": "Move left to join the direct line.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/primer-196371.jpg",
+                  "alt": "Primer · View 9",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.97685,
+                        0.61478
+                      ],
+                      [
+                        0.60926,
+                        0.5423
+                      ],
+                      [
+                        0.55185,
+                        0.41559
+                      ],
+                      [
+                        0.44907,
+                        0.25916
+                      ],
+                      [
+                        0.43056,
+                        0.19033
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 13
             }
           ]
         },
@@ -5753,473 +6370,6 @@
               "name": "Stellar Effect",
               "latitude": 53.219645,
               "longitude": -6.180129,
-              "locationPrecision": "approximate"
-            }
-          ]
-        },
-        {
-          "id": "warm-up-boulder",
-          "name": "Warm-up Boulder",
-          "latitude": 53.218684,
-          "longitude": -6.180143,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-              "alt": "Warm-up Boulder · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
-              "alt": "Warm-up Boulder · View 2"
-            },
-            {
-              "src": "/photos/the-scalp/short-people-64874.jpg",
-              "alt": "Short People · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/gillyweed-249382.jpg",
-              "alt": "Gillyweed · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "warm-up-traverse",
-              "name": "Warm-up Traverse",
-              "type": "Boulder",
-              "grade": "4",
-              "gradeSystem": "Font",
-              "start": "Begin on the left.",
-              "line": "Traverse to the centre and finish there.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.1816,
-                        0.5257
-                      ],
-                      [
-                        0.3803,
-                        0.5607
-                      ],
-                      [
-                        0.5013,
-                        0.5164
-                      ],
-                      [
-                        0.5092,
-                        0.1846
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "cream-eggs",
-              "name": "Cream Eggs",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "line": "Avoid the arête.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7066,
-                        0.6425
-                      ],
-                      [
-                        0.6592,
-                        0.0724
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "big-if-true",
-              "name": "Big If True",
-              "type": "Boulder",
-              "grade": "4",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
-                  "alt": "Warm-up Boulder · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7079,
-                        0.6098
-                      ],
-                      [
-                        0.6158,
-                        0.3925
-                      ],
-                      [
-                        0.5145,
-                        0.3598
-                      ],
-                      [
-                        0.3684,
-                        0.3388
-                      ],
-                      [
-                        0.2803,
-                        0.2991
-                      ],
-                      [
-                        0.3592,
-                        0.1799
-                      ],
-                      [
-                        0.3961,
-                        0.1121
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 3,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "je-mange-une-orange",
-              "name": "Je mange une orange",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "start": "Begin at the right arête.",
-              "line": "Cross to the far left to finish, avoiding the crescent-shaped feature.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7671,
-                        0.5537
-                      ],
-                      [
-                        0.2,
-                        0.4977
-                      ],
-                      [
-                        0.1724,
-                        0.4883
-                      ],
-                      [
-                        0.1632,
-                        0.3598
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 4,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "chris-arete",
-              "name": "Chris' Arete",
-              "type": "Boulder",
-              "grade": "5",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.7724,
-                        0.6495
-                      ],
-                      [
-                        0.7171,
-                        0.0421
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 5,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "lautre-orange",
-              "name": "L'autre orange",
-              "type": "Boulder",
-              "grade": "6B+",
-              "gradeSystem": "Font",
-              "start": "Match the top on the left.",
-              "line": "Traverse right into Cream Eggs without the horizontal crescent or right arête.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.1474,
-                        0.4509
-                      ],
-                      [
-                        0.725,
-                        0.5187
-                      ],
-                      [
-                        0.6842,
-                        0.035
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 6,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "unknown",
-              "name": "Unknown",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "start": "On the right, take the crack with the left hand and reach around the corner with the right.",
-              "line": "Use the undercling and pocket to reach the pointed jug and mantle.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.76623,
-                        0.46885
-                      ],
-                      [
-                        0.69386,
-                        0.45016
-                      ],
-                      [
-                        0.52939,
-                        0.40343
-                      ],
-                      [
-                        0.51623,
-                        0.20249
-                      ],
-                      [
-                        0.52149,
-                        0.16044
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 7,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "no-jump-start",
-              "name": "No jump start",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "start": "Left hand on the rounded sloper, right pinching the bulge with three fingers.",
-              "line": "Stand on the small right foothold and reach for the chalked crimp.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
-                  "alt": "Warm-up Boulder · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4886,
-                        0.87072
-                      ],
-                      [
-                        0.52675,
-                        0.44315
-                      ],
-                      [
-                        0.50833,
-                        0.17212
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 8,
-              "rockId": "warm-up-boulder"
-            },
-            {
-              "id": "an-ode-to-short-people",
-              "name": "An Ode To Short People",
-              "type": "Boulder",
-              "grade": "4",
-              "gradeSystem": "Font",
-              "start": "Begin at the low break.",
-              "line": "Follow the rounded arête.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/short-people-64874.jpg",
-                  "alt": "Short People · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.6724,
-                        0.6098
-                      ],
-                      [
-                        0.6276,
-                        0.4813
-                      ],
-                      [
-                        0.5539,
-                        0.3341
-                      ],
-                      [
-                        0.5276,
-                        0.229
-                      ],
-                      [
-                        0.5118,
-                        0.1145
-                      ],
-                      [
-                        0.4987,
-                        0.0678
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 9,
-              "rockId": "short-people"
-            },
-            {
-              "id": "long-bottom",
-              "name": "Long bottom",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "Stand with a hand on the lip and the other on the low left sidepull.",
-              "line": "Climb up and finish left.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
-                  "alt": "Gillyweed · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.048,
-                        0.592
-                      ],
-                      [
-                        0.3,
-                        0.481
-                      ],
-                      [
-                        0.352,
-                        0.37
-                      ],
-                      [
-                        0.315,
-                        0.309
-                      ],
-                      [
-                        0.308,
-                        0.249
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 10,
-              "rockId": "gillyweed"
-            },
-            {
-              "id": "gillyweed",
-              "name": "Gillyweed",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Sit at the low crimps.",
-              "line": "Use the arête to finish on the right.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
-                  "alt": "Gillyweed · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.744,
-                        0.6
-                      ],
-                      [
-                        0.836,
-                        0.43
-                      ],
-                      [
-                        0.817,
-                        0.325
-                      ],
-                      [
-                        0.808,
-                        0.289
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 11,
-              "rockId": "gillyweed"
-            }
-          ],
-          "rocks": [
-            {
-              "id": "warm-up-boulder",
-              "name": "Warm-up Boulder",
-              "latitude": 53.218684,
-              "longitude": -6.180143,
-              "locationPrecision": "approximate"
-            },
-            {
-              "id": "short-people",
-              "name": "Short People",
-              "latitude": 53.218648,
-              "longitude": -6.179913,
-              "locationPrecision": "approximate"
-            },
-            {
-              "id": "gillyweed",
-              "name": "Gillyweed",
-              "latitude": 53.218803,
-              "longitude": -6.179479,
               "locationPrecision": "approximate"
             }
           ]
