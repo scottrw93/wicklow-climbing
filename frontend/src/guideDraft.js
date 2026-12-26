@@ -20,6 +20,7 @@ export function editDetails(entry, changes) {
   if ('type' in changes || 'grade' in changes || 'gradeSystem' in changes) {
     if (!validGrade(next.type, next.grade)) throw new Error('Choose a grade for this climb type.');
     next.gradeSystem = gradeSystems[next.type];
+    if (next.type !== 'Boulder') delete next.rockId;
   }
   if ('name' in changes && !next.name) throw new Error('Enter a name.');
   if (next.approachMinutes != null && !validMinutes(next.approachMinutes))
@@ -144,6 +145,7 @@ export function newEntry(kind, fields, siblings) {
     const gradeSystem = gradeSystems[type];
     if (!validGrade(type, grade) || !start.trim()) throw new Error('Enter the grade, type and start.');
     Object.assign(entry, { type, grade: grade.trim(), gradeSystem, start: start.trim() });
+    if (type === 'Boulder' && fields.rockId) entry.rockId = fields.rockId;
     if (topoNumber) entry.topoNumber = Number(topoNumber);
     if (lengthMetres) entry.lengthMetres = Number(lengthMetres);
     if (fields.photo) {

@@ -1,0 +1,66 @@
+import { newEntry, numberClimbs } from './guideDraft.js';
+import { hasCoordinates } from './climbMarkers.js';
+
+export function boulderFor(sector, climb) {
+  return climb?.rockId && sector?.rocks?.find(rock => rock.id === climb.rockId);
+}
+
+export function boulderPhotos(sector, rock) {
+  const sources = new Set(sector.climbs.filter(item => item.rockId === rock.id)
+    .flatMap(item => (item.photos ?? []).map(photo => photo.src)));
+  return (sector.photos ?? []).filter(photo => sources.has(photo.src));
+}
+
+export function editBoulder(sector, rock, fields) {
+  const rocks = sector.rocks ?? [];
+  const name = fields?.name.trim();
+  let next;
+  if (fields) {
+    if (!name || rocks.some(other => other !== rock && other.name.toLowerCase() === name.toLowerCase()))
+      throw new Error('Choose a unique boulder name.');
+    next = rock ? { ...rock, name } : newEntry('boulder', { name }, rocks);
+    if (fields.coordinates.trim()) {
+      const pair = fields.coordinates.trim().split(/[,\s]+/).map(Number);
+      [next.latitude, next.longitude] = pair;
+      if (pair.length !== 2 || !hasCoordinates(next)) throw new Error('Enter latitude, longitude.');
+    } else {
+      delete next.latitude;
+      delete next.longitude;
+      delete next.locationPrecision;
+    }
+  }
+  const updated = !rock ? [...rocks, next] : next ? rocks.map(r => r === rock ? next : r) : rocks.filter(r => r !== rock);
+  const climbs = sector.climbs.map(item => {
+    if (next && item.type === 'Boulder' && fields.ids.includes(item.id)) return { ...item, rockId: next.id };
+    if (!rock || item.rockId !== rock.id) return item;
+    const { rockId, ...rest } = item;
+    return rest;
+  });
+  return { rocks: updated.length ? updated : null, climbs };
+}
+
+export function canGroup(source, target) {
+  return source !== target && !source.rocks?.length && source.climbs.length > 0 &&
+    source.climbs.every(item => item.type === 'Boulder') && !source.approachPath && !source.approachMinutes;
+}
+
+export function groupSector(crag, target, source, name) {
+  if (!canGroup(source, target)) throw new Error('Choose a single boulder sector.');
+  const rocks = target.rocks ?? [];
+  if (!name.trim() || rocks.some(rock => rock.id === source.id || rock.name.toLowerCase() === name.trim().toLowerCase()))
+    throw new Error('Choose a unique boulder name.');
+  if (source.climbs.some(route => target.climbs.some(other => other.id === route.id)))
+    throw new Error('Two climbs would share a link. Move them separately first.');
+  const { climbs, photos, rocks: unused, ...rock } = source;
+  const combined = [...(target.photos ?? [])];
+  for (const photo of photos ?? []) {
+    if (!combined.some(item => item.src === photo.src)) combined.push(photo);
+  }
+  const merged = {
+    ...target,
+    rocks: [...rocks, { ...rock, name: name.trim() }],
+    photos: combined,
+    climbs: numberClimbs([...target.climbs, ...climbs.map(item => ({ ...item, rockId: rock.id }))]),
+  };
+  return crag.sectors.filter(item => item !== source).map(item => item === target ? merged : item);
+}

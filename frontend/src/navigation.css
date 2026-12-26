@@ -103,7 +103,7 @@ body:has(.picker[open]) { overflow: hidden; }
 @media (min-width: 721px) {
   .topbar:has(+ .sector-page) { position: sticky; top: 0; z-index: 6; }
   .sector-page .visual-panel {
-    display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-width: 0;
     height: calc(100dvh - 69px); position: sticky; top: 69px; background: #eef0e7;
   }
   .sector-switch { justify-self: center; margin: 12px; }
@@ -185,3 +185,21 @@ body:has(.picker[open]) { overflow: hidden; }
   .face-picker { margin: 0 0 10px; }
   .face-picker button { padding-right: 6px; }
 }
+
+.boulder-group { margin: 0 0 14px; }
+.boulder-head, .boulder-head button, .boulder-members label { display: flex; align-items: center; gap: 8px; }
+.boulder-head { background: #edf2e6; border-radius: 9px; padding: 4px; }
+.boulder-head:has([aria-pressed=true]) { background: #dce9d3; box-shadow: inset 0 0 0 1px #759371; }
+.boulder-head button { border: 0; padding: 4px; color: var(--ink); background: transparent; font-size: 13px; font-weight: 650; }
+.boulder-head button:first-child { flex: 1; text-align: left; font-size: 15px; }
+.boulder-head button:hover:not(:disabled) { text-decoration: underline; }
+.boulder-head img, .boulder-members img { width: 52px; height: 38px; border-radius: 6px; object-fit: cover; }
+.boulder-members { max-height: 36vh; overflow-y: auto; }
+.boulder-members label { padding: 5px 0; cursor: pointer; }
+.boulder-members small { margin-left: auto; color: var(--muted); }
+.boulder-group .sector-climb:first-child { border-top: 0; }
+.boulder-tools { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.sector-return { display: inline-block; font-weight: 650; font-size: 14px; margin-block: 16px; }
+.sector-return:hover { text-decoration: underline; }
+.map-pin-boulder .pin-dot { transform: scale(.7); }

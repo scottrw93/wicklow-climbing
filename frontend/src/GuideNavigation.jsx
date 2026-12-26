@@ -1,3 +1,4 @@
+import { boulderFor } from './boulders.js';
 import OrderList from './OrderList.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { warmPhotos } from './ClimbPhotos.jsx';
@@ -52,7 +53,7 @@ export function GuidePicker({ crags, selected, close, choose }) {
     for (const sector of crag.sectors) {
       const group = linkTo(crag.id, sector.id);
       const label = crag.name + ' · ' + sector.name;
-      const climbs = sector.climbs.filter(item => matches([label, item.name, item.grade, item.type].join(' ')));
+      const climbs = sector.climbs.filter(item => matches([label, boulderFor(sector, item)?.name, item.name, item.grade, item.type].join(' ')));
       if (climbs.length || matches(label)) results.push({ href: group, name: sector.name, kind: crag.name });
       for (const rock of sector.rocks ?? []) {
         if (matches(rock.name)) results.push({ href: group + '/rock/' + rock.id, name: rock.name, kind: sector.name });
@@ -201,6 +202,7 @@ export function ClimbNavigation({ crag, sector, climb, openPicker }) {
 
 export function SectorRoutes({ crag, sector, climb, onOrder }) {
   const panel = useRef(null);
+  const items = climb.rockId ? sector.climbs.filter(item => item.rockId === climb.rockId) : sector.climbs;
   useLayoutEffect(() => {
     const current = panel.current.querySelector('[aria-current]');
     if (!current) return;
@@ -212,7 +214,10 @@ export function SectorRoutes({ crag, sector, climb, onOrder }) {
   }, [climb]);
 
   return <nav ref={panel} className="sector-routes" aria-label="Sector climbs">
-    <OrderList items={sector.climbs} onOrder={onOrder} className="route-list cards" label="Climb order">{sector.climbs.map(item =>
+    <OrderList items={items} onOrder={onOrder && (ordered => {
+      let i = 0;
+      onOrder(sector.climbs.map(item => items.includes(item) ? ordered[i++] : item));
+    })} className="route-list cards" label="Climb order">{items.map(item =>
       <a key={item.id} className="card sector-climb" href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
         <span className="route-index">{item.topoNumber ?? '–'}</span>
         <strong>{item.name}</strong>

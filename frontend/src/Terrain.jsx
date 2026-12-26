@@ -66,7 +66,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag, onSector, onClimb, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag, onSector, onClimb, onBoulder, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -149,14 +149,15 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
 
       pendingFit.current = false;
       const points = crag ? [crag, ...crag.sectors] : allCrags;
-      const sectorPoints = sector ? [sector, ...sector.climbs].filter(hasCoordinates).map(coordinates) : [];
+      const sectorPoints = sector ? [sector, ...(sector.rocks ?? []), ...sector.climbs].filter(hasCoordinates).map(coordinates) : [];
       const boundary = (sector ?? crag)?.outline?.coordinates?.[0];
       const mapped = boundary?.length ? [...boundary]
         : sectorPoints.length ? sectorPoints : points.filter(hasCoordinates).map(coordinates);
       if (path) mapped.push(...path.coordinates);
+      if (boundary?.length && sector?.rocks?.length) mapped.push(...sector.rocks.filter(hasCoordinates).map(coordinates));
       if ((!sector || drawingPath) && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
       if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
-        const hasClimbDetail = sector?.climbs.some(hasCoordinates);
+        const hasClimbDetail = sector?.climbs.some(hasCoordinates) || sector?.rocks?.some(hasCoordinates);
         const zoom = !mapped.length ? 10 : hasClimbDetail ? climbZoom + 1 : crag ? 15 : 10;
         instance.jumpTo({ center: mapped[0] ?? wicklowCenter, zoom });
         return;
@@ -167,7 +168,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
       instance.fitBounds([
         [Math.min(...longitudes), Math.min(...latitudes)],
         [Math.max(...longitudes), Math.max(...latitudes)],
-      ], { padding: { top: 88, bottom: 72, left: 64, right: 132 }, maxZoom: sector ? 18 : crag ? 15 : 12, animate: false });
+      ], { padding: { top: 88, bottom: 72, left: 64, right: 132 }, maxZoom: sector?.rocks?.length ? 19 : sector ? 18 : crag ? 15 : 12, animate: false });
     };
     if (fittedScope.current !== fitScope) {
       fittedScope.current = fitScope;
@@ -202,11 +203,17 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
         continue;
       }
       for (const { sector: group, climbs } of sectors) {
-        if (hasCoordinates(group) && (mapDetail !== 'climb' || !climbs.some(hasCoordinates))) {
+        const rocks = (group.rocks ?? []).filter(rock => hasCoordinates(rock) &&
+          (climbs.length === group.climbs.length || climbs.some(item => item.rockId === rock.id)));
+        const showRocks = rocks.length && (mapDetail === 'climb' || sector === group);
+        if (hasCoordinates(group) && !showRocks && (mapDetail !== 'climb' || !climbs.some(hasCoordinates))) {
           markers.push(addMarker(instance, group, 'sector', group === sector, () => onSector(group, area)));
         }
+        if (showRocks) for (const rock of rocks) {
+          markers.push(addMarker(instance, rock, 'boulder', group === sector && rock.id === climb?.rockId,
+            () => onBoulder(rock, group, area)));
+        }
         if (mapDetail !== 'climb') continue;
-
         for (const point of climbs) {
           if (!hasCoordinates(point)) continue;
           const position = coordinates(point);
@@ -224,7 +231,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
       });
     }
     return () => markers.forEach(marker => marker.remove());
-  }, [groups, crag, sector, climb, onCrag, onSector, onClimb, mapDetail]);
+  }, [groups, crag, sector, climb, onCrag, onSector, onClimb, onBoulder, mapDetail]);
 
   function changeBasemap(value) {
     if (!map.current || (basemap === value && status !== 'error')) return;
@@ -286,7 +293,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
           : status === 'error' ? 'The basemap couldn’t load. Choose a layer to retry.' : 'Loading basemap…'
       }</p>}
       {status === 'ready' && <span className="map-note">
-        {{ crag: 'Crags', sector: 'Sectors', climb: 'Climbs' }[mapDetail]} · Approximate pins
+        {{ crag: 'Crags', sector: 'Sectors', climb: sector?.rocks?.length ? 'Boulders' : 'Climbs' }[mapDetail]} · Approximate pins
       </span>}
     </section>
   );

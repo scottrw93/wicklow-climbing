@@ -1,3 +1,4 @@
+import { boulderPhotos } from './boulders.js';
 import { GradeFields } from './GradeFields.jsx';
 import React, { useState } from 'react';
 import { newEntry, positionClimb } from './guideDraft.js';
@@ -28,15 +29,19 @@ function TopoPicker({ photos, currentFace, area }) {
   </fieldset>;
 }
 
-function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }) {
+function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area, rock }) {
   const [error, setError] = useState('');
   const routes = parent.climbs ?? [];
-  const photos = parent.photos ?? [];
+  const [rockId, setRockId] = useState(rock?.id ?? '');
+  const selectedRock = parent.rocks?.find(item => item.id === rockId);
+  const photos = selectedRock ? boulderPhotos(parent, selectedRock) : parent.photos ?? [];
+  const selectedFace = selectedRock ? photos.find(photo => photo.src === currentFace?.src) ?? photos[0] : currentFace;
   const nextNumber = routes.length + 1;
   function submit(event) {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
     try {
+      if (selectedRock && fields.type !== 'Boulder') throw new Error('Only boulder problems can be linked to a boulder.');
       if (fields.technical) fields.grade += ' ' + fields.technical;
       const siblings = parent[kind + 's'];
       const item = newEntry(kind, { ...fields, photo: photos.find(photo => photo.src === fields.image) }, siblings);
@@ -54,8 +59,12 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }
       {notice && <small role="status">{notice}</small>}
       <label>Name<input name="name" data-focus autoFocus required maxLength={100} /></label>
       {kind === 'climb' ? <>
+        {!!parent.rocks?.length && <label>Boulder<select name="rockId" value={rockId} onChange={event => setRockId(event.target.value)}>
+          <option value="">No boulder</option>
+          {parent.rocks.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select></label>}
         <div className="coordinate-fields" key={parent.id}>
-          <GradeFields initialType={routes.at(-1)?.type ?? 'Trad'} />
+          <GradeFields key={rockId} initialType={selectedRock || parent.rocks?.length ? 'Boulder' : routes.at(-1)?.type ?? 'Trad'} />
           <label>Length (m)<input name="lengthMetres" type="number" step="any" min="0.01" /></label>
           <label>Topo number<input name="topoNumber" type="number" min="1" max={nextNumber} required defaultValue={nextNumber} /></label>
         </div>
@@ -69,11 +78,11 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }
         {kind !== 'climb' && <button type="button" onClick={cancel}>Cancel</button>}</div>
       {error && <p role="alert">{error}</p>}
     </fieldset>
-    {kind === 'climb' && <TopoPicker key={area.id + '/' + parent.id} photos={photos} currentFace={currentFace} area={area} />}
+    {kind === 'climb' && <TopoPicker key={rockId} photos={photos} currentFace={selectedFace} area={area} />}
   </form>;
 }
 
-export default function CreateDialog({ currentFace, initialKind, guide, crag, sector, save, go, close }) {
+export default function CreateDialog({ rock, currentFace, initialKind, guide, crag, sector, save, go, close }) {
   const [kind, setKind] = useState(initialKind);
   const [areaId, setAreaId] = useState(crag?.id ?? guide.crags[0]?.id);
   const [groupId, setGroupId] = useState(sector?.id);
@@ -95,7 +104,7 @@ export default function CreateDialog({ currentFace, initialKind, guide, crag, se
     }
     const path = kind === 'crag' ? [] : inSector ? [area.id, group.id] : [area.id];
     close();
-    go(linkTo(...path, item.id), action !== 'draw' && !hasCoordinates(item), action === 'draw');
+    go(linkTo(...path, item.id), action !== 'draw' && !item.rockId && !hasCoordinates(item), action === 'draw');
   }
   return <EditorDialog title={'New ' + kind} close={close} className="create-dialog">
     <div className="kind-picker">{['crag','sector','climb'].map(value =>
@@ -107,7 +116,7 @@ export default function CreateDialog({ currentFace, initialKind, guide, crag, se
       {inSector && group && <label>Sector<select value={group.id} onChange={event => { setGroupId(event.target.value); setNotice(''); }}>
         {area.sectors.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>}
     </div>
-    {parent ? <CreateEntry key={[kind,notice].join('/')} kind={kind} parent={parent}
+    {parent ? <CreateEntry key={[kind,areaId,parent.id,notice].join('/')} rock={inSector && group === sector ? rock : null} kind={kind} parent={parent}
       area={area} currentFace={group === sector ? currentFace : null}
       create={create} cancel={close} notice={notice} />
       : <p>{area ? 'Add a sector to this crag first.' : 'Add a crag first.'}</p>}

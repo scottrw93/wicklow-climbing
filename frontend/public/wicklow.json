@@ -2510,12 +2510,6 @@
               "gradeSystem": "Font",
               "start": "Sit right of Dark Angle, pinching the arête with the right hand and holding the rounded edge with the left.",
               "line": "Climb straight up.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Stephen King · 2021-05-05"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/dark-angle-51326.jpg",
@@ -2940,54 +2934,6 @@
           ]
         },
         {
-          "id": "gnarly-oak",
-          "name": "Gnarly Oak",
-          "latitude": 53.217033,
-          "longitude": -6.178755,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/gnarly-oak-261569.jpg",
-              "alt": "Gnarly Oak · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "gnarly-oak",
-              "name": "Gnarly Oak",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Under the roof by the oak downhill from Toblerone, take the crimp rail with the left hand and a low hold with the right.",
-              "line": "Pull over the roof.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/gnarly-oak-261569.jpg",
-                  "alt": "Gnarly Oak · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.483,
-                        0.54
-                      ],
-                      [
-                        0.48,
-                        0.283
-                      ],
-                      [
-                        0.476,
-                        0.105
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            }
-          ]
-        },
-        {
           "id": "gullys-problem",
           "name": "Gully's Problem",
           "latitude": 53.218446,
@@ -3088,12 +3034,6 @@
               "type": "Boulder",
               "grade": "7A",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Andy Keating · 2019-01-14"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/gullys-problem-51329.jpg",
@@ -3377,129 +3317,6 @@
           ]
         },
         {
-          "id": "heel-all-the-way",
-          "name": "Heel All The Way",
-          "latitude": 53.216892,
-          "longitude": -6.177881,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
-              "alt": "Heel All The Way · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "heel-all-the-way",
-              "name": "Heel All The Way",
-              "type": "Boulder",
-              "grade": "6A+",
-              "gradeSystem": "Font",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
-                  "alt": "Heel All The Way · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.564,
-                        0.42
-                      ],
-                      [
-                        0.56,
-                        0.28
-                      ],
-                      [
-                        0.526,
-                        0.262
-                      ],
-                      [
-                        0.481,
-                        0.273
-                      ],
-                      [
-                        0.455,
-                        0.266
-                      ],
-                      [
-                        0.365,
-                        0.211
-                      ],
-                      [
-                        0.344,
-                        0.091
-                      ],
-                      [
-                        0.36,
-                        0.005
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "maximum-heel",
-              "name": "Maximum Heel",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Begin at the far right.",
-              "line": "Follow the entire lip before climbing over it.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
-                  "alt": "Heel All The Way · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.58,
-                        0.415
-                      ],
-                      [
-                        0.565,
-                        0.342
-                      ],
-                      [
-                        0.53,
-                        0.307
-                      ],
-                      [
-                        0.481,
-                        0.273
-                      ],
-                      [
-                        0.405,
-                        0.262
-                      ],
-                      [
-                        0.305,
-                        0.18
-                      ],
-                      [
-                        0.188,
-                        0.099
-                      ],
-                      [
-                        0.101,
-                        0.066
-                      ],
-                      [
-                        0.041,
-                        0.008
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            }
-          ]
-        },
-        {
           "id": "holly-tree-roof",
           "name": "Holly Tree Roof",
           "latitude": 53.217932,
@@ -3647,12 +3464,6 @@
               "type": "Boulder",
               "grade": "6A",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2019-05-19"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
@@ -3692,12 +3503,6 @@
               "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2019-05-19"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
@@ -3738,12 +3543,6 @@
               "grade": "6A",
               "gradeSystem": "Font",
               "start": "On the east side of the Let’s Have Ya traverse.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2021-05-26"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/into-the-abyss-262041.jpg",
@@ -3953,12 +3752,6 @@
               "type": "Boulder",
               "grade": "6B+",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Diarmuid Smyth · 2011-04-23"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/ldf-54025.jpg",
@@ -3988,12 +3781,6 @@
               "gradeSystem": "Font",
               "start": "Place your feet on the lower block.",
               "line": "Reach right to a crimp, throw to the sidepull and slap for the top. Winter seepage can affect this line.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Paddy Nolan · 2021-03-27"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/ldf-54025.jpg",
@@ -4022,62 +3809,6 @@
           ]
         },
         {
-          "id": "moss-lane",
-          "name": "Moss Lane",
-          "latitude": 53.217064,
-          "longitude": -6.178601,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/moss-lane-261568.jpg",
-              "alt": "Moss Lane · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "moss-lane",
-              "name": "Moss Lane",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "Stand at the right arête.",
-              "line": "Climb the centre of the face.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/moss-lane-261568.jpg",
-                  "alt": "Moss Lane · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.767,
-                        0.467
-                      ],
-                      [
-                        0.676,
-                        0.26
-                      ],
-                      [
-                        0.535,
-                        0.188
-                      ],
-                      [
-                        0.385,
-                        0.095
-                      ],
-                      [
-                        0.381,
-                        0.024
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            }
-          ]
-        },
-        {
           "id": "north-face-traverse",
           "name": "North Face Traverse",
           "latitude": 53.218445,
@@ -4096,12 +3827,6 @@
               "type": "Boulder",
               "grade": "5+",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2019-02-02"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/north-face-traverse-268548.jpg",
@@ -5284,11 +5009,115 @@
           "locationPrecision": "approximate",
           "photos": [
             {
+              "src": "/photos/the-scalp/moss-lane-261568.jpg",
+              "alt": "Moss Lane"
+            },
+            {
+              "src": "/photos/the-scalp/tower-ridge-259243.jpg",
+              "alt": "Tower Ridge"
+            },
+            {
               "src": "/photos/the-scalp/rotherys-rocks-174218.jpg",
-              "alt": "Rothery’s Rocks · View 1"
+              "alt": "Lichenology"
+            },
+            {
+              "src": "/photos/the-scalp/gnarly-oak-261569.jpg",
+              "alt": "Gnarly Rocks"
+            },
+            {
+              "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
+              "alt": "Heel All The Way"
             }
           ],
           "climbs": [
+            {
+              "id": "moss-lane",
+              "name": "Moss Lane",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "Stand at the right arête.",
+              "line": "Climb the centre of the face.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/moss-lane-261568.jpg",
+                  "alt": "Moss Lane",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.767,
+                        0.467
+                      ],
+                      [
+                        0.676,
+                        0.26
+                      ],
+                      [
+                        0.535,
+                        0.188
+                      ],
+                      [
+                        0.385,
+                        0.095
+                      ],
+                      [
+                        0.381,
+                        0.024
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 1,
+              "rockId": "moss-lane"
+            },
+            {
+              "id": "professor-oak",
+              "name": "Professor Oak",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Stand on the undercling in the groove.",
+              "line": "Use small edges to reach the right arête. Finish above the block without using the left arête, the wide crack or the block beyond it.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/tower-ridge-259243.jpg",
+                  "alt": "Tower Ridge",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.824,
+                        0.666
+                      ],
+                      [
+                        0.755,
+                        0.484
+                      ],
+                      [
+                        0.703,
+                        0.325
+                      ],
+                      [
+                        0.654,
+                        0.26
+                      ],
+                      [
+                        0.558,
+                        0.23
+                      ],
+                      [
+                        0.458,
+                        0.215
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 2,
+              "rockId": "tower-ridge"
+            },
             {
               "id": "lichenology",
               "name": "Lichenology",
@@ -5297,16 +5126,10 @@
               "gradeSystem": "Font",
               "start": "Crouch on the right block.",
               "line": "Traverse the lip with powerful moves and mantle.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Cillian Jennings · 2023-01-21"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/rotherys-rocks-174218.jpg",
-                  "alt": "Rothery’s Rocks · View 1",
+                  "alt": "Lichenology",
                   "topo": {
                     "draft": true,
                     "points": [
@@ -5334,7 +5157,189 @@
                   }
                 }
               ],
-              "topoNumber": 1
+              "topoNumber": 3,
+              "rockId": "lichenology"
+            },
+            {
+              "id": "gnarly-oak",
+              "name": "Gnarly Oak",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Under the roof by the oak downhill from Toblerone, take the crimp rail with the left hand and a low hold with the right.",
+              "line": "Pull over the roof.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/gnarly-oak-261569.jpg",
+                  "alt": "Gnarly Rocks",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.483,
+                        0.54
+                      ],
+                      [
+                        0.48,
+                        0.283
+                      ],
+                      [
+                        0.476,
+                        0.105
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 4,
+              "rockId": "gnarly-rocks"
+            },
+            {
+              "id": "heel-all-the-way",
+              "name": "Heel All The Way",
+              "type": "Boulder",
+              "grade": "6A+",
+              "gradeSystem": "Font",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
+                  "alt": "Heel All The Way",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.564,
+                        0.42
+                      ],
+                      [
+                        0.56,
+                        0.28
+                      ],
+                      [
+                        0.526,
+                        0.262
+                      ],
+                      [
+                        0.481,
+                        0.273
+                      ],
+                      [
+                        0.455,
+                        0.266
+                      ],
+                      [
+                        0.365,
+                        0.211
+                      ],
+                      [
+                        0.344,
+                        0.091
+                      ],
+                      [
+                        0.36,
+                        0.005
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 5,
+              "rockId": "heel-all-the-way"
+            },
+            {
+              "id": "maximum-heel",
+              "name": "Maximum Heel",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Begin at the far right.",
+              "line": "Follow the entire lip before climbing over it.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/heel-all-the-way-271921.jpg",
+                  "alt": "Heel All The Way",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.58,
+                        0.415
+                      ],
+                      [
+                        0.565,
+                        0.342
+                      ],
+                      [
+                        0.53,
+                        0.307
+                      ],
+                      [
+                        0.481,
+                        0.273
+                      ],
+                      [
+                        0.405,
+                        0.262
+                      ],
+                      [
+                        0.305,
+                        0.18
+                      ],
+                      [
+                        0.188,
+                        0.099
+                      ],
+                      [
+                        0.101,
+                        0.066
+                      ],
+                      [
+                        0.041,
+                        0.008
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 6,
+              "rockId": "heel-all-the-way"
+            }
+          ],
+          "rocks": [
+            {
+              "id": "moss-lane",
+              "name": "Moss Lane",
+              "latitude": 53.217064,
+              "longitude": -6.178601,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "tower-ridge",
+              "name": "Tower Ridge",
+              "latitude": 53.217098,
+              "longitude": -6.178395,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "lichenology",
+              "name": "Lichenology",
+              "latitude": 53.21701,
+              "longitude": -6.17823,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "gnarly-rocks",
+              "name": "Gnarly Rocks",
+              "latitude": 53.217033,
+              "longitude": -6.178755,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "heel-all-the-way",
+              "name": "Heel All The Way",
+              "latitude": 53.216892,
+              "longitude": -6.177881,
+              "locationPrecision": "approximate"
             }
           ]
         },
@@ -5554,12 +5559,6 @@
               "gradeSystem": "Font",
               "start": "Begin at the low break.",
               "line": "Follow the rounded arête.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Stephen King · 2018-06-30"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/short-people-64874.jpg",
@@ -5674,12 +5673,6 @@
               "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2019-05-23"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/stellar-effect-98653.jpg",
@@ -5730,12 +5723,6 @@
               "type": "Boulder",
               "grade": "6C+",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Gary Jackson · 2019-06-07"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/sultans-of-swing-98600.jpg",
@@ -5870,111 +5857,6 @@
           ]
         },
         {
-          "id": "tower-ridge",
-          "name": "Tower Ridge",
-          "latitude": 53.217098,
-          "longitude": -6.178395,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/tower-ridge-259242.jpg",
-              "alt": "Tower Ridge · View 1"
-            },
-            {
-              "src": "/photos/the-scalp/tower-ridge-259243.jpg",
-              "alt": "Tower Ridge · View 2"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "professor-oak",
-              "name": "Professor Oak",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Stand on the undercling in the groove.",
-              "line": "Use small edges to reach the right arête. Finish above the block without using the left arête, the wide crack or the block beyond it.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/tower-ridge-259242.jpg",
-                  "alt": "Tower Ridge · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.673,
-                        0.53
-                      ],
-                      [
-                        0.695,
-                        0.442
-                      ],
-                      [
-                        0.771,
-                        0.341
-                      ],
-                      [
-                        0.752,
-                        0.288
-                      ],
-                      [
-                        0.695,
-                        0.243
-                      ],
-                      [
-                        0.631,
-                        0.219
-                      ],
-                      [
-                        0.642,
-                        0.18
-                      ],
-                      [
-                        0.651,
-                        0.141
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "src": "/photos/the-scalp/tower-ridge-259243.jpg",
-                  "alt": "Tower Ridge · View 2",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.824,
-                        0.666
-                      ],
-                      [
-                        0.755,
-                        0.484
-                      ],
-                      [
-                        0.703,
-                        0.325
-                      ],
-                      [
-                        0.654,
-                        0.26
-                      ],
-                      [
-                        0.558,
-                        0.23
-                      ],
-                      [
-                        0.458,
-                        0.215
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            }
-          ]
-        },
-        {
           "id": "warm-up-boulder",
           "name": "Warm-up Boulder",
           "latitude": 53.218684,
@@ -6062,12 +5944,6 @@
               "type": "Boulder",
               "grade": "4",
               "gradeSystem": "Font",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Stephen King · 2018-06-30"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
@@ -6117,12 +5993,6 @@
               "gradeSystem": "Font",
               "start": "Begin at the right arête.",
               "line": "Cross to the far left to finish, avoiding the crescent-shaped feature.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Richard K · 2019-04-07"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
@@ -6187,12 +6057,6 @@
               "gradeSystem": "Font",
               "start": "Match the top on the left.",
               "line": "Traverse right into Cream Eggs without the horizontal crescent or right arête.",
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "Richard K · 2019-07-14"
-                }
-              ],
               "photos": [
                 {
                   "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
