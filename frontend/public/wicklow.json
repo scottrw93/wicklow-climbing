@@ -351,7 +351,7 @@
     {
       "id": "the-scalp",
       "name": "The Scalp",
-      "description": "Granite bouldering on the wooded slopes of the pass between Kilternan and Enniskerry. Short walls, slabs and traverses sit close together on both sides of the road.",
+      "description": "Granite bouldering on the wooded slopes of the pass between Kilternan and Enniskerry. Short walls, slabs and traverses sit close together on both sides of the road. The Generation Game sector also offers sport climbing.",
       "latitude": 53.21883,
       "longitude": -6.179852,
       "details": [
@@ -5015,6 +5015,91 @@
               "latitude": 53.219645,
               "longitude": -6.180129,
               "locationPrecision": "approximate"
+            }
+          ]
+        },
+        {
+          "id": "the-generation-game",
+          "name": "The Generation Game",
+          "latitude": 53.218171036442484,
+          "longitude": -6.18145290301014,
+          "climbs": [
+            {
+              "id": "next-gen",
+              "name": "Next Gen",
+              "grade": "7b",
+              "gradeSystem": "French sport",
+              "type": "Sport",
+              "lengthMetres": 7,
+              "topoNumber": 1,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/the-generation-game.jpg",
+                  "alt": "Granite face at The Generation Game, The Scalp",
+                  "isTopo": true
+                }
+              ]
+            },
+            {
+              "id": "saoirse-don-phalaistin",
+              "name": "Saoirse don Phalaistín",
+              "grade": "6c+",
+              "gradeSystem": "French sport",
+              "type": "Sport",
+              "lengthMetres": 7,
+              "topoNumber": 2,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/the-generation-game.jpg",
+                  "alt": "Granite face at The Generation Game, The Scalp",
+                  "isTopo": true
+                }
+              ]
+            },
+            {
+              "id": "the-thorn-and-the-carnation",
+              "name": "The Thorn and The Carnation",
+              "grade": "7b",
+              "gradeSystem": "French sport",
+              "type": "Sport",
+              "lengthMetres": 7,
+              "topoNumber": 3,
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/the-generation-game.jpg",
+                  "alt": "Granite face at The Generation Game, The Scalp",
+                  "isTopo": true
+                }
+              ]
+            },
+            {
+              "id": "the-generation-game",
+              "name": "The Generation Game",
+              "grade": "7c",
+              "gradeSystem": "French sport",
+              "type": "Sport",
+              "topoNumber": 4,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "Philip Duke, 9 April 2025."
+                }
+              ],
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/the-generation-game.jpg",
+                  "alt": "Granite face at The Generation Game, The Scalp",
+                  "isTopo": true
+                }
+              ],
+              "lengthMetres": 7
+            }
+          ],
+          "photos": [
+            {
+              "src": "/photos/the-scalp/the-generation-game.jpg",
+              "alt": "Granite face at The Generation Game, The Scalp",
+              "isTopo": true
             }
           ]
         }
