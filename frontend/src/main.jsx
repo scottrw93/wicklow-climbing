@@ -1,5 +1,5 @@
 import { BoulderEditor, BoulderList } from './Boulders.jsx';
-import { boulderFor, boulderPhotos, moveToBoulder } from './boulders.js';
+import { orderedTopoPhotos, boulderFor, boulderLabels, boulderPhotos, moveToBoulder } from './boulders.js';
 import Approach from './Approach.jsx';
 import { GradeEditor } from './GradeFields.jsx';
 import CreateDialog from './CreateEntry.jsx';
@@ -52,7 +52,7 @@ function AreaPhoto({ area }) {
   </span>;
 }
 
-function FacePicker({ photos, current, sharedLines, choose }) {
+function FacePicker({ labels, photos, current, sharedLines, choose }) {
   const strip = useRef(null);
   useLayoutEffect(() => {
     const list = strip.current;
@@ -68,7 +68,7 @@ function FacePicker({ photos, current, sharedLines, choose }) {
       const { label, range } = faceLabel(photo, index, sharedLines.get(photo.src));
       return <button key={photo.src} type="button" aria-pressed={current === photo} onClick={() => choose(photo.src)}>
         <GuideImage src={photo.src} alt="" />
-        <span>{label}{range && <small>{/^\d+$/.test(range) ? 'Route' : 'Routes'} {range}</small>}</span>
+        <span>{labels.get(photo.src) ?? label}{range && <small>{/^\d+$/.test(range) ? 'Route' : 'Routes'} {range}</small>}</span>
       </button>;
     })}
   </div>;
@@ -332,7 +332,9 @@ function App() {
     saveParking={saveParking} saveLocation={saveLocation} place={() => placePin(selectionPath)} /> : detailEntry && <GuideDetails title={informationTitle} entry={detailEntry} details={climb?.lengthMetres
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
-  const { topos: topoPhotos, gallery, editable } = entryPhotos(detailEntry, sharedLines);
+  const { topos: rawTopos, gallery, editable } = entryPhotos(detailEntry, sharedLines);
+  const labels = boulderLabels(sector);
+  const topoPhotos = orderedTopoPhotos(rawTopos, labels);
   const topoPage = Boolean(sector && topoPhotos.length);
   const sectorPage = topoPage && !climb;
   function showApproach(draw) {
@@ -362,7 +364,7 @@ function App() {
   }, []);
   useArrowNavigation(previousFace, nextFace, chooseFace);
   useSwipe('#entry-topo', !desktop && previousFace, !desktop && nextFace, chooseFace);
-  const facePicker = topoPage && !mapVisible && topoPhotos.length > 1 && <FacePicker photos={topoPhotos}
+  const facePicker = topoPage && !mapVisible && topoPhotos.length > 1 && <FacePicker labels={labels} photos={topoPhotos}
     current={face} sharedLines={climb ? sharedTopoLines(crag) : sharedLines} choose={chooseFace} />;
   // Keep the list stationary beneath a mouse. On phones show this side first.
   const listedRoutes = multipleFaces && !desktop

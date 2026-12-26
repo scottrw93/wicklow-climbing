@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { orderedTopoPhotos, boulderLabels } from './boulders.js';
 import { ClimbPhoto } from './ClimbPhotos.jsx';
 import GuideImage from './GuideImage.jsx';
 import { EditorDialog } from './QuickEdit.jsx';
@@ -11,6 +12,7 @@ export default function TopoEditor({ sector, crag, climb, close, save }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState('');
   const [alt, setAlt] = useState('');
+  const labels = boulderLabels(sector);
   const photos = new Map();
   for (const source of [climb, sector, ...sector.climbs]) {
     for (const photo of source?.photos ?? []) {
@@ -43,10 +45,10 @@ export default function TopoEditor({ sector, crag, climb, close, save }) {
         setAlt('Rock face at ' + climb.name);
         setSelected(photos.get(photo.src) ?? photo);
       }} />
-      <div className="topo-choices">{[...photos.values()].map(photo =>
+      <div className="topo-choices">{orderedTopoPhotos([...photos.values()], labels).map(photo =>
         <button key={photo.src} disabled={busy} onClick={() => setSelected(photo)}>
-          <GuideImage src={photo.src} alt={photo.alt} />
-          <span>{photo.alt}</span>
+          <GuideImage src={photo.src} alt="" />
+          <span>{labels.get(photo.src) ?? photo.alt}</span>
         </button>)}</div>
     </> : <>
       {selected.blob && <label>Photo description<input value={alt} maxLength={300} onChange={event => setAlt(event.target.value)} /></label>}

@@ -1,4 +1,4 @@
-import { boulderPhotos } from './boulders.js';
+import { orderedTopoPhotos, boulderLabels, boulderPhotos } from './boulders.js';
 import { GradeFields } from './GradeFields.jsx';
 import React, { useState } from 'react';
 import { newEntry, positionClimb } from './guideDraft.js';
@@ -8,17 +8,18 @@ import GuideImage from './GuideImage.jsx';
 import { faceLabel, sharedTopoLines } from './topoGeometry.js';
 import { EditorDialog } from './QuickEdit.jsx';
 
-function TopoPicker({ photos, currentFace, area }) {
+function TopoPicker({ sector, photos, currentFace, area }) {
+  const labels = boulderLabels(sector);
   const lines = sharedTopoLines(area);
   const initial = photos.find(photo => photo.src === currentFace?.src);
   return <fieldset className="climb-image-picker">
     <legend>Topo image</legend>
-    <div className="face-options">{photos.map((photo, i) => {
+    <div className="face-options">{orderedTopoPhotos(photos, labels).map((photo, i) => {
       const { label, range } = faceLabel(photo, i, lines.get(photo.src));
       return <label key={photo.src}>
-        <GuideImage src={photo.src} alt={photo.alt} />
+        <GuideImage src={photo.src} alt="" />
         <input type="radio" name="image" value={photo.src} defaultChecked={photo === initial} />
-        <span>{label}{range && <small>Routes {range}</small>}</span>
+        <span>{labels.get(photo.src) ?? label}{range && <small>Routes {range}</small>}</span>
       </label>;
     })}</div>
     <label>
@@ -78,7 +79,7 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area, 
         {kind !== 'climb' && <button type="button" onClick={cancel}>Cancel</button>}</div>
       {error && <p role="alert">{error}</p>}
     </fieldset>
-    {kind === 'climb' && <TopoPicker key={rockId} photos={photos} currentFace={selectedFace} area={area} />}
+    {kind === 'climb' && <TopoPicker sector={parent} key={rockId} photos={photos} currentFace={selectedFace} area={area} />}
   </form>;
 }
 

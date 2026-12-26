@@ -11,6 +11,30 @@ export function boulderPhotos(sector, rock) {
   return (sector.photos ?? []).filter(photo => sources.has(photo.src));
 }
 
+// Use the full sector order so filtered pickers keep the same view numbers.
+export function boulderLabels(sector) {
+  const labels = new Map();
+  for (const rock of sector?.rocks ?? []) {
+    const photos = boulderPhotos(sector, rock);
+    photos.forEach(({ src }, i) => {
+      const label = photos.length > 1 ? rock.name + ' · View ' + (i + 1) : rock.name;
+      labels.set(src, labels.has(src) ? labels.get(src) + ' / ' + label : label);
+    });
+  }
+  return labels;
+}
+
+// Labels follow boulder order, then photo order within each boulder.
+export function orderedTopoPhotos(photos, labels) {
+  if (!labels.size) return photos;
+  const bySource = new Map(photos.map(photo => [photo.src, photo]));
+  const ordered = [];
+  for (const src of labels.keys()) {
+    if (bySource.has(src)) ordered.push(bySource.get(src));
+  }
+  return ordered.concat(photos.filter(photo => !labels.has(photo.src)));
+}
+
 export function editBoulder(sector, rock, fields) {
   const rocks = sector.rocks ?? [];
   const name = fields?.name.trim();

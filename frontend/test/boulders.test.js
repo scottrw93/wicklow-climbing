@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { boulderPhotos, editBoulder, groupSector, moveToBoulder } from '../src/boulders.js';
+import { orderedTopoPhotos, boulderLabels, boulderPhotos, editBoulder, groupSector, moveToBoulder } from '../src/boulders.js';
 import { editDetails, reviewDraft } from '../src/guideDraft.js';
 import { validateGuide } from '../server/validate.js';
 import { sharedTopoLines } from '../src/topoGeometry.js';
@@ -54,4 +54,23 @@ test('moving a problem appends it to the boulder and preserves the original topo
   assert.equal(moveToBoulder(target, item, item.rockId), target.climbs);
   assert.equal(moveToBoulder(target, item, 'unknown'), target.climbs);
   assert.equal(moveToBoulder(target, { ...item, type: 'Sport' }, destination), target.climbs);
+});
+
+test('topo labels follow boulder names and number only views of the same rock', () => {
+  const sector = {
+    photos: ['a', 'b', 'c', 'd'].map(src => ({ src, alt: 'Old sector title' })),
+    rocks: [{ id: 'one', name: 'Dark Angle' }, { id: 'two', name: 'Right Slap' }],
+    climbs: [
+      { rockId: 'one', photos: [{ src: 'c' }, { src: 'a' }] },
+      { rockId: 'two', photos: [{ src: 'b' }] },
+    ],
+  };
+  const labels = boulderLabels(sector);
+  assert.deepEqual(sector.photos.map(p => labels.get(p.src)),
+    ['Dark Angle · View 1', 'Right Slap', 'Dark Angle · View 2', undefined]);
+  assert.deepEqual(orderedTopoPhotos(sector.photos, labels).map(p => p.src), ['a', 'c', 'b', 'd']);
+  assert.deepEqual(orderedTopoPhotos([sector.photos[2]], labels), [sector.photos[2]]);
+  assert.deepEqual(sector.photos.map(p => p.src), ['a', 'b', 'c', 'd']);
+  sector.rocks[1].name = 'Renamed';
+  assert.equal(boulderLabels(sector).get('b'), 'Renamed');
 });
