@@ -3787,9 +3787,7 @@
                 }
               ],
               "topoNumber": 8,
-              "rockId": "southern-cross-boulder",
-              "latitude": 53.218491,
-              "longitude": -6.1794535
+              "rockId": "southern-cross-boulder"
             },
             {
               "id": "southern-cross",
@@ -3915,9 +3913,7 @@
                   }
                 }
               ],
-              "line": "Finish direct",
-              "latitude": 53.218491,
-              "longitude": -6.1794535
+              "line": "Finish direct"
             },
             {
               "id": "up-the-crack",
@@ -4360,9 +4356,7 @@
                 }
               ],
               "topoNumber": 3,
-              "rockId": "natual-born-crimpers",
-              "latitude": 53.2179757,
-              "longitude": -6.1796233
+              "rockId": "natual-born-crimpers"
             },
             {
               "id": "plank-transverse",
@@ -4443,15 +4437,21 @@
           "rocks": [
             {
               "id": "gen-tilly",
-              "name": "Gen Tilly"
+              "name": "Gen Tilly",
+              "latitude": 53.217771,
+              "longitude": -6.179413
             },
             {
               "id": "plank-arete",
-              "name": "Plank Arete"
+              "name": "Plank Arete",
+              "latitude": 53.2178087,
+              "longitude": -6.1793049
             },
             {
               "id": "natual-born-crimpers",
-              "name": "Natual Born Crimpers"
+              "name": "Natual Born Crimpers",
+              "latitude": 53.2180089,
+              "longitude": -6.1795762
             }
           ]
         },
