@@ -2,16 +2,16 @@ import RemoveButton from './RemoveButton.jsx';
 import React, { useState } from 'react';
 import { linkTo } from './GuideNavigation.jsx';
 
-export default function EntryTools({ guide, crag, sector, climb, rock, save, go, row = false }) {
+export default function EntryTools({ guide, crag, sector, climb, save, go, row = false }) {
   const [error, setError] = useState('');
-  const entry = climb ?? rock ?? sector ?? crag;
-  const kind = climb ? 'climb' : rock ? 'boulder' : sector ? 'sector' : 'crag';
+  const entry = climb ?? sector ?? crag;
+  const kind = climb ? 'climb' : sector ? 'sector' : 'crag';
   const path = [crag?.id, sector?.id].filter(Boolean);
-  const collection = rock ? 'rocks' : kind + 's';
-  const owner = climb || rock ? sector : sector ? crag : guide;
+  const collection = kind + 's';
+  const owner = climb ? sector : sector ? crag : guide;
   const list = owner[collection];
   const index = list.indexOf(entry);
-  const up = path.slice(0, climb || rock ? 2 : sector ? 1 : 0);
+  const up = path.slice(0, climb ? 2 : sector ? 1 : 0);
   function change(action, destination = up) {
     try {
       const next = structuredClone(guide);
@@ -22,11 +22,6 @@ export default function EntryTools({ guide, crag, sector, climb, rock, save, go,
       const source = container(up)[collection];
       if (action === 'remove' && !confirm('Remove “' + entry.name + '” and all its contents from your draft?')) return;
       const [item] = source.splice(index, 1);
-      if (rock && (action === 'move' || action === 'remove')) {
-        const linked = container(up).climbs.filter(route => route.rockId === item.id);
-        if (linked.length && !confirm('Keep ' + linked.length + ' linked climb(s) in this sector and unlink them?')) return;
-        for (const route of linked) delete route.rockId;
-      }
       if (action === 'move') {
         if (climb) delete item.rockId;
         const target = container(destination)[collection] ??= [];
@@ -36,11 +31,11 @@ export default function EntryTools({ guide, crag, sector, climb, rock, save, go,
       save(next);
       setError('');
       if (!row && action === 'remove') go(linkTo(...up));
-      if (action === 'move') go(linkTo(...destination, ...(rock ? ['rock'] : []), item.id));
+      if (action === 'move') go(linkTo(...destination, item.id));
     } catch (e) { if (row) alert(e.message); else setError(e.message); }
   }
   if (row) return <RemoveButton label={'Remove ' + kind + ' ' + entry.name} onRemove={() => change('remove')} />;
-  const destinations = climb || rock ? guide.crags.flatMap(area => area.sectors.map(group => ({
+  const destinations = climb ? guide.crags.flatMap(area => area.sectors.map(group => ({
     path: [area.id, group.id], label: area.name + ' / ' + group.name
   }))) : sector ? guide.crags.map(area => ({ path: [area.id], label: area.name })) : [];
   return <section className="entry-tools" aria-label="Guide editing">

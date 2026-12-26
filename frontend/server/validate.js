@@ -1,3 +1,5 @@
+import { gradeSystems, validGrade } from '../src/grades.js';
+
 function check(ok) {
   if (!ok) throw new Error('Invalid guide data');
 }
@@ -87,7 +89,7 @@ function entries(list, kind, parent) {
       entries(item.climbs, 'climbs', item);
     }
     if (kind === 'climbs') {
-      check(['Trad','Sport','Boulder'].includes(item.type));
+      check(validGrade(item.type, item.grade) && item.gradeSystem === gradeSystems[item.type]);
       for (const key of ['grade','gradeSystem','feature']) text(item[key]);
       if ('rockId' in item) check(parent.rocks?.some(r => r.id === item.rockId));
       if ('lengthMetres' in item) check(Number.isFinite(item.lengthMetres) && item.lengthMetres > 0);

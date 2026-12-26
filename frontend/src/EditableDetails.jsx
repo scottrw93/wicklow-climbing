@@ -3,7 +3,7 @@ import { InlineEditor, Pencil, QuickText } from './QuickEdit.jsx';
 import OrderList from './OrderList.jsx';
 import { hasCoordinates } from './climbMarkers.js';
 
-const types = ['Trad', 'Sport', 'Boulder'].map(value => ({ label: value, value }));
+import { GradeEditor } from './GradeFields.jsx';
 
 function Location({ item, parking, save }) {
   const label = parking ? 'Parking' : 'Coordinates';
@@ -32,7 +32,7 @@ function Note({ item, save, remove }) {
   </InlineEditor>;
 }
 
-export default function EditableDetails({ title, entry, kind, crag, sector, save, saveLocation, saveParking, place }) {
+export default function EditableDetails({ title, entry, kind, crag, save, saveLocation, saveParking, place }) {
   const notes = entry.details ?? [];
   const saveNotes = details => save({ details });
   const field = { entry, save };
@@ -41,11 +41,8 @@ export default function EditableDetails({ title, entry, kind, crag, sector, save
     {kind === 'climb' && <div className="climb-fields">
       <QuickText {...field} label="Length" field="lengthMetres" type="number" suffix=" m" />
       <QuickText {...field} label="Topo number" field="topoNumber" type="number" />
-      <QuickText {...field} label="Climb type" field="type" options={types} required />
-      <QuickText {...field} label="Grade system" field="gradeSystem" type="text" required />
+      <GradeEditor {...field} changeType />
       <QuickText {...field} label="Rock or feature" field="feature" type="text" required />
-      {!!sector.rocks?.length && <QuickText {...field} label="Boulder or cliff" field="rockId"
-        options={[{ value: '', label: 'Match by location' }, ...sector.rocks.map(r => ({ value: r.id, label: r.name }))]} />}
     </div>}
     <OrderList items={notes} onOrder={saveNotes} label="Additional details">
       {notes.map((item, index) => <Note key={item.label + index} item={item}

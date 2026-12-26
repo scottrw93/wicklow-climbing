@@ -1,3 +1,4 @@
+import { GradeEditor } from './GradeFields.jsx';
 import CreateDialog from './CreateEntry.jsx';
 import { QuickText } from './QuickEdit.jsx';
 import TopoEditor from './TopoEditor.jsx';
@@ -13,7 +14,7 @@ import GuideDetails from './GuideDetails.jsx';
 import OrderList from './OrderList.jsx';
 import EditableDetails from './EditableDetails.jsx';
 import GuideEntryEditor, { PhotoDetails } from './GuideEntryEditor.jsx';
-import { climbNumber, guideNotes, rockForClimb } from './climbMarkers.js';
+import { guideNotes } from './climbMarkers.js';
 import { faceLabel, entryPhotos, isTopoPhoto, sharedTopoLines } from './topoGeometry.js';
 import OfflineGuide from './OfflineGuide.jsx';
 import { ClimbNavigation, GuidePicker, SectorRoutes, linkTo, useArrowNavigation, useGuidePosition, useSwipe } from './GuideNavigation.jsx';
@@ -159,11 +160,8 @@ function App() {
   const crags = guide?.crags ?? [];
   const crag = crags.find(item => item.id === selection[0]);
   const sector = crag?.sectors.find(item => item.id === selection[1]);
-  const selectedRock = selection[2] === 'rock' ? sector?.rocks?.find(item => item.id === selection[3]) : undefined;
   const climb = !selection[3] && sector?.climbs.find(item => item.id === selection[2]);
   const sharedLines = useMemo(() => sharedTopoLines(crag, climb), [crag, climb]);
-  const rock = selectedRock || (climb && rockForClimb(climb, sector));
-  const rockClimbs = rock ? sector.climbs.filter(item => rockForClimb(item, sector) === rock) : [];
   const allClimbs = crags.flatMap(item => item.sectors.flatMap(group => group.climbs));
   const query = search.trim().toLowerCase();
   const hasFilters = Boolean(query || type !== filters[0]);
@@ -206,13 +204,12 @@ function App() {
     setGuideView('list');
   }
 
-  function updateEntry(update, [cragId, sectorId, climbId], rockId) {
+  function updateEntry(update, [cragId, sectorId, climbId]) {
     editor.save({ ...guide, crags: guide.crags.map(area => {
       if (area.id !== cragId) return area;
       if (!sectorId) return update(area);
       return { ...area, sectors: area.sectors.map(group => {
         if (group.id !== sectorId) return group;
-        if (rockId) return { ...group, rocks: group.rocks.map(item => item.id === rockId ? update(item) : item) };
         if (!climbId) return update(group);
         return { ...group, climbs: group.climbs.map(item => item.id === climbId ? update(item) : item) };
       }) };
@@ -228,13 +225,13 @@ function App() {
     editor.save({ ...guide, ...fields });
   }
   function saveEntry(changes) {
-    updateEntry(entry => editDetails(entry, changes), entryIds, selectedRock?.id);
+    updateEntry(entry => editDetails(entry, changes), entryIds);
   }
 
   function saveTopo(photoSrc, points) {
     const photo = detailEntry.photos.find(item => item.src === photoSrc);
     if (!photo) throw new Error('Choose a photo on this entry.');
-    updateEntry(entry => attachTopo(entry, photo, points), entryIds, selectedRock?.id);
+    updateEntry(entry => attachTopo(entry, photo, points), entryIds);
   }
 
   function saveNewTopo(photo, points) {
@@ -245,21 +242,12 @@ function App() {
   }
 
   function saveOutline(shape) {
-    if (shape.remove) {
-      updateEntry(({ outline, ...entry }) => entry, entryIds, shape.rockId);
-      return {};
-    }
-    const result = editOutline(sector ?? crag, shape);
-    updateEntry(entry => {
-      if (result.outline) return { ...entry, outline: result.outline };
-      const rocks = entry.rocks ?? [];
-      return { ...entry, rocks: shape.rockId ? rocks.map(rock => rock.id === shape.rockId ? result.rock : rock) : [...rocks, result.rock] };
-    }, entryIds);
-    return result;
+    if (shape.remove) updateEntry(({ outline, ...entry }) => entry, entryIds);
+    else updateEntry(entry => ({ ...entry, outline: editOutline(shape.points) }), entryIds);
   }
 
   function saveLocation(coordinates) {
-    updateEntry(({ latitude, longitude, locationPrecision, ...entry }) => ({ ...entry, ...coordinates }), entryIds, selectedRock?.id);
+    updateEntry(({ latitude, longitude, locationPrecision, ...entry }) => ({ ...entry, ...coordinates }), entryIds);
   }
 
   function saveParking(coordinates) {
@@ -281,17 +269,17 @@ function App() {
     navigate(href);
   }
 
-  const detailEntry = climb || selectedRock || sector || crag;
-  const kind = climb ? 'climb' : selectedRock ? 'boulder' : sector ? 'sector' : 'crag';
-  const informationTitle = { climb: 'Route information', boulder: 'Boulder information', sector: 'Sector information', crag: 'Crag information' }[kind];
+  const detailEntry = climb || sector || crag;
+  const kind = climb ? 'climb' : sector ? 'sector' : 'crag';
+  const informationTitle = { climb: 'Route information', sector: 'Sector information', crag: 'Crag information' }[kind];
   const guideDetails = guideNotes(detailEntry, crag);
   const details = detailEntry && canEdit ? <EditableDetails key={selectionPath} title={informationTitle}
-    entry={detailEntry} kind={kind} sector={sector} crag={crag} save={saveEntry}
+    entry={detailEntry} kind={kind} crag={crag} save={saveEntry}
     saveParking={saveParking} saveLocation={saveLocation} place={() => placePin(selectionPath)} /> : detailEntry && <GuideDetails title={informationTitle} entry={detailEntry} details={climb?.lengthMetres
     ? [{ label: 'Length', text: `${climb.lengthMetres} m` }, ...guideDetails]
     : guideDetails} />;
   const { topos: topoPhotos, gallery, editable } = entryPhotos(detailEntry, sharedLines);
-  const sectorPage = Boolean(sector && !climb && !selectedRock && topoPhotos.length);
+  const sectorPage = Boolean(sector && !climb && topoPhotos.length);
   const mobileView = sectorPage ? (sectorView === 'map' ? 'map' : 'list') : guideView;
   useGuidePosition(selectionPath, mobileView, detailEntry?.name, status === 'ready');
   // Returning from a climb should bring back its side of a multi-photo sector.
@@ -337,21 +325,13 @@ function App() {
     ? <GuideEntryEditor key={selectionPath} entry={detailEntry} crag={crag} onSave={saveEntry} /> : null;
 
   const add = type => canEdit && <button className="section-add" onClick={() => setTool(type)}>+ Add {type}</button>;
-  const remove = (area, group, route, boulder) => <EntryTools row guide={guide} crag={area}
-    sector={group} climb={route} rock={boulder} save={editor.save} />;
+  const remove = (area, group, route) => <EntryTools row guide={guide} crag={area}
+    sector={group} climb={route} save={editor.save} />;
   const topos = <ClimbPhotos key={canEdit} entryKey={selectionPath} id="entry-topo" title="Topo"
     onRoute={sectorPage || climb ? line => navigate(linkTo(crag.id, line.sectorId, line.climbId)) : undefined}
     previewRoute={showTopo ? previewRoute : null} onPreview={showTopo ? setPreviewRoute : undefined}
     photos={sectorPage ? [face] : topoPhotos} onSave={onSaveTopo} newlySavedPhoto={canEdit && newlySaved ? newTopo.photoSrc : undefined}
     fitOnScreen={sectorPage || Boolean(climb && !showClimbMap)} routeNumber={climb?.topoNumber} sharedLines={sharedLines} />;
-  const boulders = sector && (canEdit || sector.rocks?.length > 0) && !climb && !selectedRock && <>
-    {canEdit && <div className="result-heading"><h2>Boulders</h2>{add('boulder')}</div>}
-    <OrderList items={sector.rocks ?? []} actions={item => remove(crag, sector, null, item)}
-      label="Boulders" onOrder={canEdit ? items => saveOrder('rocks', items) : null}>
-      {sector.rocks?.map(item =>
-        <a className="card" key={item.id} href={linkTo(crag.id, sector.id, 'rock', item.id)}>{item.name} ›</a>)}
-    </OrderList>
-  </>;
   const inherited = new Set(gallery.slice(editable.length).map(photo => photo.src));
   const sources = canEdit && inherited.size ? detailEntry.sectors.filter(group =>
     group.photos?.some(photo => inherited.has(photo.src))) : [];
@@ -385,7 +365,7 @@ function App() {
             <nav className="breadcrumbs" aria-label="Guide location">
               <a href="#" onClick={goHome}>{guide.name}</a>
               {sector && <><b aria-hidden="true">/</b><a href={linkTo(crag.id)}>{crag.name}</a></>}
-              {(climb || selectedRock) && <><b aria-hidden="true">/</b><a href={linkTo(crag.id, sector.id)}>{sector.name}</a></>}
+              {climb && <><b aria-hidden="true">/</b><a href={linkTo(crag.id, sector.id)}>{sector.name}</a></>}
             </nav>
             {switchInHeader && viewSwitch}
             {climb && <ClimbNavigation crag={crag} sector={sector} climb={climb} openPicker={() => setPicker(true)} />}
@@ -394,7 +374,7 @@ function App() {
             {canEdit && guide ? <div className="editable-title" key={selectionPath}>
               <QuickText label={detailEntry ? 'Name' : 'Region'} field="name" type="text" heading required
                 entry={detailEntry ?? guide} save={detailEntry ? saveEntry : saveRegion} className="title-field" />
-              {climb && <QuickText label="Grade" field="grade" type="text" required entry={climb} save={saveEntry} className="grade-field" />}
+              {climb && <GradeEditor entry={climb} save={saveEntry} />}
               {!detailEntry && <QuickText label="Country" field="country" type="text" required entry={guide} save={saveRegion} className="country-field" />}
             </div> : <h1 aria-live="polite">{detailEntry?.name ?? 'Explore ' + (guide?.name ?? 'Wicklow')}{climb && <> <span className="grade climb-grade">{climb.grade}</span></>}</h1>}
             {climb && !showClimbMap && <button type="button" className="map-fit climb-map-toggle climb-map-toggle-desktop"
@@ -404,21 +384,12 @@ function App() {
           </div>
           {sectorPage && !desktop && <>{facePicker}{topos}</>}
           {!climb && !(canEdit && detailEntry) && <p className="intro">{detailEntry?.description
-            || (selectedRock ? `Boulder in ${sector.name}.` : sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
+            || (sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
 
           {canEdit && detailEntry && !climb && <QuickText key={'text-' + selectionPath} entry={detailEntry} label="Description" field="description" save={saveEntry} />}
-          {!canEdit && boulders}
           {guide?.isDemo && <div className="demo"><strong>Demo guide</strong><span>Contains sample climbs and locations.</span></div>}
           {climb ? (
             <article className="climb-detail">
-              {rock && <section className="rock-summary" aria-label="Climbs on this rock">
-                <h2><a href={linkTo(crag.id, sector.id, 'rock', rock.id)}>{rock.name}</a></h2>
-                <ul>{rockClimbs.map(item => (
-                  <li key={item.id}><a href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
-                    {climbNumber(item, sector)}. {item.name}
-                  </a></li>
-                ))}</ul>
-              </section>}
               <div className={topoPhotos.length ? 'route-layout' : undefined}>
                 {topoPhotos.length > 0 && <SectorRoutes crag={crag} sector={sector} climb={climb}
                   onOrder={canEdit ? items => saveOrder('climbs', items) : null} />}
@@ -439,23 +410,6 @@ function App() {
               </div>
               {photos}
               <a className="back-link" href={linkTo(crag.id, sector.id)}>← Back to sector</a>
-            </article>
-          ) : selectedRock ? (
-            <article className="climb-detail">
-              {!canEdit && selectedRock.locationNote && <p className="location-note">{selectedRock.locationNote}</p>}
-              {photos}
-              {details}
-              {topos}
-              <section aria-label="Climbs on this rock">
-                {canEdit ? <div className="result-heading"><h2>Climbs</h2>{add('climb')}</div> : <h2>Climbs</h2>}
-                {rockClimbs.length > 0 ? <div className="cards">{rockClimbs.map(item => (
-                  <a className="card" key={item.id} href={linkTo(crag.id, sector.id, item.id)}>
-                    <span className="grade">{item.grade}</span>
-                    <span><strong>{climbNumber(item, sector)}. {item.name}</strong><small>{item.type}</small></span>
-                    <span className="arrow" aria-hidden="true">›</span>
-                  </a>
-                ))}</div> : <p>No climbs are mapped to this boulder yet.</p>}
-              </section>
             </article>
           ) : status === 'ready' ? (
             <>
@@ -525,7 +479,6 @@ function App() {
                   </a>;
                 })}</OrderList>
               )}
-              {canEdit && boulders}
               {canEdit && !sectorPage && topos}
               {photos}
               {details}
@@ -535,7 +488,7 @@ function App() {
             <div className="empty" role="alert"><p>The guide could not load.</p><button type="button" onClick={loadGuide}>Try again</button></div>
           ) : <p role="status">Loading guide…</p>}
           {canEdit && detailEntry && <EntryTools key={selectionPath} guide={guide} crag={crag} sector={sector}
-            climb={climb} rock={selectedRock} save={editor.save} go={goAfterEdit} />}
+            climb={climb} save={editor.save} go={goAfterEdit} />}
         </aside>
         <div className="visual-panel">
           {desktop && facePicker
@@ -543,14 +496,13 @@ function App() {
             : !switchInHeader && viewSwitch}
           {desktop && sectorPage && <div className="sector-topo" hidden={mobileView === 'map'}>{topos}</div>}
           {(desktop || mapOpened || mobileView === 'map') && <Suspense fallback={<section className="map" aria-label="Climbing overview map"><p className="map-status" role="status">Loading map…</p></section>}>
-            <Terrain allCrags={crags} groups={mapGroups} crag={crag} sector={sector} climb={climb} rock={selectedRock}
+            <Terrain allCrags={crags} groups={mapGroups} crag={crag} sector={sector} climb={climb}
               onHideMap={climb ? () => {
                 if (window.matchMedia('(max-width: 720px)').matches) setGuideView('list');
                 else setShowClimbMap(false);
               } : undefined}
               onCrag={area => navigate(linkTo(area.id))}
               onSector={(group, area) => navigate(linkTo(area.id, group.id))}
-              onRock={(item, group, area) => navigate(linkTo(area.id, group.id, 'rock', item.id))}
               onClimb={(item, group, area) => navigate(linkTo(area.id, group.id, item.id))}
               openEditor={canEdit && mapTool?.path === selectionPath ? mapTool.mode : null}
               setEditor={mode => setMapTool(mode ? { path: selectionPath, mode } : null)}
@@ -563,7 +515,7 @@ function App() {
       {canEdit && tool === 'draw' && climb && <TopoEditor sector={sector}
         crag={crag} climb={climb} close={() => setTool(null)} save={saveNewTopo} />}
       {canEdit && tool && tool !== 'draw' && <CreateDialog initialKind={tool} currentFace={showTopo ? face : null} guide={guide}
-        crag={crag} sector={sector} rock={selectedRock} go={goAfterEdit} save={editor.save} close={() => setTool(null)} />}
+        crag={crag} sector={sector} go={goAfterEdit} save={editor.save} close={() => setTool(null)} />}
     </>
   );
 }

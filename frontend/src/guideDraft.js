@@ -1,3 +1,5 @@
+import { gradeSystems, validGrade } from './grades.js';
+
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const draftKey = 'wicklow.draft.v1';
 
@@ -14,7 +16,11 @@ export function editDetails(entry, changes) {
     if (value === null) delete next[field];
     else next[field] = typeof value === 'string' ? value.trim() : value;
   }
-  for (const key of ['name', 'grade', 'gradeSystem', 'feature']) {
+  if ('type' in changes || 'grade' in changes || 'gradeSystem' in changes) {
+    if (!validGrade(next.type, next.grade)) throw new Error('Choose a grade for this climb type.');
+    next.gradeSystem = gradeSystems[next.type];
+  }
+  for (const key of ['name', 'feature']) {
     if (key in changes && !next[key]) throw new Error('Fill in all required fields.');
   }
   if (next.lengthMetres != null && !(next.lengthMetres > 0)) throw new Error('Length must be positive.');
@@ -40,18 +46,14 @@ export function editDetails(entry, changes) {
   return next;
 }
 
-export function editOutline(entry, { points, kind, rockId, name }) {
+export function editOutline(points) {
   if (points.length < 3 || points.length > 512 || new Set(points.map(String)).size !== points.length)
     throw new Error('Draw between 3 and 512 distinct corners.');
   const ring = [...points, points[0]];
   const [x0, y0] = points[0];
   const area = points.reduce((sum, [x, y], i) => sum + (x-x0)*(ring[i+1][1]-y0) - (y-y0)*(ring[i+1][0]-x0), 0);
   if (!Number.isFinite(area) || Math.abs(area) < 1e-14) throw new Error('The outline must enclose an area.');
-  const outline = { type: 'Polygon', coordinates: [area < 0 ? ring.reverse() : ring] };
-  if (kind === 'area') return { outline };
-  if (!name.trim()) throw new Error('Enter a rock name.');
-  const previous = entry.rocks?.find(rock => rock.id === rockId);
-  return { rock: { ...previous, id: rockId || 'rock-' + crypto.randomUUID(), name: name.trim(), outline } };
+  return { type: 'Polygon', coordinates: [area < 0 ? ring.reverse() : ring] };
 }
 
 // Walk by stable IDs so a reordered catalogue cannot apply an edit to another climb.
@@ -137,12 +139,11 @@ export function newEntry(kind, fields, siblings) {
   if (kind === 'sector') entry.climbs = [];
   if (kind === 'climb') {
     const { type, grade, feature, start, topoNumber, lengthMetres } = fields;
-    const gradeSystem = { Sport: 'French sport', Trad: 'UK trad', Boulder: 'Font' }[type];
-    if (!grade.trim() || !gradeSystem || !start.trim()) throw new Error('Enter the grade, type and start.');
+    const gradeSystem = gradeSystems[type];
+    if (!validGrade(type, grade) || !start.trim()) throw new Error('Enter the grade, type and start.');
     Object.assign(entry, { type, grade: grade.trim(), gradeSystem, feature, start: start.trim() });
     if (topoNumber) entry.topoNumber = Number(topoNumber);
     if (lengthMetres) entry.lengthMetres = Number(lengthMetres);
-    if (fields.rockId) entry.rockId = fields.rockId;
     if (fields.photo) {
       const { src, alt, caption } = fields.photo;
       entry.photos = [{ src, alt, ...(caption ? { caption } : {}) }];

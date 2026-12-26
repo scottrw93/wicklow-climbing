@@ -37,8 +37,8 @@ test('photo edits preserve drawn lines and reject invalid links', () => {
 
 test('outlines close and reject degenerate shapes', () => {
   const points = [[0, 0], [1, 0], [0, 1]];
-  assert.deepEqual(editOutline({}, { kind: 'area', points }).outline.coordinates, [[...points, points[0]]]);
-  assert.throws(() => editOutline({}, { kind: 'area', points: [[1,1],[2,2],[3,3]] }));
+  assert.deepEqual(editOutline(points).coordinates, [[...points, points[0]]]);
+  assert.throws(() => editOutline([[1,1],[2,2],[3,3]]));
 });
 
 test('create nested entries and avoid duplicate links', () => {
@@ -124,4 +124,17 @@ test('editing one note preserves neighbours without optional URLs', () => {
   const edited = editDetails({ details }, { details: [{ ...details[0], text: 'Stile' }, details[1]] });
   assert.deepEqual(edited.details[1], details[1]);
   assert.equal(edited.details[0].text, 'Stile');
+});
+
+test('climb types determine grade systems and reject incompatible grades', () => {
+  const sport = newEntry('climb', { name: 'Test', start: 'Left', type: 'Sport', grade: '6a' }, []);
+  assert.equal(sport.gradeSystem, 'French sport');
+  const trad = editDetails(sport, { type: 'Trad', grade: 'E1 5c' });
+  assert.equal(trad.gradeSystem, 'UK trad');
+  assert.equal(editDetails(trad, { gradeSystem: 'Font' }).gradeSystem, 'UK trad');
+  const boulder = editDetails(trad, { type: 'Boulder', grade: '6A+' });
+  assert.equal(boulder.gradeSystem, 'Font');
+  assert.throws(() => editDetails(trad, { grade: 'E1 5b/c' }));
+  assert.throws(() => editDetails(boulder, { grade: '6a' }));
+  assert.throws(() => editDetails(sport, { type: 'Trad' }));
 });

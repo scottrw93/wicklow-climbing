@@ -113,3 +113,15 @@ test('verification, conflict checks and GitHub App submissions limit writes to g
   assert.deepEqual(JSON.parse(entries[0].content), withPhoto);
   assert.deepEqual(entries[1], { path: 'frontend/public' + photo.src, type: 'blob', mode: '100644', sha: 'uploaded' });
 });
+
+test('submissions require a single grade matching the climb type and system', () => {
+  const guide = structuredClone(base);
+  const climb = guide.crags[0].sectors[0].climbs[0];
+  Object.assign(climb, { type: 'Trad', grade: 'E1 5c', gradeSystem: 'UK trad' });
+  validateGuide(guide);
+  climb.grade = 'E1 5b/c';
+  assert.throws(() => validateGuide(guide));
+  climb.grade = 'E1 5c';
+  climb.gradeSystem = 'Font';
+  assert.throws(() => validateGuide(guide));
+});

@@ -1,2 +1,2 @@
 export const sectorZoom = 13;
-export const rockZoom = 17;
+export const climbZoom = 17;

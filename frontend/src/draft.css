@@ -224,3 +224,9 @@ body:has(.editor-dialog[open]) { overflow: hidden; }
   border-radius: 6px; background: #e2e6df;
 }
 .climb-image-picker small { display: block; font-size: 12px; font-weight: 400; color: #485e50; }
+
+.grade-selects { display: flex; gap: 6px; min-width: 0; }
+.grade-selects label { flex: 1; min-width: 0; }
+.grade-selects label + label { flex: 0 0 78px; }
+.create-entry .coordinate-fields:has(.grade-selects) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.climb-fields form.type-field { grid-column: 1 / -1; }

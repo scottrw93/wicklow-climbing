@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { rockZoom, sectorZoom } from './mapZoom.js';
+import { climbZoom, sectorZoom } from './mapZoom.js';
 
 const collection = features => ({ type: 'FeatureCollection', features });
 const feature = (geometry, properties = {}) => ({ type: 'Feature', geometry, properties });
@@ -9,9 +9,6 @@ export function outlineFeatures(groups, editingArea) {
     const features = crag !== editingArea && crag.outline ? [feature(crag.outline, { kind: 'crag' })] : [];
     for (const { sector } of sectors) {
       if (sector !== editingArea && sector.outline) features.push(feature(sector.outline, { kind: 'sector' }));
-      for (const rock of sector.rocks ?? []) {
-        if (rock.outline) features.push(feature(rock.outline, { kind: 'rock' }));
-      }
     }
     return features;
   });
@@ -39,7 +36,6 @@ export function useOutlineLayers(map, sourceId, features, layers) {
   }, [map, sourceId, features, layers]);
 }
 
-const rockFilter = ['==', ['get', 'kind'], 'rock'];
 const cragFilter = ['==', ['get', 'kind'], 'crag'];
 const sectorFilter = ['==', ['get', 'kind'], 'sector'];
 const editingAreaFilter = ['==', ['get', 'kind'], 'editing-area'];
@@ -48,18 +44,14 @@ export const outlineLayers = [
     paint: { 'fill-color': '#225f4a', 'fill-opacity': 0.15 } },
   { id: 'guide-crag-border', type: 'line', minzoom: 11, maxzoom: sectorZoom, filter: cragFilter,
     paint: { 'line-color': '#225f4a', 'line-width': 2 } },
-  { id: 'guide-sector-fill', type: 'fill', minzoom: sectorZoom, maxzoom: rockZoom, filter: sectorFilter,
+  { id: 'guide-sector-fill', type: 'fill', minzoom: sectorZoom, maxzoom: climbZoom, filter: sectorFilter,
     paint: { 'fill-color': '#467a46', 'fill-opacity': 0.15 } },
-  { id: 'guide-sector-border', type: 'line', minzoom: sectorZoom, maxzoom: rockZoom, filter: sectorFilter,
+  { id: 'guide-sector-border', type: 'line', minzoom: sectorZoom, maxzoom: climbZoom, filter: sectorFilter,
     paint: { 'line-color': '#467a46', 'line-width': 2 } },
   { id: 'guide-editing-area-fill', type: 'fill', filter: editingAreaFilter,
     paint: { 'fill-color': '#467a46', 'fill-opacity': 0.15 } },
   { id: 'guide-editing-area-border', type: 'line', filter: editingAreaFilter,
     paint: { 'line-color': '#467a46', 'line-width': 2 } },
-  { id: 'guide-rock-fill', type: 'fill', minzoom: rockZoom, filter: rockFilter,
-    paint: { 'fill-color': '#a86a37', 'fill-opacity': 0.45 } },
-  { id: 'guide-rock-border', type: 'line', minzoom: rockZoom, filter: rockFilter,
-    paint: { 'line-color': '#4d2e1c', 'line-width': 2 } },
 ];
 
 const draftSource = 'guide-outline-draft';
@@ -69,18 +61,13 @@ const draftLayers = [
   { id: 'outline-draft-corners', type: 'circle', paint: { 'circle-radius': 5, 'circle-color': '#a84d18', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } },
 ];
 
-export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, ready }) {
-  const [target, setTarget] = useState(rockId ?? 'area');
+export default function MapOutlineEditor({ map, crag, sector, onSave, ready }) {
   const [points, setPoints] = useState(null);
-  const [name, setName] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const drawing = points !== null;
-  const kind = target === 'area' ? 'area' : 'rock';
   const area = sector ?? crag;
-  const rocks = sector?.rocks ?? [];
-  const rock = rocks.find(item => item.id === target);
-  const saved = kind === 'area' ? area.outline : rock?.outline;
+  const saved = area.outline;
   const preview = points?.map(point => feature({ type: 'Point', coordinates: point })) ?? [];
   if (points?.length === 2) preview.push(feature({ type: 'LineString', coordinates: points }));
   if (points?.length >= 3) preview.push(feature({ type: 'Polygon', coordinates: [[...points, points[0]]] }));
@@ -112,15 +99,13 @@ export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, re
 
   function begin() {
     setMessage('');
-    setName(rock?.name ?? '');
     setPoints(saved?.coordinates?.[0]?.slice(0, -1) ?? []);
-    if (kind === 'rock' && map.getZoom() < 18) map.zoomTo(18, { duration: 0 });
   }
 
   function remove() {
     if (!confirm('Remove this outline from the draft?')) return;
     try {
-      onSave({ remove: true, rockId: rock?.id });
+      onSave({ remove: true });
       setMessage('Outline removed.');
     } catch (error) { setMessage(error.message); }
   }
@@ -130,8 +115,7 @@ export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, re
     setSaving(true);
     setMessage('');
     try {
-      const result = await onSave({ kind, points, name, rockId: rock?.id });
-      if (result.rock) setTarget(result.rock.id);
+      await onSave({ points });
       setPoints(null);
       setMessage('Outline saved.');
     } catch (error) {
@@ -143,23 +127,15 @@ export default function MapOutlineEditor({ map, crag, sector, rockId, onSave, re
 
   return (
     <form className="map-editor-panel" onSubmit={save}>
-      <label>Shape
-        <select value={target} disabled={drawing} onChange={event => { setTarget(event.target.value); setMessage(''); }}>
-          <option value="area">{sector ? 'Sector boundary' : 'Crag boundary'}</option>
-          {sector && <option value="new-rock">Add a boulder or cliff</option>}
-          {rocks.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>
-      </label>
+      <strong>{sector ? 'Sector boundary' : 'Crag boundary'}</strong>
       {drawing ? <>
-        {kind === 'rock' && <label>Rock name<input value={name} maxLength={100} disabled={saving}
-          onChange={event => setName(event.target.value)} /></label>}
         <p>Tap each corner in order. Saving closes the outline.</p>
         <p aria-live="polite">{points.length} {points.length === 1 ? 'corner' : 'corners'}</p>
         <div className="outline-actions">
           <button type="button" disabled={saving || !points.length} onClick={() => setPoints(points.slice(0, -1))}>Undo</button>
           {saved && <button type="button" disabled={saving || !points.length} onClick={() => setPoints([])}>Redraw</button>}
           <button type="button" disabled={saving} onClick={() => setPoints(null)}>Cancel</button>
-          <button type="submit" disabled={saving || points.length < 3 || (kind === 'rock' && !name.trim())}>
+          <button type="submit" disabled={saving || points.length < 3}>
             {saving ? 'Saving…' : 'Save outline'}
           </button>
         </div>

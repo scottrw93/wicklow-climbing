@@ -4,8 +4,8 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import MapOutlineEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
 import MapLocationEditor from './MapLocationEditor.jsx';
-import { climbMapPosition, climbNumber, coordinatesLink, hasCoordinates, rockMapPosition } from './climbMarkers.js';
-import { rockZoom, sectorZoom } from './mapZoom.js';
+import { climbNumber, coordinatesLink, hasCoordinates } from './climbMarkers.js';
+import { climbZoom, sectorZoom } from './mapZoom.js';
 
 setWorkerUrl(workerUrl);
 
@@ -50,7 +50,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     button.title = button.getAttribute('aria-label');
     label.textContent = 'Parking';
   }
-  if (category !== 'rock') button.append(dot);
+  button.append(dot);
   if (category === 'climb') {
     const name = `${number}. ${item.name}`;
     button.setAttribute('aria-label', name);
@@ -60,14 +60,13 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     if (item.locationNote) button.title = item.locationNote;
   }
   button.addEventListener('click', () => onSelect(item));
-  const placement = category === 'rock' ? { anchor: 'bottom', offset: [0, -16] }
-    : category === 'climb' ? { anchor: 'center', offset: [offset, 0] } : { anchor: 'left', offset: [-15, 0] };
+  const placement = category === 'climb' ? { anchor: 'center', offset: [offset, 0] } : { anchor: 'left', offset: [-15, 0] };
   return new Marker({ element: button, ...placement })
     .setLngLat(coordinates(item))
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, rock, onHideMap, onCrag, onSector, onClimb, onRock, onSaveOutline, onSaveLocation, onSaveParking, openEditor, setEditor }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, onHideMap, onCrag, onSector, onClimb, onSaveOutline, onSaveLocation, onSaveParking, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -76,14 +75,14 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
   const [basemap, setBasemap] = useState('map');
   const [status, setStatus] = useState('loading');
   const [mapDetail, setMapDetail] = useState('crag');
-  const entry = climb ?? rock ?? sector ?? crag;
+  const entry = climb ?? sector ?? crag;
   const sectorScope = crag ? `${crag.id}/${sector?.id ?? ''}` : `region:${allCrags.length}`;
-  const fitScope = rock ? `${sectorScope}/rock/${rock.id}` : !sector && crag?.parking
+  const fitScope = !sector && crag?.parking
     ? `${sectorScope}/parking/${coordinates(crag.parking)}` : sectorScope;
   const editorScope = climb ? `${fitScope}/${climb.id}` : fitScope;
   const editingArea = openEditor === 'outline' ? sector ?? crag : null;
   const outlines = useMemo(() => outlineFeatures(groups, editingArea), [groups, editingArea]);
-  const locationLabel = climb ? 'climb' : rock ? 'boulder' : sector ? 'sector' : 'crag';
+  const locationLabel = climb ? 'climb' : sector ? 'sector' : 'crag';
 
   useEffect(() => {
     let instance;
@@ -106,7 +105,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
     map.current = instance;
     instance.on('zoom', () => {
       const zoom = instance.getZoom();
-      setMapDetail(zoom < sectorZoom ? 'crag' : zoom < rockZoom ? 'sector' : 'rock');
+      setMapDetail(zoom < sectorZoom ? 'crag' : zoom < climbZoom ? 'sector' : 'climb');
     });
     instance.touchZoomRotate.disableRotation();
     instance.addControl(new NavigationControl({ showCompass: false }), 'top-right');
@@ -147,16 +146,14 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
 
       pendingFit.current = false;
       const points = crag ? [crag, ...crag.sectors] : allCrags;
-      const rockPoints = (sector?.rocks ?? []).map(rockMapPosition).filter(Boolean);
-      const sectorPoints = sector ? [sector, ...sector.climbs].filter(hasCoordinates).map(coordinates).concat(rockPoints) : [];
-      const boundary = (rock ?? sector ?? crag)?.outline?.coordinates?.[0];
-      const rockPoint = rockMapPosition(rock);
-      const mapped = boundary?.length ? [...boundary] : rockPoint ? [rockPoint]
+      const sectorPoints = sector ? [sector, ...sector.climbs].filter(hasCoordinates).map(coordinates) : [];
+      const boundary = (sector ?? crag)?.outline?.coordinates?.[0];
+      const mapped = boundary?.length ? [...boundary]
         : sectorPoints.length ? sectorPoints : points.filter(hasCoordinates).map(coordinates);
       if (!sector && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
       if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
-        const hasRockDetail = rockPoints.length || sector?.climbs.some(hasCoordinates);
-        const zoom = !mapped.length ? 10 : hasRockDetail ? rockZoom + 1 : crag ? 15 : 10;
+        const hasClimbDetail = sector?.climbs.some(hasCoordinates);
+        const zoom = !mapped.length ? 10 : hasClimbDetail ? climbZoom + 1 : crag ? 15 : 10;
         instance.jumpTo({ center: mapped[0] ?? wicklowCenter, zoom });
         return;
       }
@@ -172,7 +169,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
       fittedScope.current = fitScope;
       fit.current();
     }
-  }, [allCrags, crag, sector, rock, fitScope]);
+  }, [allCrags, crag, sector, fitScope]);
 
   useOutlineLayers(map.current, 'guide-outlines', outlines, outlineLayers);
 
@@ -192,32 +189,23 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
     }
     const coincident = new Map();
     for (const { crag: area, sectors } of groups) {
-      if ((mapDetail === 'crag' && !(area === crag && crag.parking)) || !sectors.some(group => hasCoordinates(group.sector) || group.climbs.some(hasCoordinates) || group.sector.rocks?.length)) {
+      if ((mapDetail === 'crag' && !(area === crag && crag.parking)) || !sectors.some(group => hasCoordinates(group.sector) || group.climbs.some(hasCoordinates))) {
         if (hasCoordinates(area)) markers.push(addMarker(instance, area, 'crag', area === crag, onCrag));
         continue;
       }
       for (const { sector: group, climbs } of sectors) {
-        if (hasCoordinates(group) && (mapDetail !== 'rock' || !climbs.some(hasCoordinates))) {
+        if (hasCoordinates(group) && (mapDetail !== 'climb' || !climbs.some(hasCoordinates))) {
           markers.push(addMarker(instance, group, 'sector', group === sector, () => onSector(group, area)));
         }
-        if (mapDetail !== 'rock') continue;
+        if (mapDetail !== 'climb') continue;
 
         for (const point of climbs) {
-          const placement = climbMapPosition(point, group);
-          if (!placement) continue;
-          const key = placement.position.map(value => value.toFixed(6)).join(',');
+          if (!hasCoordinates(point)) continue;
+          const position = coordinates(point);
+          const key = position.map(value => value.toFixed(6)).join(',');
           const stack = coincident.get(key) ?? [];
-          stack.push({ point, group, area, position: placement.position });
+          stack.push({ point, group, area, position });
           coincident.set(key, stack);
-        }
-        for (const item of group.rocks ?? []) {
-          const position = rockMapPosition(item);
-          if (!position) continue;
-          const [longitude, latitude] = position;
-          markers.push(addMarker(instance, { ...item, longitude, latitude }, 'rock', item === rock, () => {
-            fittedScope.current = `${area.id}/${group.id}/rock/${item.id}`;
-            onRock(item, group, area);
-          }));
         }
       }
     }
@@ -228,7 +216,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
       });
     }
     return () => markers.forEach(marker => marker.remove());
-  }, [groups, crag, sector, climb, rock, onCrag, onSector, onClimb, onRock, mapDetail]);
+  }, [groups, crag, sector, climb, onCrag, onSector, onClimb, mapDetail]);
 
   function changeBasemap(value) {
     if (!map.current || (basemap === value && status !== 'error')) return;
@@ -240,7 +228,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
   const pin = openEditor === 'parking' ? crag?.parking : openEditor === 'location' ? entry : null;
   useEffect(() => {
     if (!map.current || !hasCoordinates(pin)) return;
-    const zoom = climb || rock ? rockZoom + 1 : sector ? sectorZoom + 2 : 14;
+    const zoom = climb ? climbZoom + 1 : sector ? sectorZoom + 2 : 14;
     map.current.jumpTo({ center: coordinates(pin), zoom: Math.max(map.current.getZoom(), zoom) });
   }, [openEditor, pin?.latitude, pin?.longitude, locationLabel]);
 
@@ -263,7 +251,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
             <button type="button" disabled={status === 'loading'} aria-pressed={basemap === 'terrain'} onClick={() => changeBasemap('terrain')}>Terrain</button>
           </div>
           <button type="button" className="map-fit" onClick={() => fit.current?.()}>
-            {rock ? 'Fit boulder' : sector ? 'Fit sector' : crag ? 'Fit crag' : 'Fit Wicklow'}
+            {sector ? 'Fit sector' : crag ? 'Fit crag' : 'Fit Wicklow'}
           </button>
           {onSaveOutline && <button type="button" className="map-fit" aria-expanded={openEditor === 'outline'}
             disabled={status !== 'ready' && openEditor !== 'outline'} onClick={() => toggleEditor('outline')}>
@@ -279,7 +267,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
           {openEditor === 'location' ? 'Close location editor' : `${hasCoordinates(entry) ? 'Edit' : 'Add'} ${locationLabel} location`}
         </button>}
         {openEditor === 'outline' && onSaveOutline && <MapOutlineEditor key={editorScope} map={map.current}
-          crag={crag} sector={sector} rockId={rock?.id} onSave={onSaveOutline} ready={status === 'ready'} />}
+          crag={crag} sector={sector} onSave={onSaveOutline} ready={status === 'ready'} />}
         {openEditor === 'location' && onSaveLocation && <MapLocationEditor key={editorScope}
           map={map.current} entry={entry} onSave={onSaveLocation} />}
       </div>}
@@ -289,7 +277,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, rock, o
           : status === 'error' ? 'The basemap couldn’t load. Choose a layer to retry.' : 'Loading basemap…'
       }</p>}
       {status === 'ready' && <span className="map-note">
-        {{ crag: 'Crags', sector: 'Sectors', rock: 'Boulders & climbs' }[mapDetail]} · Approximate pins
+        {{ crag: 'Crags', sector: 'Sectors', climb: 'Climbs' }[mapDetail]} · Approximate pins
       </span>}
     </section>
   );

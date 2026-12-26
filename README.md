@@ -16,17 +16,17 @@ Open <http://localhost:8080>. Stop with Ctrl+C or set `PORT=8081` to change the 
 
 ## Edit the guide
 
-Entries are nested as **region → crag → sector**, with boulders, cliffs and individual climbs within a sector. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#lough-dan/main-buttress-west/hat-trick`.
+Entries are nested as **region → crag → sector → climb**. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#lough-dan/main-buttress-west/hat-trick`.
 
 Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
-Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Click a name, grade or any field with a pencil to edit it in place. Select **Add detail** for extra notes and links. Photo captions and alt text are editable under **Photo details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
+Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Click a name, grade or any field with a pencil to edit it in place. Select **Add detail** for extra notes and links. Photo captions and alt text are editable under **Photo details**. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
 
 Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button beside each section heading. The bin beside an entry or photo removes it from your draft after confirmation. Photos shared from a sector are managed on that sector’s page. **Save & add another** keeps the same parent for batch entry.
 
-1. On the home page, choose **+ Add crag**. Inside a crag, choose **+ Add sector**. Inside a sector, choose **+ Add climb** or **+ Add boulder**. Creating a climb from a boulder links it automatically. Set **Boulder or cliff** to change the link.
+1. On the home page, choose **+ Add crag**. Inside a crag, choose **+ Add sector**. Inside a sector, choose **+ Add climb**.
 2. After creation, click the map or paste a latitude and longitude pair into either coordinate field. Select **Save location**. Close the location editor to skip placement. Use **Add parking** on a crag map to place the parking pin.
-3. Drag the six-dot handles to reorder crags, sectors, boulders, climbs, notes and photos. To use the keyboard, focus a handle and press ↑ or ↓. Clear search filters first. Reordering preserves links and explicit topo numbers. The list next to a climb’s topo also supports reordering.
+3. Drag the six-dot handles to reorder crags, sectors, climbs, notes and photos. To use the keyboard, focus a handle and press ↑ or ↓. Clear search filters first. Reordering preserves links and explicit topo numbers. The list next to a climb’s topo also supports reordering.
 4. **Organise** changes list order, moves entries to another parent or removes them. Moving to a different parent changes the share link. Renaming preserves it. **Review → Undo last save** can step back through up to ten saves in this tab before reload.
 
 **Save changes** stores a draft in this browser’s local storage, including a copy of the original guide. Select **Review** to see edited fields or switch back to the published guide. After a reload, choose **Draft → Resume editing**. Download a backup before clearing site data or changing devices. Each origin has its own draft.
@@ -41,7 +41,7 @@ Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button
 
 ### Photos and topos
 
-In desktop edit mode, open a crag, sector, boulder or climb and choose **Add photos**. Select files or drop them into the form. Enter alt text and choose **Save changes**. The browser resizes each JPEG, PNG or WebP (up to 30 MiB, 64 megapixels) to at most 2400 pixels on its longest edge, strips metadata and encodes a WebP up to 768 KiB. Compressed photos stay in IndexedDB while you edit and after submission. Discarding the draft clears them. Each draft can include four unique new files.
+In desktop edit mode, open a crag, sector or climb and choose **Add photos**. Select files or drop them into the form. Enter alt text and choose **Save changes**. The browser resizes each JPEG, PNG or WebP (up to 30 MiB, 64 megapixels) to at most 2400 pixels on its longest edge, strips metadata and encodes a WebP up to 768 KiB. Compressed photos stay in IndexedDB while you edit and after submission. Discarding the draft clears them. Each draft can include four unique new files.
 
 **Submit changes** includes the photos and guide in a single public GitHub PR. Only share photos you have permission to publish. The original filenames and source files stay on your device. Reusing the same photo across entries only uploads it once.
 
@@ -75,7 +75,7 @@ The map uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) with [O
 
 The basemaps require internet access. Set `VITE_MAP_STYLE_URL` before building to use a different MapLibre style. The contour tile URL and attribution are defined in `frontend/src/Terrain.jsx`.
 
-Map detail changes as you zoom anywhere in Wicklow. Crag pins appear below zoom 13, sector pins from zoom 13 to below 17, and mapped boulder outlines and numbered climb pins from zoom 17. Select a pin to open its entry in the guide.
+Map detail changes as you zoom anywhere in Wicklow. Crag pins appear below zoom 13, sector pins from zoom 13 to below 17, and numbered climb pins from zoom 17. Select a pin to open its entry in the guide.
 
 ### Add or move a map pin
 
@@ -83,14 +83,14 @@ Open the climb, sector or crag you want to place. Open the map. Select **Place o
 
 Click or tap the map to place the pin, or enter latitude and longitude in decimal degrees. Select **Save location** to save the coordinates in your draft.
 
-Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. An individual pin inside or within 12 m of a mapped rock in the sector snaps to the nearest outline edge on the map. The saved coordinates keep the position you entered. Clicking the pin opens the climb and lists other climbs matched to that rock. When no climbs have individual coordinates, the sector pin stays visible at high zoom. Use the numbered topo to locate each start.
+Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. Each pin uses the saved climb coordinates. When no climbs have individual coordinates, the sector pin stays visible at high zoom. Use the numbered topo to locate each start.
 
 ### Draw map outlines
 
 Open a crag or sector in edit mode. Open the map. Then select **Edit map outlines**.
 
-1. Under **Shape**, choose the crag or sector boundary. On a sector page you can also choose **Add a boulder or cliff** and name the rock.
-2. Select **Draw outline** and tap around the outside of the area or rock in order. You can pan and zoom between corners. Use **Undo** to remove the last corner.
+1. Check that the editor shows the correct crag or sector boundary.
+2. Select **Draw outline** and tap around the outside of the area in order. You can pan and zoom between corners. Use **Undo** to remove the last corner.
 3. Select **Save outline**. The editor closes the polygon and saves it in your draft. To change a saved shape, select it, choose **Edit outline**, then adjust by undoing corners or choosing **Redraw**.
 
 Crag boundaries appear from zoom 11 to below 13, and sector boundaries appear from zoom 13 to below 17. The selected boundary stays visible while the outline editor is open. The editor stores GeoJSON polygons in longitude/latitude order.
