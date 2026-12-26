@@ -33,7 +33,7 @@ button:disabled { cursor: default; }
 .workspace { display: grid; grid-template-columns: minmax(360px, 432px) minmax(0, 1fr); min-height: calc(100dvh - 69px); }
 .sidebar { padding: 30px 26px; border-right: 1px solid #d1d7c8; }
 .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--muted); }
-.breadcrumbs a, .back-link { text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
 .breadcrumbs b { color: #9b9e88; font-weight: 400; }
 h1 { font: 500 clamp(35px, 3.8vw, 52px)/1.04 Georgia, serif; letter-spacing: -0.045em; margin: 15px 0 11px; }
 .intro { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0 0 18px; max-width: 36ch; }
@@ -72,7 +72,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .arrow { color: #627969; font-size: 22px; }
 .climb-detail { border-top: 1px solid var(--line); padding-top: 16px; }
 .climb-detail p, .empty p { color: var(--muted); line-height: 1.55; margin: 6px 0 22px; }
-.back-link { font-size: 14px; font-weight: 650; }
 .guide-details, .guide-entry-editor { margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
 .guide-details dl { margin: 0; }
 .guide-details dt { margin-top: 13px; font-size: 14px; font-weight: 750; }
@@ -116,9 +115,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .map-layers button { background: transparent; border-radius: 5px; }
 .map-layers button[aria-pressed=true] { background: #315444; color: white; }
 .map-fit:hover, .map-layers button:hover:not([aria-pressed=true]) { background: #e7ecdc; }
-.map-hide { position: absolute; top: 14px; right: 14px; z-index: 5; }
-.map-can-hide .map-toolbar { max-width: calc(100% - 116px); }
-.map-can-hide .maplibregl-ctrl-top-right { top: 46px; }
 .map-status { position: absolute; top: 62px; left: 14px; max-width: calc(100% - 70px); margin: 0; padding: 8px 10px; pointer-events: none; font-size: 13px; }
 .map-note { position: absolute; bottom: 30px; right: 10px; padding: 4px 7px; font-size: 11px; color: var(--muted); pointer-events: none; }
 .map-editor-panel { position: absolute; top: calc(100% + 8px); left: 0; width: min(260px, calc(100vw - 42px)); display: grid; gap: 8px; padding: 10px; border-radius: 8px; background: var(--surface); box-shadow: 0 2px 8px #26342130; font-size: 13px; }
@@ -159,36 +155,9 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 
 .entry-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .entry-heading:has(.climb-grade) { margin-bottom: 4px; }
-.climb-map-toggle { flex-shrink: 0; }
 .climb-grade { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 28px; padding: 0 8px; font-family: system-ui, sans-serif; letter-spacing: normal; white-space: nowrap; }
 .photo-section-heading { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-.topo-image-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); min-width: 0; }
-.topo-image-selection select { max-width: min(100%, 28ch); padding: 5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
-.workspace.climb-focus { grid-template-columns: minmax(0, 1fr); }
-.climb-focus .sidebar { width: 100%; max-width: 1440px; justify-self: center; border-right: 0; }
-.climb-map-toggle-mobile { display: none; }
-@media (min-width: 721px) {
-  .climb-focus .map { display: none; }
-}
-@media (max-width: 720px) {
-  .climb-map-toggle-desktop { display: none; }
-  .climb-map-toggle-mobile { display: inline-block; }
-}
-.route-layout, .route-info { min-width: 0; }
 .route-line { white-space: pre-line; }
-.route-layout > .climb-photos > .climb-photo > .photo-frame { width: 100%; }
-.route-layout > .climb-photos > .climb-photo > .photo-frame img { width: 100%; }
-@media (min-width: 900px) {
-  .climb-focus .route-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); gap: 32px; align-items: start; }
-  .climb-focus .sidebar { padding-top: 16px; }
-  .climb-focus h1 { margin: 8px 0 5px; }
-  .climb-focus .climb-detail { padding-top: 9px; }
-  .climb-focus .route-layout > .climb-photos > .climb-photo { margin-top: 6px; }
-  .route-layout > .climb-photos > .climb-photo > .topo-fit-frame {
-    width: min(100%, calc(var(--topo-available-height, 55dvh) * var(--topo-aspect, 1.33)));
-    margin-inline: auto;
-  }
-}
 .topo-route-overlay { position: absolute; inset: 0; z-index: 1; }
 .topo-photo-trigger { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in; }
 .topo-photo-trigger:focus-visible { outline-offset: -4px; }
@@ -223,15 +192,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
 .install-guide button { margin-bottom: 8px; }
 @media (max-width: 720px) {
   .downloads-open { padding-inline: 3px; }
-  .reader .route-layout > #entry-topo { margin-inline: -16px; }
   .reader #entry-topo > .climb-photo > .photo-frame { border-radius: 0; }
-  .reader .route-layout #entry-topo :is(figcaption, .topo-image-selection) { margin-inline: 16px; }
-  .reader .route-layout #entry-topo h2, .reader .route-layout #entry-topo > figure > :is(.topo-actions, .topo-note),
-  .reader .climb-detail > .back-link { display: none; }
-  .reader .climb-detail:has(.route-layout) { padding-top: 0; border-top: 0; }
-  .reader .route-layout > #entry-topo > figure { margin-top: 0; touch-action: pan-y pinch-zoom; }
-  .reader .route-layout #entry-topo .topo-image-selection { margin-bottom: 10px; }
-  .reader .climb-detail > .route-layout .topo-stage { touch-action: auto; }
 }
 
 .approach {

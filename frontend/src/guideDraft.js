@@ -21,9 +21,7 @@ export function editDetails(entry, changes) {
     if (!validGrade(next.type, next.grade)) throw new Error('Choose a grade for this climb type.');
     next.gradeSystem = gradeSystems[next.type];
   }
-  for (const key of ['name', 'feature']) {
-    if (key in changes && !next[key]) throw new Error('Fill in all required fields.');
-  }
+  if ('name' in changes && !next.name) throw new Error('Enter a name.');
   if (next.approachMinutes != null && !validMinutes(next.approachMinutes))
     throw new Error('Enter a walking time of 1 to 1440 whole minutes.');
   if (next.approachPath && !validPath(next.approachPath)) throw new Error('Draw a path with 2 to 512 points.');
@@ -142,10 +140,10 @@ export function newEntry(kind, fields, siblings) {
   if (kind === 'crag') entry.sectors = [];
   if (kind === 'sector') entry.climbs = [];
   if (kind === 'climb') {
-    const { type, grade, feature, start, topoNumber, lengthMetres } = fields;
+    const { type, grade, start, topoNumber, lengthMetres } = fields;
     const gradeSystem = gradeSystems[type];
     if (!validGrade(type, grade) || !start.trim()) throw new Error('Enter the grade, type and start.');
-    Object.assign(entry, { type, grade: grade.trim(), gradeSystem, feature, start: start.trim() });
+    Object.assign(entry, { type, grade: grade.trim(), gradeSystem, start: start.trim() });
     if (topoNumber) entry.topoNumber = Number(topoNumber);
     if (lengthMetres) entry.lengthMetres = Number(lengthMetres);
     if (fields.photo) {

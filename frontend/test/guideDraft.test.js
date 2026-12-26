@@ -45,9 +45,10 @@ test('create nested entries and avoid duplicate links', () => {
   const crag = newEntry('crag', { name: 'Á B' }, [{ id: 'a-b', name: 'A-B' }]);
   assert.equal(crag.id, 'a-b-2');
   const sector = newEntry('sector', { name: 'Lower' }, []);
-  const climb = newEntry('climb', { name: 'One', start: 'Left', grade: '5+', type: 'Sport', feature: 'Lower',
+  const climb = newEntry('climb', { name: 'One', start: 'Left', grade: '5+', type: 'Sport',
     photo: { src: '/photo', alt: 'Wall', topo: { points: [] } } }, []);
   assert.equal(climb.gradeSystem, 'French sport');
+  assert.ok(!('feature' in climb));
   assert.equal(climb.photos[0].topo, undefined);
   sector.climbs.push(climb);
   crag.sectors.push(sector);

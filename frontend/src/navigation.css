@@ -71,21 +71,23 @@ body:has(.picker[open]) { overflow: hidden; }
   .downloads-open { font-size: 12px; }
   .downloads-open svg { display: none; }
 }
-.sector-routes { display: none; }
-@media (min-width: 1150px) {
-  .climb-focus .route-layout { grid-template-columns: minmax(214px, 1fr) minmax(0, 2.7fr) minmax(304px, 1.5fr); gap: 24px; }
-  .climb-focus .sector-routes { display: block; min-width: 0; }
-  .sector-name { display: block; padding: 0 0 12px 10px; font-size: 15px; font-weight: 700; }
-  .sector-name:hover { text-decoration: underline; }
-  .sector-routes > div { position: relative; max-height: max(240px, calc(100dvh - 260px)); overflow: auto; }
-  .sector-routes .route-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 10px; border-radius: 9px; font-size: 14px; font-weight: 550; }
-  .sector-routes small { font-size: 12px; font-weight: 650; color: var(--muted); white-space: nowrap; }
-  .sector-routes .route-list a:hover { background: #e7ecdc; }
-  .sector-routes .route-list a[aria-current] { background: #234438; color: white; }
-  .sector-routes [aria-current] small { color: #e4edbb; }
-  .climb-focus .route-layout > #entry-topo .photo-section-heading h2 { display: none; }
-  .climb-focus .route-layout > #entry-topo > figure { margin-top: 0; }
-  .climb-focus .route-layout > #entry-topo figcaption { text-align: center; }
+.climb-page .entry-heading { justify-content: flex-start; gap: 9px; }
+.climb-page .entry-heading .route-index { flex: none; }
+.climb-page .climb-detail { border-top: 0; padding-top: 0; }
+.climb-page .route-info p { margin: 4px 0 15px; color: var(--ink); }
+.climb-page .route-info .guide-details { margin: 12px 0; }
+.climb-page .route-info .guide-details dl > div { display: grid; grid-template-columns: 35% 1fr; gap: 8px; margin-top: 8px; }
+.climb-page .route-info .guide-details :is(dt,dd) { margin: 0; font-size: 14px; }
+.climb-page .sector-climb[aria-current] { background: #e2ecda; }
+.climb-page .sector-climb[aria-current] .route-index { box-shadow: 0 0 0 2px #87fa41; }
+.climb-page .route-list { gap: 0; }
+@media (min-width: 721px) {
+  .sector-routes .route-list { max-height: 46vh; overflow-y: auto; }
+  .climb-page .entry-heading { margin-bottom: 12px; }
+}
+@media (max-width: 720px) {
+  .climb-page .sector-switch { flex: none; }
+  .climb-page #entry-topo figure { touch-action: pan-y pinch-zoom; }
 }
 
 .visual-panel { display: contents; }
@@ -111,7 +113,7 @@ body:has(.picker[open]) { overflow: hidden; }
   .sector-topo .climb-photos { margin: 0; }
   .sector-topo:has(.topo-actions) { --actions-height: 42px; }
   .sector-topo .topo-fit-frame {
-    width: min(100%, calc((100dvh - 154px - var(--actions-height, 0px)) * var(--topo-aspect, 1)));
+    width: min(100%, calc((100dvh - 154px - var(--picker-height, 0px) - var(--actions-height, 0px)) * var(--topo-aspect, 1)));
     min-width: min(220px, 100%); margin-inline: auto;
   }
   .sector-page .sidebar { padding-top: 15px; }
@@ -125,7 +127,24 @@ body:has(.picker[open]) { overflow: hidden; }
 
 .sector-tools, .face-picker, .face-picker button { display: flex; align-items: center; }
 .sector-tools { justify-content: space-between; gap: 12px; margin: 10px 16px; }
-.sector-tools .sector-switch { margin: 0; }
+.sector-tools .sector-switch { margin: 0; flex: none; }
+.climb-page .sector-tools { min-height: 50px; }
+.climb-page .sector-tools .climb-navigation { flex: none; }
+.climb-page .climb-navigation button { min-width: 90px; }
+@media (min-width: 1030px) {
+  .climb-page .sector-tools:has(.sector-switch:first-child) {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+  }
+  .climb-page .sector-tools .sector-switch:first-child { grid-column: 2; }
+  .climb-page .sector-tools .climb-navigation { justify-self: end; }
+}
+@media (min-width: 721px) and (max-width: 1029px) {
+  .climb-page .sector-tools:has(.face-picker) { flex-wrap: wrap; }
+  .climb-page .sector-tools .face-picker { order: 1; flex-basis: 100%; }
+  .climb-page .visual-panel:has(.face-picker) .sector-topo { --picker-height: 70px; }
+  .climb-page .climb-navigation button { min-width: auto; }
+  .climb-page .sector-tools .climb-navigation > * { min-width: 34px; padding-inline: 5px; }
+}
 .face-picker { min-width: 0; gap: 8px; overflow-x: auto; }
 .face-picker button {
   flex: 1 0 auto; justify-content: flex-start; gap: 10px; text-align: left;

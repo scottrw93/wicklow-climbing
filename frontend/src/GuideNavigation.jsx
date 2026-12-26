@@ -129,7 +129,7 @@ export function useSwipe(selector, back, right, navigate) {
     function begin(event) {
       cancel();
       if (!matchMedia(mobile).matches || event.touches.length !== 1 || window.visualViewport?.scale > 1
-        || event.target.closest('dialog, input, select, textarea, .topo-editor, .topo-hit-area, .guide-entry-editor')
+        || event.target.closest('dialog, input, select, textarea, .face-picker, .topo-editor, .topo-hit-area, .guide-entry-editor')
         || document.querySelector('.topo-editor, dialog[open]')) return;
       const touch = event.touches[0];
       if (touch.clientX > 20 && touch.clientX < innerWidth - 20) start = touch;
@@ -193,7 +193,7 @@ export function ClimbNavigation({ crag, sector, climb, openPicker }) {
       <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
         <path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10" />
       </svg>
-      {index + 1} / {routes.length}
+      {sector.climbs.indexOf(climb) + 1} / {sector.climbs.length}
     </button>
     {step(next, 'Next', '→', 'ArrowRight')}
   </nav>;
@@ -212,10 +212,12 @@ export function SectorRoutes({ crag, sector, climb, onOrder }) {
   }, [climb]);
 
   return <nav ref={panel} className="sector-routes" aria-label="Sector climbs">
-    <a className="sector-name" href={linkTo(crag.id, sector.id)}>{sector.name}</a>
-    <OrderList items={sector.climbs} onOrder={onOrder} className="route-list" label="Climb order">{sector.climbs.map(item =>
-      <a key={item.id} href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
-        <span>{item.topoNumber && item.topoNumber + ". "}{item.name}</span><small>{item.grade}</small>
+    <OrderList items={sector.climbs} onOrder={onOrder} className="route-list cards" label="Climb order">{sector.climbs.map(item =>
+      <a key={item.id} className="card sector-climb" href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
+        <span className="route-index">{item.topoNumber ?? '–'}</span>
+        <strong>{item.name}</strong>
+        <small>{item.lengthMetres && item.lengthMetres + ' m'}</small>
+        <span className="grade">{item.grade}</span>
       </a>
     )}</OrderList>
   </nav>;

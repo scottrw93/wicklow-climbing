@@ -169,27 +169,6 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
     : lines;
   const note = photo.topo?.note;
 
-  useLayoutEffect(() => {
-    const preview = frame.current;
-    if (!fitOnScreen || !size || !preview) return;
-
-    function fit() {
-      const top = preview.getBoundingClientRect().top + window.scrollY;
-      const height = Math.max(120, Math.floor(window.innerHeight - top - 12));
-      preview.style.setProperty('--topo-available-height', `${height}px`);
-    }
-
-    const observer = new ResizeObserver(fit);
-    const sidebar = preview.closest('.sidebar');
-    if (sidebar) observer.observe(sidebar);
-    window.addEventListener('resize', fit);
-    fit();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', fit);
-    };
-  }, [fitOnScreen, size, editing]);
-
   function pointAt(event) {
     const bounds = frame.current.getBoundingClientRect();
     const fraction = n => Number(Math.max(0, Math.min(1, n)).toFixed(4));
@@ -268,27 +247,14 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
 }
 
 export default function ClimbPhotos({ entryKey, title, photos, onRoute, onPreview, previewRoute, onSave, id, newlySavedPhoto, routeNumber, sharedLines, fitOnScreen = false }) {
-  const [choice, setChoice] = useState(null);
-  const selectedSrc = choice && choice.first === photos?.[0] ? choice.src : null;
-  const setSelectedSrc = src => setChoice({ first: photos[0], src });
-  useLayoutEffect(() => {
-    if (newlySavedPhoto) setSelectedSrc(newlySavedPhoto);
-  }, [newlySavedPhoto]);
   if (!photos?.length) return null;
-  const selected = photos.find(photo => photo.src === selectedSrc) ?? photos[0];
   return (
     <section className="climb-photos" id={id} aria-label={title}>
       <div className="photo-section-heading">
         <h2>{title}</h2>
-        {fitOnScreen && photos.length > 1 && <label className="topo-image-selection">
-          Topo image
-          <select value={selected.src} onChange={event => setSelectedSrc(event.target.value)}>
-            {photos.map(photo => <option key={photo.src} value={photo.src}>{photo.caption?.split(', ').at(-1) || photo.alt}</option>)}
-          </select>
-        </label>}
       </div>
       {newlySavedPhoto && <p role="status">{savedMessage}</p>}
-      {(fitOnScreen ? [selected] : photos).map(photo => <ClimbPhoto key={photo.src} entryKey={entryKey} photo={photo}
+      {photos.map(photo => <ClimbPhoto key={photo.src} entryKey={entryKey} photo={photo}
         onRoute={onRoute} onPreview={onPreview} previewRoute={previewRoute} onSave={onSave} fitOnScreen={fitOnScreen} routeNumber={routeNumber} relatedLines={sharedLines?.get(photo.src)} />)}
     </section>
   );

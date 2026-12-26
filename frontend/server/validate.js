@@ -96,7 +96,8 @@ function entries(list, kind, parent) {
     }
     if (kind === 'climbs') {
       check(validGrade(item.type, item.grade) && item.gradeSystem === gradeSystems[item.type]);
-      for (const key of ['grade','gradeSystem','feature']) text(item[key]);
+      // Older JSON exports can still contain the retired field.
+      if ('feature' in item) text(item.feature);
       if ('rockId' in item) check(parent.rocks?.some(r => r.id === item.rockId));
       if ('lengthMetres' in item) check(Number.isFinite(item.lengthMetres) && item.lengthMetres > 0);
       if ('topoNumber' in item) check(Number.isSafeInteger(item.topoNumber) && item.topoNumber > 0);

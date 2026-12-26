@@ -18,7 +18,7 @@ Open <http://localhost:8080>. Stop with Ctrl+C or set `PORT=8081` to change the 
 
 Entries are nested as **region → crag → sector → climb**. A crag represents a broad climbing area, a sector groups nearby climbs, and each climb describes a distinct path up a boulder or cliff face. IDs form shareable links such as `/#lough-dan/main-buttress-west/hat-trick`.
 
-Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
+Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
 Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Click a name, grade or any field with a pencil to edit it in place. Select **Add detail** for extra notes and links. Photo captions and alt text are editable under **Photo details**. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
 

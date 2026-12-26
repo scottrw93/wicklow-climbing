@@ -66,7 +66,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, onHideMap, onCrag, onSector, onClimb, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag, onSector, onClimb, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -249,9 +249,8 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onHideM
   }
 
   return (
-    <section className={onHideMap ? 'map map-can-hide' : 'map'} aria-label="Climbing overview map">
+    <section className="map" aria-label="Climbing overview map">
       <div className="map-viewport" ref={element} />
-      {onHideMap && <button type="button" className="map-fit map-hide" onClick={onHideMap}>Hide map</button>}
       {(status !== 'unsupported' || onSaveLocation) && <div className="map-toolbar">
         {status !== 'unsupported' && <>
           <div className="map-layers" role="group" aria-label="Basemap">

@@ -42,7 +42,6 @@ export default function EditableDetails({ title, entry, kind, crag, save, saveLo
       <QuickText {...field} label="Length" field="lengthMetres" type="number" suffix=" m" />
       <QuickText {...field} label="Topo number" field="topoNumber" type="number" required />
       <GradeEditor {...field} changeType />
-      <QuickText {...field} label="Rock or feature" field="feature" type="text" required />
     </div>}
     <OrderList items={notes} onOrder={saveNotes} label="Additional details">
       {notes.map((item, index) => <Note key={item.label + index} item={item}

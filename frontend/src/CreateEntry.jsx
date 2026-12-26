@@ -39,7 +39,7 @@ function CreateEntry({ kind, parent, create, cancel, notice, currentFace, area }
     try {
       if (fields.technical) fields.grade += ' ' + fields.technical;
       const siblings = parent[kind + 's'];
-      const item = newEntry(kind, { ...fields, feature: parent.name, photo: photos.find(photo => photo.src === fields.image) }, siblings);
+      const item = newEntry(kind, { ...fields, photo: photos.find(photo => photo.src === fields.image) }, siblings);
       if (fields.coordinates?.trim()) {
         const parts = fields.coordinates.trim().split(/[,\s]+/).map(Number);
         const [latitude, longitude] = parts;
