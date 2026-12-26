@@ -5036,7 +5036,32 @@
                 {
                   "src": "/photos/the-scalp/the-generation-game.jpg",
                   "alt": "Granite face at The Generation Game, The Scalp",
-                  "isTopo": true
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7947,
+                        0.7744
+                      ],
+                      [
+                        0.8158,
+                        0.4872
+                      ],
+                      [
+                        0.6173,
+                        0.5353
+                      ],
+                      [
+                        0.4564,
+                        0.4812
+                      ],
+                      [
+                        0.4053,
+                        0.3218
+                      ]
+                    ]
+                  }
                 }
               ]
             },
@@ -5052,7 +5077,20 @@
                 {
                   "src": "/photos/the-scalp/the-generation-game.jpg",
                   "alt": "Granite face at The Generation Game, The Scalp",
-                  "isTopo": true
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.7962,
+                        0.809
+                      ],
+                      [
+                        0.8504,
+                        0.2075
+                      ]
+                    ]
+                  }
                 }
               ]
             },
@@ -5068,7 +5106,36 @@
                 {
                   "src": "/photos/the-scalp/the-generation-game.jpg",
                   "alt": "Granite face at The Generation Game, The Scalp",
-                  "isTopo": true
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4383,
+                        0.9098
+                      ],
+                      [
+                        0.4188,
+                        0.6376
+                      ],
+                      [
+                        0.5692,
+                        0.5684
+                      ],
+                      [
+                        0.6429,
+                        0.5038
+                      ],
+                      [
+                        0.8068,
+                        0.4722
+                      ],
+                      [
+                        0.8353,
+                        0.215
+                      ]
+                    ]
+                  }
                 }
               ]
             },
@@ -5089,7 +5156,32 @@
                 {
                   "src": "/photos/the-scalp/the-generation-game.jpg",
                   "alt": "Granite face at The Generation Game, The Scalp",
-                  "isTopo": true
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4383,
+                        0.9429
+                      ],
+                      [
+                        0.4233,
+                        0.6647
+                      ],
+                      [
+                        0.6068,
+                        0.5308
+                      ],
+                      [
+                        0.4669,
+                        0.4722
+                      ],
+                      [
+                        0.4519,
+                        0.2977
+                      ]
+                    ]
+                  }
                 }
               ],
               "lengthMetres": 7
