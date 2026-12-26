@@ -2482,99 +2482,6 @@
           ]
         },
         {
-          "id": "gillyweed",
-          "name": "Gillyweed",
-          "latitude": 53.218803,
-          "longitude": -6.179479,
-          "locationPrecision": "approximate",
-          "photos": [
-            {
-              "src": "/photos/the-scalp/gillyweed-249382.jpg",
-              "alt": "Gillyweed · View 1"
-            }
-          ],
-          "climbs": [
-            {
-              "id": "long-bottom",
-              "name": "Long bottom",
-              "type": "Boulder",
-              "grade": "6A",
-              "gradeSystem": "Font",
-              "start": "Stand with a hand on the lip and the other on the low left sidepull.",
-              "line": "Climb up and finish left.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
-                  "alt": "Gillyweed · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.048,
-                        0.592
-                      ],
-                      [
-                        0.3,
-                        0.481
-                      ],
-                      [
-                        0.352,
-                        0.37
-                      ],
-                      [
-                        0.315,
-                        0.309
-                      ],
-                      [
-                        0.308,
-                        0.249
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 1
-            },
-            {
-              "id": "gillyweed",
-              "name": "Gillyweed",
-              "type": "Boulder",
-              "grade": "6B",
-              "gradeSystem": "Font",
-              "start": "Sit at the low crimps.",
-              "line": "Use the arête to finish on the right.",
-              "photos": [
-                {
-                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
-                  "alt": "Gillyweed · View 1",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.744,
-                        0.6
-                      ],
-                      [
-                        0.836,
-                        0.43
-                      ],
-                      [
-                        0.817,
-                        0.325
-                      ],
-                      [
-                        0.808,
-                        0.289
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "topoNumber": 2
-            }
-          ]
-        },
-        {
           "id": "gullys",
           "name": "Gullys",
           "latitude": 53.218446,
@@ -5871,6 +5778,10 @@
             {
               "src": "/photos/the-scalp/short-people-64874.jpg",
               "alt": "Short People · View 1"
+            },
+            {
+              "src": "/photos/the-scalp/gillyweed-249382.jpg",
+              "alt": "Gillyweed · View 1"
             }
           ],
           "climbs": [
@@ -6210,6 +6121,86 @@
               ],
               "topoNumber": 9,
               "rockId": "short-people"
+            },
+            {
+              "id": "long-bottom",
+              "name": "Long bottom",
+              "type": "Boulder",
+              "grade": "6A",
+              "gradeSystem": "Font",
+              "start": "Stand with a hand on the lip and the other on the low left sidepull.",
+              "line": "Climb up and finish left.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
+                  "alt": "Gillyweed · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.048,
+                        0.592
+                      ],
+                      [
+                        0.3,
+                        0.481
+                      ],
+                      [
+                        0.352,
+                        0.37
+                      ],
+                      [
+                        0.315,
+                        0.309
+                      ],
+                      [
+                        0.308,
+                        0.249
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 10,
+              "rockId": "gillyweed"
+            },
+            {
+              "id": "gillyweed",
+              "name": "Gillyweed",
+              "type": "Boulder",
+              "grade": "6B",
+              "gradeSystem": "Font",
+              "start": "Sit at the low crimps.",
+              "line": "Use the arête to finish on the right.",
+              "photos": [
+                {
+                  "src": "/photos/the-scalp/gillyweed-249382.jpg",
+                  "alt": "Gillyweed · View 1",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.744,
+                        0.6
+                      ],
+                      [
+                        0.836,
+                        0.43
+                      ],
+                      [
+                        0.817,
+                        0.325
+                      ],
+                      [
+                        0.808,
+                        0.289
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "topoNumber": 11,
+              "rockId": "gillyweed"
             }
           ],
           "rocks": [
@@ -6225,6 +6216,13 @@
               "name": "Short People",
               "latitude": 53.218648,
               "longitude": -6.179913,
+              "locationPrecision": "approximate"
+            },
+            {
+              "id": "gillyweed",
+              "name": "Gillyweed",
+              "latitude": 53.218803,
+              "longitude": -6.179479,
               "locationPrecision": "approximate"
             }
           ]
