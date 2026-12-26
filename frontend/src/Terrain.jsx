@@ -66,7 +66,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag, onSector, onClimb, onBoulder, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag, onSector, onClimb, onBoulder, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, pinRock, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -75,7 +75,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
   const [basemap, setBasemap] = useState('map');
   const [status, setStatus] = useState('loading');
   const [mapDetail, setMapDetail] = useState('crag');
-  const entry = climb ?? sector ?? crag;
+  const entry = pinRock ?? climb ?? sector ?? crag;
   const sectorScope = crag ? `${crag.id}/${sector?.id ?? ''}` : `region:${allCrags.length}`;
   const fitScope = !sector && crag?.parking
     ? `${sectorScope}/parking/${coordinates(crag.parking)}` : sectorScope;
@@ -85,7 +85,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
   const drawingPath = openEditor === 'approach';
   const outlines = useMemo(() => outlineFeatures(groups, editingArea, drawingPath ? null : path),
     [groups, editingArea, drawingPath, path]);
-  const locationLabel = climb ? 'climb' : sector ? 'sector' : 'crag';
+  const locationLabel = pinRock ? 'boulder' : climb ? 'climb' : sector ? 'sector' : 'crag';
 
   useEffect(() => {
     let instance;
@@ -243,7 +243,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
   const pin = openEditor === 'parking' ? crag?.parking : openEditor === 'location' ? entry : null;
   useEffect(() => {
     if (!map.current || !hasCoordinates(pin)) return;
-    const zoom = climb ? climbZoom + 1 : sector ? sectorZoom + 2 : 14;
+    const zoom = pinRock || climb ? climbZoom + 1 : sector ? sectorZoom + 2 : 14;
     map.current.jumpTo({ center: coordinates(pin), zoom: Math.max(map.current.getZoom(), zoom) });
   }, [openEditor, pin?.latitude, pin?.longitude, locationLabel]);
 
@@ -284,7 +284,7 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onCrag,
           approach crag={crag} sector={sector} onSave={onSaveApproach} close={() => setEditor(null)} ready={status === 'ready'} />}
         {openEditor === 'outline' && onSaveOutline && <MapShapeEditor key={editorScope} map={map.current}
           crag={crag} sector={sector} onSave={onSaveOutline} ready={status === 'ready'} />}
-        {openEditor === 'location' && onSaveLocation && <MapLocationEditor key={editorScope}
+        {openEditor === 'location' && onSaveLocation && <MapLocationEditor key={pinRock ? editorScope + '/rock/' + pinRock.id : editorScope}
           map={map.current} entry={entry} onSave={onSaveLocation} />}
       </div>}
       {status !== 'ready' && !openEditor && <p className="map-status" role="status">{

@@ -300,8 +300,20 @@ function App() {
     else updateEntry(entry => ({ ...entry, outline: editOutline(shape.points) }), entryIds);
   }
 
+  function placeBoulder(rock) {
+    setSectorView('map');
+    setMapTool({ path: selectionPath, mode: 'location', rockId: rock.id });
+  }
+  const pinRock = mapTool?.path === selectionPath && mapTool.rockId
+    ? sector?.rocks?.find(rock => rock.id === mapTool.rockId) : null;
+
   function saveLocation(coordinates) {
-    updateEntry(({ latitude, longitude, locationPrecision, ...entry }) => ({ ...entry, ...coordinates }), entryIds);
+    const withPin = ({ latitude, longitude, locationPrecision, ...entry }) => ({ ...entry, ...coordinates });
+    if (pinRock) {
+      saveEntry({ rocks: sector.rocks.map(rock => rock === pinRock ? withPin(rock) : rock) });
+    } else {
+      updateEntry(withPin, entryIds);
+    }
   }
 
   function saveParking(coordinates) {
@@ -539,7 +551,7 @@ function App() {
               {canEdit && !transferClimb && !grouped && (hasFilters || (sector?.climbs ?? crag?.sectors ?? crags).length > 1) &&
                 <small className="order-hint">{hasFilters ? 'Clear filters to reorder the full list.' : 'Drag the handles to reorder or focus one and use ↑ ↓.'}</small>}
               {grouped && (!hasFilters || visibleCount) ? (
-                <BoulderList sector={sector} items={results.map(row => row.item)} face={face} choose={showBoulder}
+                <BoulderList sector={sector} items={results.map(row => row.item)} face={face} choose={showBoulder} place={placeBoulder}
                   edit={canEdit && !hasFilters && openBoulder} transfer={transferClimb}
                   add={rock => { setNewClimbRock(rock); setTool('climb'); }}
                   remove={item => remove(crag, sector, item)}
@@ -603,7 +615,8 @@ function App() {
               onCrag={area => navigate(linkTo(area.id))}
               onSector={(group, area) => navigate(linkTo(area.id, group.id))}
               onClimb={(item, group, area) => navigate(linkTo(area.id, group.id, item.id))}
-              openEditor={canEdit && mapTool?.path === selectionPath ? mapTool.mode : null}
+              pinRock={canEdit ? pinRock : null}
+              openEditor={canEdit && mapTool?.path === selectionPath && (!mapTool.rockId || pinRock) ? mapTool.mode : null}
               setEditor={mode => setMapTool(mode ? { path: selectionPath, mode } : null)}
               onSaveParking={canEdit && crag && !sector ? saveParking : undefined}
               pathFocus={pathFocus}
@@ -617,7 +630,7 @@ function App() {
       </main>
       {canEdit && tool === 'draw' && climb && <TopoEditor sector={sector}
         crag={crag} climb={climb} close={() => setTool(null)} save={saveNewTopo} />}
-      {canEdit && tool === 'boulder' && sector && <BoulderEditor crag={crag} sector={sector} {...boulderForm}
+      {canEdit && tool === 'boulder' && sector && <BoulderEditor crag={crag} sector={sector} place={placeBoulder} {...boulderForm}
         saveSectors={sectors => saveOrder('sectors', sectors)}
         close={() => setTool(null)} save={saveEntry} />}
       {canEdit && tool && !['draw','boulder'].includes(tool) && <CreateDialog rock={newClimbRock} initialKind={tool} currentFace={showTopo ? face : null} guide={guide}

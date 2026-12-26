@@ -5,15 +5,19 @@ import { hasCoordinates } from './climbMarkers.js';
 import GuideImage from './GuideImage.jsx';
 import OrderList from './OrderList.jsx';
 
-export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, saveSectors }) {
+export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, saveSectors, place }) {
   const sources = rock || initialClimb ? [] : crag.sectors.filter(item => canGroup(item, sector));
   const [sourceId, setSourceId] = useState('');
   const source = sources.find(item => item.id === sourceId);
   const [error, setError] = useState('');
-  function update(fields) {
+  function update(fields, pickLocation = false) {
     try {
       if (source) saveSectors(groupSector(crag, sector, source, fields.name));
-      else save(editBoulder(sector, rock, fields));
+      else {
+        const changes = editBoulder(sector, rock, fields);
+        save(changes);
+        if (pickLocation) place(rock ?? changes.rocks.at(-1));
+      }
       close();
     } catch (e) { setError(e.message); }
   }
@@ -21,7 +25,7 @@ export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, s
     <form className="guide-entry-editor" onSubmit={event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      update({ name: data.get('name'), coordinates: data.get('coordinates'), ids: data.getAll('climbs') });
+      update({ name: data.get('name'), coordinates: data.get('coordinates'), ids: data.getAll('climbs') }, event.nativeEvent.submitter?.value === 'place');
     }}>
       <fieldset className="entry-fields">
         {sources.length > 0 && <label>Source
@@ -51,6 +55,7 @@ export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, s
         </>}
         <div className="entry-edit-controls">
           <button type="submit">{source ? 'Move into sector' : 'Save boulder'}</button>
+          {!source && <button type="submit" value="place">Save &amp; place on map</button>}
           <button type="button" onClick={close}>Cancel</button>
           {rock && <button type="button" onClick={() => {
             if (confirm('Remove this grouping and keep all climbs in the sector?')) update(null);
@@ -62,7 +67,7 @@ export function BoulderEditor({ crag, sector, rock, initialClimb, close, save, s
   </EditorDialog>;
 }
 
-export function BoulderList({ sector, items, face, choose, edit, add, remove, reorder, transfer, children }) {
+export function BoulderList({ sector, items, face, choose, edit, place, add, remove, reorder, transfer, children }) {
   return [...sector.rocks, null].map(rock => {
     const routes = items.filter(item => rock ? item.rockId === rock.id : !item.rockId);
     if (!routes.length && (!rock || !edit)) return null;
@@ -76,6 +81,12 @@ export function BoulderList({ sector, items, face, choose, edit, add, remove, re
           {title}
         </button>
         {edit && rock && <>
+          <button type="button" aria-label={'Place ' + title + ' on map'} title={hasCoordinates(rock) ? 'Move pin on map' : 'Place on map'} onClick={() => place(rock)}>
+            <svg width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" fill={hasCoordinates(rock) ? 'currentColor' : 'none'} />
+            </svg>
+          </button>
           <button aria-label={'Edit boulder ' + title} onClick={() => edit(rock)}><Pencil /></button>
           <button aria-label={'Add climb to ' + title} onClick={() => add(rock)}>+ Climb</button>
         </>}
