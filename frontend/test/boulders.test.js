@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { orderedTopoPhotos, boulderLabels, boulderPhotos, editBoulder, groupSector, moveToBoulder } from '../src/boulders.js';
+import { orderedTopoPhotos, boulderLabels, boulderPhotos, editBoulder, canGroup, groupSector, moveToBoulder } from '../src/boulders.js';
 import { editDetails, reviewDraft } from '../src/guideDraft.js';
 import { validateGuide } from '../server/validate.js';
 import { sharedTopoLines } from '../src/topoGeometry.js';
@@ -31,7 +31,7 @@ test('ungrouping preserves all problems and lines', () => {
 });
 
 test('moving an existing sector preserves its routes and photos through draft review', () => {
-  const source = area.sectors.find(s => s.id === 'ahabs');
+  const source = area.sectors.find(s => canGroup(s, target) && s.photos?.length);
   const sectors = groupSector(area, target, source, source.name);
   const group = sectors.find(s => s.id === target.id);
   assert.equal(sectors.length, area.sectors.length - 1);
