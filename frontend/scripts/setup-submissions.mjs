@@ -8,24 +8,32 @@ function local(name) {
   return readFileSync(join(homedir(), name), 'utf8').trim();
 }
 async function cloudflare(token, path, method = 'GET', body) {
-  const auth = token.startsWith('cfk_') ? {
-    'X-Auth-Key': token,
-    'X-Auth-Email': process.env.CLOUDFLARE_EMAIL || execFileSync('git', ['config', 'user.email'], { encoding: 'utf8' }).trim(),
-  } : { Authorization: 'Bearer ' + token };
+  const auth = token.startsWith('cfk_')
+    ? {
+        'X-Auth-Key': token,
+        'X-Auth-Email':
+          process.env.CLOUDFLARE_EMAIL ||
+          execFileSync('git', ['config', 'user.email'], { encoding: 'utf8' }).trim(),
+      }
+    : { Authorization: 'Bearer ' + token };
   const response = await fetch('https://api.cloudflare.com/client/v4/' + path, {
-    method, redirect: 'error',
+    method,
+    redirect: 'error',
     headers: { ...auth, 'Content-Type': 'application/json' },
     body: body && JSON.stringify(body),
   });
   const result = await response.json();
   if (!response.ok || !result.success)
-    throw new Error('Cloudflare ' + method + ' ' + path.split('/').at(-1) + ' failed, HTTP ' + response.status);
+    throw new Error(
+      'Cloudflare ' + method + ' ' + path.split('/').at(-1) + ' failed, HTTP ' + response.status,
+    );
   return result.result;
 }
 
 const pagesToken = process.env.PAGES_TOKEN || local('.cloudeflare');
 const widgetToken = process.env.TURNSTILE_TOKEN || local('.cloudflare-dns');
-const account = process.env.CLOUDFLARE_ACCOUNT_ID ||
+const account =
+  process.env.CLOUDFLARE_ACCOUNT_ID ||
   (await cloudflare(pagesToken, 'zones?name=dreap.rocks'))[0]?.account.id;
 if (!account) throw new Error('Set CLOUDFLARE_ACCOUNT_ID.');
 const project = 'accounts/' + account + '/pages/projects/wicklow-climbing';
@@ -42,11 +50,12 @@ if (app) {
   console.log('Verified GitHub App installation.');
 }
 if (!process.argv.includes('--apply')) process.exit(0);
-const existing = list.find(w => w.name === name);
+const existing = list.find((w) => w.name === name);
 const domains = ['wicklow.dreap.rocks', 'wicklow-climbing.pages.dev'];
-const widget = existing ? await cloudflare(widgetToken, widgets + '/' + existing.sitekey) :
-  await cloudflare(widgetToken, widgets, 'POST', { name, domains, mode: 'managed' });
-if (!widget.secret || !widget.sitekey || !domains.every(d => widget.domains.includes(d)))
+const widget = existing
+  ? await cloudflare(widgetToken, widgets + '/' + existing.sitekey)
+  : await cloudflare(widgetToken, widgets, 'POST', { name, domains, mode: 'managed' });
+if (!widget.secret || !widget.sitekey || !domains.every((d) => widget.domains.includes(d)))
   throw new Error('Verify the Turnstile widget domains and secret.');
 console.log('Managed widget ready for both production domains.');
 if (widgetOnly) process.exit(0);
@@ -56,7 +65,9 @@ const env_vars = {
   TURNSTILE_SITE_KEY: { type: 'plain_text', value: widget.sitekey },
   TURNSTILE_SECRET: { type: 'secret_text', value: widget.secret },
 };
-const updated = await cloudflare(pagesToken, project, 'PATCH', { deployment_configs: { production: { env_vars } } });
+const updated = await cloudflare(pagesToken, project, 'PATCH', {
+  deployment_configs: { production: { env_vars } },
+});
 for (const [key, config] of Object.entries(env_vars)) {
   if (updated.deployment_configs.production.env_vars[key]?.type !== config.type)
     throw new Error('Check production binding ' + key);

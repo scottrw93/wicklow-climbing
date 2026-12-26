@@ -2,7 +2,7 @@
 
 A static React climbing guide for County Wicklow. Browse crags and sectors on an interactive map, search by name or grade, filter by discipline, and open a climb to see its defined start and line. Each crag, sector and climb has a shareable URL.
 
-The catalogue covers Luggala and Lough Dan. Guide pins are approximate unless a source pin is provided.
+The catalogue covers Luggala, Lough Dan and The Scalp. Guide pins are approximate unless a source pin is provided.
 
 ## Run locally
 
@@ -13,6 +13,38 @@ Use Node.js 24 and npm. The start script installs dependencies as needed and run
 ```
 
 Open <http://localhost:8080>. Stop with Ctrl+C or set `PORT=8081` to change the port.
+
+## React code structure
+
+Inside `frontend/src`, `main.tsx` mounts React and loads the global styles. `App.tsx` coordinates the current page and connects the following features.
+
+| Folder | Responsibility |
+| --- | --- |
+| `guide/` | Shared types, guide loading, search, entry headings and lists |
+| `navigation/` | URL selection, old links, page history, keyboard and swipe controls |
+| `climbing/` | Climb details, boulder groups and moving climbs between them |
+| `topos/` | Photo selection, drawing, line geometry and previews |
+| `maps/` | MapLibre, markers, pins and outlines |
+| `photos/` | Gallery, uploads and draft image previews |
+| `editing/` | Forms, draft storage, undo, imports and submissions |
+
+The TypeScript migration is incremental. New typed modules use strict checking and existing JavaScript modules can be imported directly. Keep guide types in `guide/types.ts` aligned with runtime checks in `frontend/server/validate.js`. For an edit, `editing/guideActions.ts` updates the relevant branch of the guide and `editing/useDraft.ts` saves one undo step.
+
+## Check changes
+
+Run from `frontend` with Node.js 24.
+
+```sh
+npm ci
+npm run check
+npm run build:pages
+npx playwright install chromium webkit
+npm run test:e2e
+```
+
+`npm run check` checks TypeScript, ESLint, Prettier and unit tests. Use `npm run format` to apply formatting. The guide JSON and photos are excluded. The browser suite starts a temporary preview of the Pages build on port 4178. Rebuild after changing source files.
+
+GitHub Actions runs the checks and browser tests on pull requests and before deployments. Pull request runs skip the Cloudflare deployment step.
 
 ## Edit the guide
 
@@ -77,7 +109,7 @@ Swiping right from a sector’s first climb returns to that sector.
 
 The map uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) with [OpenFreeMap](https://openfreemap.org/quick_start/) for the vector basemap and [OpenTopoMap](https://opentopomap.org/about) for the contour layer. Pan and zoom to explore, use **Fit Wicklow**, **Fit crag** or **Fit sector** to return to the guide area, and use the location control to show your position where supported. The guide list remains available when the map or its tiles cannot load.
 
-The basemaps require internet access. Set `VITE_MAP_STYLE_URL` before building to use a different MapLibre style. The contour tile URL and attribution are defined in `frontend/src/Terrain.jsx`.
+The basemaps require internet access. Set `VITE_MAP_STYLE_URL` before building to use a different MapLibre style. The contour tile URL and attribution are defined in `frontend/src/maps/Terrain.jsx`.
 
 Map detail changes as you zoom anywhere in Wicklow. Crag pins appear below zoom 13, sector pins from zoom 13 to below 17, and numbered climb pins from zoom 17. Select a pin to open its entry in the guide.
 
@@ -156,6 +188,6 @@ The map was inspired by [Boolder](https://www.boolder.com/en/about). The [Wicklo
 
 The [MIT License](LICENSE) covers the original Wicklow Climbing software, build scripts and software documentation.
 
-The license excludes the climbing catalogue, route descriptions, coordinates, topo lines, photographs, artwork and guide PDFs. This includes the content in `frontend/public/wicklow.json`, `frontend/public/photos/`, `images/` and `frontend/pwa/icon.png`, along with copies bundled into the web app. The project grants no permission to reuse these materials.
+The license excludes the climbing catalogue, route descriptions, coordinates, topo lines, photographs, artwork and guide PDFs. This includes the content in `frontend/public/wicklow.json`, `frontend/public/photos/` and `frontend/pwa/icon.png`, along with copies bundled into the web app. The project grants no permission to reuse these materials.
 
 Third-party software, maps and tiles remain subject to their own licenses and attribution requirements.

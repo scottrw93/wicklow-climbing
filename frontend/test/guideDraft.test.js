@@ -1,8 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { numberClimbs, positionClimb, moveItem, attachRouteTopo, attachTopo, editDetails, editOutline, newEntry, reviewDraft } from '../src/guideDraft.js';
+import {
+  numberClimbs,
+  positionClimb,
+  moveItem,
+  attachRouteTopo,
+  attachTopo,
+  editDetails,
+  editOutline,
+  newEntry,
+  reviewDraft,
+} from '../src/editing/guideDraft.js';
 
-const base = { crags: [{ id: 'a', name: 'A', sectors: [{ id: 'west', name: 'West', description: 'Old' }] }, { id: 'b', name: 'B' }] };
+const base = {
+  crags: [
+    { id: 'a', name: 'A', sectors: [{ id: 'west', name: 'West', description: 'Old' }] },
+    { id: 'b', name: 'B' },
+  ],
+};
 const guide = structuredClone(base);
 guide.crags[0].sectors[0].description = 'New';
 
@@ -27,26 +42,59 @@ test('same-field edits and deleted entries conflict', () => {
 });
 
 test('photo edits preserve drawn lines and reject invalid links', () => {
-  const photo = { src: '/photos/west.jpg', alt: 'Wall', topo: { points: [[0, 1], [1, 0]] } };
+  const photo = {
+    src: '/photos/west.jpg',
+    alt: 'Wall',
+    topo: {
+      points: [
+        [0, 1],
+        [1, 0],
+      ],
+    },
+  };
   const entry = { photos: [photo], lengthMetres: 15 };
-  const updated = editDetails(entry, { lengthMetres: null, photos: [{ src: photo.src, alt: 'West', caption: '' }] });
+  const updated = editDetails(entry, {
+    lengthMetres: null,
+    photos: [{ src: photo.src, alt: 'West', caption: '' }],
+  });
   assert.deepEqual(updated, { photos: [{ ...photo, alt: 'West' }] });
-  assert.throws(() => editDetails(entry, { details: [{ label: 'Link', text: '', url: 'javascript:void(0)' }] }));
+  assert.throws(() =>
+    editDetails(entry, { details: [{ label: 'Link', text: '', url: 'javascript:void(0)' }] }),
+  );
   assert.throws(() => editDetails(entry, { topoNumber: 1.5 }));
 });
 
 test('outlines close and reject degenerate shapes', () => {
-  const points = [[0, 0], [1, 0], [0, 1]];
+  const points = [
+    [0, 0],
+    [1, 0],
+    [0, 1],
+  ];
   assert.deepEqual(editOutline(points).coordinates, [[...points, points[0]]]);
-  assert.throws(() => editOutline([[1,1],[2,2],[3,3]]));
+  assert.throws(() =>
+    editOutline([
+      [1, 1],
+      [2, 2],
+      [3, 3],
+    ]),
+  );
 });
 
 test('create nested entries and avoid duplicate links', () => {
   const crag = newEntry('crag', { name: 'Á B' }, [{ id: 'a-b', name: 'A-B' }]);
   assert.equal(crag.id, 'a-b-2');
   const sector = newEntry('sector', { name: 'Lower' }, []);
-  const climb = newEntry('climb', { name: 'One', start: 'Left', grade: '5+', type: 'Sport',
-    photo: { src: '/photo', alt: 'Wall', topo: { points: [] } } }, []);
+  const climb = newEntry(
+    'climb',
+    {
+      name: 'One',
+      start: 'Left',
+      grade: '5+',
+      type: 'Sport',
+      photo: { src: '/photo', alt: 'Wall', topo: { points: [] } },
+    },
+    [],
+  );
   assert.equal(climb.gradeSystem, 'French sport');
   assert.ok(!('feature' in climb));
   assert.equal(climb.photos[0].topo, undefined);
@@ -88,11 +136,17 @@ test('a remote boulder removal conflicts with a newly linked climb', () => {
 test('a route line adds one shared face without copying the line to the sector', () => {
   const sector = { climbs: [{ id: 'one' }, { id: 'two' }] };
   const photo = { src: '/photos/face.webp', alt: 'Slab', blob: 'local only' };
-  const points = [[0.35, 0.9], [0.2, 0.1]];
+  const points = [
+    [0.35, 0.9],
+    [0.2, 0.1],
+  ];
   const first = attachRouteTopo(sector, 'one', photo, points);
   const both = attachRouteTopo(first, 'two', first.climbs[0].photos[0], points.toReversed());
   assert.deepEqual(both.photos, [{ src: photo.src, alt: photo.alt }]);
-  assert.deepEqual(both.climbs.map(route => route.photos[0].topo.points), [points, points.toReversed()]);
+  assert.deepEqual(
+    both.climbs.map((route) => route.photos[0].topo.points),
+    [points, points.toReversed()],
+  );
   assert.equal(first.climbs[0].photos[0].blob, undefined);
   assert.equal(sector.photos, undefined);
   assert.throws(() => attachRouteTopo(sector, 'unknown', photo, points));
@@ -100,7 +154,10 @@ test('a route line adds one shared face without copying the line to the sector',
 
 test('topo edits keep existing photo metadata and remove only the chosen line', () => {
   const photo = { src: '/photos/face.webp', alt: 'Crack', caption: 'East' };
-  const updated = attachTopo({ photos: [photo] }, photo, [[0, 1], [1, 0]]);
+  const updated = attachTopo({ photos: [photo] }, photo, [
+    [0, 1],
+    [1, 0],
+  ]);
   assert.equal(updated.photos.length, 1);
   assert.equal(updated.photos[0].caption, 'East');
   assert.deepEqual(attachTopo(updated, photo, null).photos, [photo]);
@@ -108,23 +165,44 @@ test('topo edits keep existing photo metadata and remove only the chosen line', 
 });
 
 test('moving routes preserves IDs and renumbers the sector, even across a remote rename', () => {
-  const routes = [{ id: 'a', name: 'A', topoNumber: 1 }, { id: 'b', name: 'B', topoNumber: 2 }, { id: 'c', name: 'C', topoNumber: 3 }];
+  const routes = [
+    { id: 'a', name: 'A', topoNumber: 1 },
+    { id: 'b', name: 'B', topoNumber: 2 },
+    { id: 'c', name: 'C', topoNumber: 3 },
+  ];
   const moved = numberClimbs(moveItem(routes, 0, 2));
-  assert.deepEqual(moved.map(item => item.topoNumber), [1,2,3]);
-  assert.deepEqual(routes.map(item => item.id), ['a','b','c']);
+  assert.deepEqual(
+    moved.map((item) => item.topoNumber),
+    [1, 2, 3],
+  );
+  assert.deepEqual(
+    routes.map((item) => item.id),
+    ['a', 'b', 'c'],
+  );
   assert.deepEqual(positionClimb(moved, moved[2], 1), routes);
-  assert.deepEqual(numberClimbs(routes.slice(1)).map(x => x.topoNumber), [1,2]);
-  assert.deepEqual(positionClimb(routes, { id: 'new' }, 2).map(x => x.id), ['a','new','b','c']);
+  assert.deepEqual(
+    numberClimbs(routes.slice(1)).map((x) => x.topoNumber),
+    [1, 2],
+  );
+  assert.deepEqual(
+    positionClimb(routes, { id: 'new' }, 2).map((x) => x.id),
+    ['a', 'new', 'b', 'c'],
+  );
   assert.throws(() => positionClimb(routes, routes[0], 4));
-  const wrap = climbs => ({ crags: [{ id: 'x', sectors: [{ id: 'y', climbs }] }] });
-  const result = reviewDraft({ base: wrap(routes), guide: wrap(moved) },
-    wrap(routes.map(item => item.id === 'a' ? { ...item, name: 'Updated' } : item)));
+  const wrap = (climbs) => ({ crags: [{ id: 'x', sectors: [{ id: 'y', climbs }] }] });
+  const result = reviewDraft(
+    { base: wrap(routes), guide: wrap(moved) },
+    wrap(routes.map((item) => (item.id === 'a' ? { ...item, name: 'Updated' } : item))),
+  );
   assert.deepEqual(result.conflicts, []);
   assert.equal(result.merged.crags[0].sectors[0].climbs[2].name, 'Updated');
 });
 
 test('editing one note preserves neighbours without optional URLs', () => {
-  const details = [{ label: 'Access', text: 'Gate' }, { label: 'Parking', text: 'Trail' }];
+  const details = [
+    { label: 'Access', text: 'Gate' },
+    { label: 'Parking', text: 'Trail' },
+  ];
   const edited = editDetails({ details }, { details: [{ ...details[0], text: 'Stile' }, details[1]] });
   assert.deepEqual(edited.details[1], details[1]);
   assert.equal(edited.details[0].text, 'Stile');

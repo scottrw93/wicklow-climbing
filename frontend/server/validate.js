@@ -1,5 +1,5 @@
-import { validMinutes, validPath } from '../src/approach.js';
-import { gradeSystems, validGrade } from '../src/grades.js';
+import { validMinutes, validPath } from '../src/guide/approach.js';
+import { gradeSystems, validGrade } from '../src/guide/grades.js';
 
 function check(ok) {
   if (!ok) throw new Error('Invalid guide data');
@@ -10,11 +10,20 @@ function fields(obj, allowed) {
   for (const key of Object.keys(obj)) check(keys.includes(key));
 }
 function text(value, limit = 100, required = true) {
-  check(typeof value === 'string' && value.length <= limit && (!required || value.trim()) && !value.includes('\0'));
+  check(
+    typeof value === 'string' &&
+      value.length <= limit &&
+      (!required || value.trim()) &&
+      !value.includes('\0'),
+  );
 }
 function coords(item) {
-  check(Number.isFinite(item.latitude) && Math.abs(item.latitude) <= 90 &&
-    Number.isFinite(item.longitude) && Math.abs(item.longitude) <= 180);
+  check(
+    Number.isFinite(item.latitude) &&
+      Math.abs(item.latitude) <= 90 &&
+      Number.isFinite(item.longitude) &&
+      Math.abs(item.longitude) <= 180,
+  );
 }
 function link(value, image = false) {
   text(value, 2048);
@@ -32,24 +41,30 @@ function points(list, geo) {
   for (const pair of list) {
     check(Array.isArray(pair) && pair.length === 2);
     if (geo) coords({ longitude: pair[0], latitude: pair[1] });
-    else check(pair.every(n => Number.isFinite(n) && n >= 0 && n <= 1));
+    else check(pair.every((n) => Number.isFinite(n) && n >= 0 && n <= 1));
   }
   if (geo) check(list[0][0] === list.at(-1)[0] && list[0][1] === list.at(-1)[1]);
 }
 const extra = {
-  crags: 'parking sectors approachMinutes approachPath', sectors: 'rocks climbs approachMinutes approachPath', rocks: '',
+  crags: 'parking sectors approachMinutes approachPath',
+  sectors: 'rocks climbs approachMinutes approachPath',
+  rocks: '',
   climbs: 'type grade gradeSystem feature lengthMetres topoNumber start line rockId',
 };
 function entries(list, kind, parent) {
   check(Array.isArray(list));
   const ids = new Set();
   for (const item of list) {
-    fields(item, 'id name description latitude longitude locationNote locationPrecision outline details photos ' + extra[kind]);
+    fields(
+      item,
+      'id name description latitude longitude locationNote locationPrecision outline details photos ' +
+        extra[kind],
+    );
     text(item.id, 140);
     check(/^[a-z0-9][a-z0-9-]*$/.test(item.id) && !ids.has(item.id));
     ids.add(item.id);
     text(item.name);
-    for (const key of ['description','locationNote','locationPrecision','start','line'])
+    for (const key of ['description', 'locationNote', 'locationPrecision', 'start', 'line'])
       if (key in item) text(item[key], 6000, false);
     if ('latitude' in item || 'longitude' in item) coords(item);
     if ('parking' in item) {
@@ -64,10 +79,14 @@ function entries(list, kind, parent) {
     }
     if ('outline' in item) {
       fields(item.outline, 'type coordinates');
-      check(item.outline.type === 'Polygon' && Array.isArray(item.outline.coordinates) && item.outline.coordinates.length === 1);
+      check(
+        item.outline.type === 'Polygon' &&
+          Array.isArray(item.outline.coordinates) &&
+          item.outline.coordinates.length === 1,
+      );
       points(item.outline.coordinates[0], true);
     }
-    for (const key of ['photos','details']) if (key in item) check(Array.isArray(item[key]));
+    for (const key of ['photos', 'details']) if (key in item) check(Array.isArray(item[key]));
     for (const row of item.details ?? []) {
       fields(row, 'label text url');
       text(row.label);
@@ -98,7 +117,7 @@ function entries(list, kind, parent) {
       check(validGrade(item.type, item.grade) && item.gradeSystem === gradeSystems[item.type]);
       // Older JSON exports can still contain the retired field.
       if ('feature' in item) text(item.feature);
-      if ('rockId' in item) check(parent.rocks?.some(r => r.id === item.rockId));
+      if ('rockId' in item) check(parent.rocks?.some((r) => r.id === item.rockId));
       if ('lengthMetres' in item) check(Number.isFinite(item.lengthMetres) && item.lengthMetres > 0);
       if ('topoNumber' in item) check(Number.isSafeInteger(item.topoNumber) && item.topoNumber > 0);
     }

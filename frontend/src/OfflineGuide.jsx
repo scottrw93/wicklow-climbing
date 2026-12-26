@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 async function startOffline() {
   const workers = navigator.serviceWorker;
@@ -16,9 +16,12 @@ async function startOffline() {
   window.addEventListener('online', refresh);
   let timer;
   try {
-    await Promise.race([workers.ready, new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('Offline setup timed out')), 45000);
-    })]);
+    await Promise.race([
+      workers.ready,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Offline setup timed out')), 45000);
+      }),
+    ]);
   } finally {
     clearTimeout(timer);
   }
@@ -45,12 +48,19 @@ export default function OfflineGuide() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
   useEffect(() => {
-    const offer = event => { event.preventDefault(); setInstall(event); };
+    const offer = (event) => {
+      event.preventDefault();
+      setInstall(event);
+    };
     const update = () => setOnline(navigator.onLine);
     window.addEventListener('beforeinstallprompt', offer);
     window.addEventListener('online', update);
     window.addEventListener('offline', update);
-    startOffline().then(setPacks).catch(() => setError('Offline storage unavailable. Try reopening the guide online in Safari or Chrome.'));
+    startOffline()
+      .then(setPacks)
+      .catch(() =>
+        setError('Offline storage unavailable. Try reopening the guide online in Safari or Chrome.'),
+      );
     return () => {
       window.removeEventListener('beforeinstallprompt', offer);
       window.removeEventListener('online', update);
@@ -66,9 +76,11 @@ export default function OfflineGuide() {
         await caches.delete(pack.key);
       } else {
         const cache = await caches.open(pack.key);
-        await cache.addAll(pack.photos.map(src => new Request(src, { cache: 'reload' })));
+        await cache.addAll(pack.photos.map((src) => new Request(src, { cache: 'reload' })));
       }
-      setPacks(previous => previous.map(item => item === pack ? { ...item, saved: !item.saved } : item));
+      setPacks((previous) =>
+        previous.map((item) => (item === pack ? { ...item, saved: !item.saved } : item)),
+      );
     } catch {
       if (!pack.saved) await caches.delete(pack.key).catch(() => {});
       setError('Couldn’t update the download. Check your connection and free storage, then try again.');
@@ -77,36 +89,84 @@ export default function OfflineGuide() {
     }
   }
 
-  return <>
-    <button className="downloads-open" type="button" onClick={() => dialog.current.showModal()}>
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-      </svg>{online ? 'Downloads' : 'Offline'}
-    </button>
-    <dialog ref={dialog} className="downloads" aria-labelledby="download-title">
-      <div className="downloads-heading">
-        <h2 id="download-title">Offline guide</h2>
-        <button type="button" aria-label="Close downloads" onClick={() => dialog.current.close()}>×</button>
-      </div>
-      {packs ? <>
-        <p>Climb details and coordinates are saved on this device. Download photos and topos before you head out. Maps need an internet connection.</p>
-        {packs.map(pack => <div key={pack.key} className="download-row">
-          <div><strong>{pack.name}</strong>
-            <small aria-live="polite">{pack.saved ? '✓ Saved offline · ' : ''}{(pack.bytes / 1e6).toFixed(1)} MB</small>
-          </div>
-          <button type="button" aria-label={`${pack.saved ? 'Remove' : 'Download'} ${pack.name}`}
-            disabled={Boolean(busy) || (!online && !pack.saved)} onClick={() => toggle(pack)}>
-            {busy === pack.key ? 'Working…' : pack.saved ? 'Remove' : 'Download'}
+  return (
+    <>
+      <button className="downloads-open" type="button" onClick={() => dialog.current.showModal()}>
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+        </svg>
+        {online ? 'Downloads' : 'Offline'}
+      </button>
+      <dialog ref={dialog} className="downloads" aria-labelledby="download-title">
+        <div className="downloads-heading">
+          <h2 id="download-title">Offline guide</h2>
+          <button type="button" aria-label="Close downloads" onClick={() => dialog.current.close()}>
+            ×
           </button>
-        </div>)}
-      </> : !error && <p role="status">Preparing offline guide…</p>}
-      {error && <p role="alert">{error}</p>}
-      {!standalone && <div className="install-guide">
-        {install ? <button type="button" onClick={() => { install.prompt(); setInstall(null); }}>Install Wicklow Climbing</button>
-          : <><strong>Add to Home Screen</strong>
-            <p>On iPhone, open in Safari and tap Share → Add to Home Screen. On Android, choose Install app in Chrome’s menu.</p></>}
-        <small>Open the installed app once online and save your crags there.</small>
-      </div>}
-    </dialog>
-  </>;
+        </div>
+        {packs ? (
+          <>
+            <p>
+              Climb details and coordinates are saved on this device. Download photos and topos before you
+              head out. Maps need an internet connection.
+            </p>
+            {packs.map((pack) => (
+              <div key={pack.key} className="download-row">
+                <div>
+                  <strong>{pack.name}</strong>
+                  <small aria-live="polite">
+                    {pack.saved ? '✓ Saved offline · ' : ''}
+                    {(pack.bytes / 1e6).toFixed(1)} MB
+                  </small>
+                </div>
+                <button
+                  type="button"
+                  aria-label={`${pack.saved ? 'Remove' : 'Download'} ${pack.name}`}
+                  disabled={Boolean(busy) || (!online && !pack.saved)}
+                  onClick={() => toggle(pack)}
+                >
+                  {busy === pack.key ? 'Working…' : pack.saved ? 'Remove' : 'Download'}
+                </button>
+              </div>
+            ))}
+          </>
+        ) : (
+          !error && <p role="status">Preparing offline guide…</p>
+        )}
+        {error && <p role="alert">{error}</p>}
+        {!standalone && (
+          <div className="install-guide">
+            {install ? (
+              <button
+                type="button"
+                onClick={() => {
+                  install.prompt();
+                  setInstall(null);
+                }}
+              >
+                Install Wicklow Climbing
+              </button>
+            ) : (
+              <>
+                <strong>Add to Home Screen</strong>
+                <p>
+                  On iPhone, open in Safari and tap Share → Add to Home Screen. On Android, choose Install app
+                  in Chrome’s menu.
+                </p>
+              </>
+            )}
+            <small>Open the installed app once online and save your crags there.</small>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
 }
