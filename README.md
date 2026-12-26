@@ -103,9 +103,9 @@ On Android, use **Install app** in Chrome. Launch the new icon while connected,
 open **Downloads**, and download the crags you need. Wait for **Saved offline**
 before closing. Home Screen apps can have separate storage from browser tabs.
 
-The public site saves the guide text, coordinates and app files automatically.
+The public site saves guide text, coordinates, app files and a local OpenStreetMap extract automatically.
 Downloads add local photos and topos by crag. Updates refresh saved crags when
-their photos change. External links and the basemap need a connection. Device
+their photos change. External links and Terrain need a connection. Device
 storage can be cleared, so check the downloads before travelling.
 Use the left and right arrow keys or swipe across a sector topo to switch photos. Swipe left for the next photo and right for the previous one.
 Swipe left on a climb for the next climb and right for the previous one.
@@ -114,6 +114,17 @@ Swiping right from a sector’s first climb returns to that sector.
 ## Map
 
 The map uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) with [OpenFreeMap](https://openfreemap.org/quick_start/) for the vector basemap and [OpenTopoMap](https://opentopomap.org/about) for the contour layer. Pan and zoom to explore, use **Fit Wicklow**, **Fit crag** or **Fit sector** to return to the guide area, and use the location control to show your position where supported. The guide list remains available when the map or its tiles cannot load.
+
+**Offline map** appears automatically when the device goes offline. The extract covers Lough Dan, Luggala and The Scalp and the area between them. Open the guide online and wait for the Downloads list to load before heading out. Outside the extract, the offline map has no basemap detail. A mapped path does not establish access rights.
+
+The [local GeoJSON](frontend/src/maps/wicklow.geojson) is derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and distributed under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The build bundles the checked-in extract. To refresh it from Overpass, run these commands from the repository root and review the resulting map before committing.
+
+```sh
+npm install --prefix build/osm --ignore-scripts osmtogeojson@3.0.0-beta.5 @turf/bbox-clip@7.5.1 @turf/simplify@7.5.1
+node frontend/scripts/refresh-map.mjs
+npm --prefix frontend run build:pages
+```
+
 
 The basemaps require internet access. Set `VITE_MAP_STYLE_URL` before building to use a different MapLibre style. The contour tile URL and attribution are defined in `frontend/src/maps/Terrain.jsx`.
 

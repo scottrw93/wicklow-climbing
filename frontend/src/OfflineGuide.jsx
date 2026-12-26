@@ -115,8 +115,8 @@ export default function OfflineGuide() {
         {packs ? (
           <>
             <p>
-              Climb details and coordinates are saved on this device. Download photos and topos before you
-              head out. Maps need an internet connection.
+              Climb details and a local OpenStreetMap covering the three crags are saved on this device.
+              Download photos and topos before you head out. Terrain needs an internet connection.
             </p>
             {packs.map((pack) => (
               <div key={pack.key} className="download-row">

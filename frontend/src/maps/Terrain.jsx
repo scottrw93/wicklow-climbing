@@ -13,6 +13,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import MapShapeEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
 import MapLocationEditor from './MapLocationEditor.jsx';
 import { climbNumber, coordinatesLink, hasCoordinates } from '../guide/climbMarkers.ts';
+import { offlineStyle } from './offlineStyle.js';
 import { climbZoom, sectorZoom } from './mapZoom.js';
 
 setWorkerUrl(workerUrl);
@@ -105,7 +106,8 @@ export default function Terrain({
   const pendingFit = useRef(false);
   const fit = useRef(null);
   const fittedScope = useRef(null);
-  const [basemap, setBasemap] = useState('map');
+  const [online, setOnline] = useState(navigator.onLine);
+  const [basemap, setBasemap] = useState(online ? 'map' : 'offline');
   const [status, setStatus] = useState('loading');
   const [mapDetail, setMapDetail] = useState('crag');
   const entry = pinRock ?? climb ?? sector ?? crag;
@@ -127,7 +129,7 @@ export default function Terrain({
     try {
       instance = new MapLibreMap({
         container: element.current,
-        style: streetStyle,
+        style: navigator.onLine ? streetStyle : offlineStyle,
         center: wicklowCenter,
         zoom: 10,
         maxZoom: 20,
@@ -151,8 +153,22 @@ export default function Terrain({
     instance.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-left');
     instance.addControl(new AttributionControl({ compact: false }), 'bottom-right');
     instance.on('style.load', () => setStatus('ready'));
+    function connectivity() {
+      setOnline(navigator.onLine);
+      if (!navigator.onLine || instance.getSource('wicklow')) {
+        setStatus('loading');
+        setBasemap(navigator.onLine ? 'map' : 'offline');
+        instance.setStyle(navigator.onLine ? streetStyle : offlineStyle, { diff: false });
+      }
+    }
+    window.addEventListener('offline', connectivity);
+    window.addEventListener('online', connectivity);
     instance.on('error', (event) => {
-      if (!instance.getStyle()?.layers?.length || event.sourceId === 'topo') setStatus('error');
+      if (event.sourceId === 'wicklow' || event.sourceId === 'topo') setStatus('error');
+      else if (!instance.getStyle()?.layers?.length) {
+        setBasemap('offline');
+        instance.setStyle(offlineStyle, { diff: false });
+      }
     });
     instance.on('sourcedata', (event) => {
       if (event.sourceId === 'topo' && event.tile && event.sourceDataType === 'content') {
@@ -168,6 +184,8 @@ export default function Terrain({
     observer.observe(element.current);
 
     return () => {
+      window.removeEventListener('offline', connectivity);
+      window.removeEventListener('online', connectivity);
       observer.disconnect();
       instance.remove();
       map.current = null;
@@ -340,15 +358,15 @@ export default function Terrain({
               <div className="map-layers" role="group" aria-label="Basemap">
                 <button
                   type="button"
-                  disabled={status === 'loading'}
-                  aria-pressed={basemap === 'map'}
+                  disabled={!online || status === 'loading'}
+                  aria-pressed={basemap !== 'terrain'}
                   onClick={() => changeBasemap('map')}
                 >
-                  Map
+                  {basemap === 'offline' ? 'Offline map' : 'Map'}
                 </button>
                 <button
                   type="button"
-                  disabled={status === 'loading'}
+                  disabled={!online || status === 'loading'}
                   aria-pressed={basemap === 'terrain'}
                   onClick={() => changeBasemap('terrain')}
                 >
@@ -435,13 +453,11 @@ export default function Terrain({
       )}
       {status !== 'ready' && !openEditor && (
         <p className="map-status" role="status">
-          {!navigator.onLine
-            ? 'The basemap needs an internet connection.'
-            : status === 'unsupported'
-              ? 'The map needs a browser with WebGL. Browse locations in the guide.'
-              : status === 'error'
-                ? 'The basemap couldn’t load. Choose a layer to retry.'
-                : 'Loading basemap…'}
+          {status === 'unsupported'
+            ? 'The map needs a browser with WebGL. Browse locations in the guide.'
+            : status === 'error'
+              ? 'The basemap couldn’t load. Choose a layer to retry.'
+              : 'Loading basemap…'}
         </p>
       )}
       {status === 'ready' && (
