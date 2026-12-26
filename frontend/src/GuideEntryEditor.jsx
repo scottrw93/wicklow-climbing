@@ -1,3 +1,7 @@
+import PhotoDrop, { PendingImage } from './PhotoDrop.jsx';
+import { storePhotos } from './draftPhotos.js';
+import { uploadRoot } from './uploads.js';
+import GuideImage from './GuideImage.jsx';
 import React, { useRef, useState } from 'react';
 
 const commonFields = [
@@ -48,11 +52,14 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
   const fields = kind === 'climb' ? [...commonFields, ...climbFields] : commonFields;
   const initial = useRef(null);
   const [draft, setDraft] = useState(null);
+  const [photosOnly, setPhotosOnly] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
 
-  function begin() {
+  function begin(onlyPhotos) {
+    setPhotosOnly(onlyPhotos);
     initial.current = initialValues(entry, fields);
     if (kind === 'climb') initial.current.rockId = entry.rockId ?? '';
     if (kind === 'crag') {
@@ -101,7 +108,7 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
 
   async function save(event) {
     event.preventDefault();
-    if (saving) return;
+    if (saving || processing) return;
     const changes = Object.fromEntries(Object.entries(draft).filter(([key, value]) =>
       JSON.stringify(value) !== JSON.stringify(initial.current[key])));
     for (const { key, kind } of fields) {
@@ -128,6 +135,7 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
     setSaving(true);
     setError('');
     try {
+      await storePhotos(draft.photos.filter(photo => photo.blob));
       await onSave(changes);
       setDraft(null);
       setSaved(true);
@@ -140,7 +148,8 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
 
   if (!draft) return (
     <div className="entry-edit-controls">
-      <button type="button" onClick={begin}>Edit {kind} details</button>
+      <button type="button" onClick={() => begin(false)}>Edit {kind} details</button>
+      <button type="button" onClick={() => begin(true)}>Add photos</button>
       {saved && <span role="status">Details saved.</span>}
     </div>
   );
@@ -154,55 +163,70 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
 
   return (
     <form className="guide-entry-editor" aria-label={`Edit ${kind} details`} onSubmit={save}>
-      <fieldset className="entry-fields" disabled={saving}>
-        <legend>Edit {kind} details</legend>
-        {fields.map(field => <EntryField key={field.key} field={field} value={draft[field.key]}
-          onChange={value => setField(field.key, value)} />)}
+      <fieldset className="entry-fields" disabled={saving || processing}>
+        <legend>{photosOnly ? 'Photos for ' + entry.name : 'Edit ' + kind + ' details'}</legend>
+        {!photosOnly && <>
+          {fields.map(field => <EntryField key={field.key} field={field} value={draft[field.key]}
+            onChange={value => setField(field.key, value)} />)}
 
-        {kind === 'climb' && !!sector.rocks?.length && <label>Boulder or cliff
-          <select value={draft.rockId} onChange={event => setField('rockId', event.target.value)}>
-            <option value="">Match by location</option>
-            {sector.rocks.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
-        </label>}
-        {kind === 'crag' && <fieldset>
-          <legend>Parking</legend>
-          <label>Parking coordinates<input placeholder="Latitude, longitude" value={draft.parking}
-            onChange={event => setField('parking', event.target.value)} /></label>
-          <label>Parking note<textarea rows={2} maxLength={1000} value={draft.parkingNote}
-            onChange={event => setField('parkingNote', event.target.value)} /></label>
-        </fieldset>}
-        <h2>Additional details</h2>
-        {draft.details.map((row, index) => (
-          <fieldset key={index}>
-            <legend>Detail {index + 1}</legend>
-            <label>Label<input value={row.label} required maxLength={100}
-              onChange={event => updateRow('details', index, 'label', event.target.value)} /></label>
-            <label>Text<textarea value={row.text} rows={3} maxLength={6000}
-              onChange={event => updateRow('details', index, 'text', event.target.value)} /></label>
-            <label>Link<input value={row.url} maxLength={2048}
-              onChange={event => updateRow('details', index, 'url', event.target.value)} /></label>
-            {rowButtons('details', index)}
-          </fieldset>
-        ))}
-        <button type="button" onClick={() => addRow('details')}>Add detail</button>
+          {kind === 'climb' && !!sector.rocks?.length && <label>Boulder or cliff
+            <select value={draft.rockId} onChange={event => setField('rockId', event.target.value)}>
+              <option value="">Match by location</option>
+              {sector.rocks.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select>
+          </label>}
+          {kind === 'crag' && <fieldset>
+            <legend>Parking</legend>
+            <label>Parking coordinates<input placeholder="Latitude, longitude" value={draft.parking}
+              onChange={event => setField('parking', event.target.value)} /></label>
+            <label>Parking note<textarea rows={2} maxLength={1000} value={draft.parkingNote}
+              onChange={event => setField('parkingNote', event.target.value)} /></label>
+          </fieldset>}
+          <h2>Additional details</h2>
+          {draft.details.map((row, index) => (
+            <fieldset key={index}>
+              <legend>Detail {index + 1}</legend>
+              <label>Label<input value={row.label} required maxLength={100}
+                onChange={event => updateRow('details', index, 'label', event.target.value)} /></label>
+              <label>Text<textarea value={row.text} rows={3} maxLength={6000}
+                onChange={event => updateRow('details', index, 'text', event.target.value)} /></label>
+              <label>Link<input value={row.url} maxLength={2048}
+                onChange={event => updateRow('details', index, 'url', event.target.value)} /></label>
+              {rowButtons('details', index)}
+            </fieldset>
+          ))}
+          <button type="button" onClick={() => addRow('details')}>Add detail</button>
 
-        <h2>Photos</h2>
+          <h2>Photos</h2>
+        </>}
+        <PhotoDrop busy={processing} setBusy={setProcessing} onAdd={photos => {
+          const seen = new Set(draft.photos.map(photo => photo.src));
+          const rows = [];
+          for (const photo of photos) {
+            if (seen.has(photo.src)) continue;
+            seen.add(photo.src);
+            rows.push({ ...blankRows.photos, ...photo });
+          }
+          if (!rows.length) throw new Error('Already added to this entry.');
+          setField('photos', [...draft.photos, ...rows]);
+        }} />
         {available.size > 0 && <details>
           <summary>Reuse a photo from {crag.name}</summary>
           <div className="photo-library">
             {Array.from(available.values(), ({ src, alt, isTopo }) =>
               <button type="button" key={src} title={alt || src}
                 onClick={() => setField('photos', [...draft.photos, { src, alt: alt ?? '', caption: '', isTopo: Boolean(isTopo) }])}>
-                <img src={src} loading="lazy" alt={alt || src} />
+                <GuideImage src={src} loading="lazy" alt={alt || src} />
               </button>)}
           </div>
         </details>}
         {draft.photos.map((photo, index) => (
           <fieldset key={index}>
             <legend>Photo {index + 1}</legend>
-            <label>Image path or URL<input value={photo.src} required maxLength={2048} placeholder="/photos/example.webp"
-              onChange={event => updateRow('photos', index, 'src', event.target.value)} /></label>
+            {photo.blob ? <PendingImage blob={photo.blob} />
+              : photo.src.startsWith(uploadRoot) ? <GuideImage className="draft-preview" src={photo.src} alt={photo.alt} />
+              : <label>Image path or URL<input value={photo.src} required maxLength={2048} placeholder="/photos/example.webp"
+                onChange={event => updateRow('photos', index, 'src', event.target.value)} /></label>}
             <label>Alt text<input value={photo.alt} required maxLength={300}
               onChange={event => updateRow('photos', index, 'alt', event.target.value)} /></label>
             <label>Caption<input value={photo.caption} maxLength={1000}
@@ -212,7 +236,7 @@ export default function GuideEntryEditor({ entry, kind, crag, sector, onSave }) 
             {rowButtons('photos', index)}
           </fieldset>
         ))}
-        <button type="button" onClick={() => addRow('photos')}>Add photo</button>
+        <button type="button" onClick={() => addRow('photos')}>Add by URL or path</button>
 
         <div className="entry-edit-controls">
           <button type="submit">{saving ? 'Saving…' : 'Save changes'}</button>

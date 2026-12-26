@@ -1,3 +1,5 @@
+import { uploadRoot } from './uploads.js';
+import GuideImage from './GuideImage.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   mutedTopoOpacity, topoLabels, topoStrokes, topoRed, topoHighlight,
@@ -11,7 +13,7 @@ const previews = new Map();
 export function warmPhotos(sources) {
   if (navigator.connection?.saveData) return;
   for (const src of sources) {
-    if (!src || previews.has(src)) continue;
+    if (!src || src.startsWith(uploadRoot) || previews.has(src)) continue;
     const image = new Image();
     image.fetchPriority = 'low';
     image.src = src;
@@ -132,7 +134,7 @@ function TopoViewer({ photo, size, lines, onRoute, onClose }) {
       <div className="topo-stage" tabIndex={0} aria-label="Scrollable topo">
         <div className="photo-frame" style={{ '--topo-aspect': size.width / size.height, '--topo-zoom': zoom }}>
           {onRoute && <div className="topo-route-overlay" {...topoActions(lines, size, onRoute)} />}
-          <img src={photo.src} alt={photo.alt} draggable="false" />
+          <GuideImage src={photo.src} alt={photo.alt} draggable="false" />
           {lines.length > 0 && <TopoCanvas size={size} lines={lines} />}
         </div>
       </div>
@@ -221,7 +223,7 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
         <>
           <div ref={frame} className={fitOnScreen ? 'photo-frame topo-fit-frame' : 'photo-frame'}
             style={size && fitOnScreen ? { '--topo-aspect': size.width / size.height, aspectRatio: size.width / size.height } : undefined}>
-            <img src={photo.src} alt={photo.alt} loading={fitOnScreen ? 'eager' : 'lazy'} draggable="false" onError={() => setFailed(true)}
+            <GuideImage src={photo.src} alt={photo.alt} loading={fitOnScreen ? 'eager' : 'lazy'} draggable="false" onError={() => setFailed(true)}
               onLoad={event => {
                 setSize(imageSize(event.currentTarget));
               }} />

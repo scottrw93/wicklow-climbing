@@ -4,6 +4,7 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { checkWebP, uploadPath, uploadRoot, maxEdge } from '../src/uploads.js';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const publicRoot = resolve(repo, 'frontend/public');
@@ -28,6 +29,14 @@ async function copyPhotos(target) {
     const copied = resolve(target, src.slice(1));
     if (!file.startsWith(resolve(publicRoot, 'photos') + sep) || !copied.startsWith(resolve(target, 'photos') + sep)) {
       throw new Error(`Invalid photo path: ${src}`);
+    }
+    if (src.startsWith(uploadRoot)) {
+      const data = await readFile(file);
+      const encoded = data.toString('base64');
+      checkWebP(encoded);
+      if (src !== await uploadPath(encoded)) throw new Error('Photo hash mismatch: ' + src);
+      // Decode the entire frame before publishing, beyond the Worker’s header checks.
+      await sharp(data, { limitInputPixels: maxEdge * maxEdge, failOn: 'warning' }).stats();
     }
     await mkdir(dirname(copied), { recursive: true });
     await copyFile(file, copied);

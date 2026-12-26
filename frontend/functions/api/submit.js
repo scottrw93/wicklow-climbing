@@ -1,3 +1,4 @@
+import { maxPhotoBytes, maxPhotos, validateUploads } from '../../src/uploads.js';
 import { applyPatch, digest, maxBytes, repository } from '../../src/patch.js';
 import { validateGuide } from '../../server/validate.js';
 import { installationToken, propose, readMain } from '../../server/github.js';
@@ -8,19 +9,22 @@ function reply(status, message, data = {}) {
 
 async function readBody(request) {
   const reader = request.body.getReader();
-  const buffer = new Uint8Array(maxBytes);
+  const limit = maxBytes + maxPhotos * (maxPhotoBytes * 4 / 3 + 256);
+  const buffer = new Uint8Array(limit);
   let length = 0;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    if (length + value.length > maxBytes) {
+    if (length + value.length > limit) {
       await reader.cancel();
       throw new Error();
     }
     buffer.set(value, length);
     length += value.length;
   }
-  return JSON.parse(new TextDecoder().decode(buffer.subarray(0, length)));
+  const { images = [], ...fields } = JSON.parse(new TextDecoder().decode(buffer.subarray(0, length)));
+  if (new TextEncoder().encode(JSON.stringify(fields)).length > maxBytes) throw new Error();
+  return { ...fields, images };
 }
 
 export async function onRequest({ request, env }) {
@@ -34,8 +38,8 @@ export async function onRequest({ request, env }) {
     return reply(403, 'Submit from the guide website.');
   let data;
   try { data = await readBody(request); }
-  catch { return reply(400, 'Invalid submission or over 256 KiB. Split your edits into smaller submissions.'); }
-  const { name, email, summary, challenge, patch } = data ?? {};
+  catch { return reply(400, 'Submit up to four compressed photos and 256 KiB of guide edits at a time.'); }
+  const { name, email, summary, challenge, patch, images } = data ?? {};
   if (typeof name !== 'string' || !name.trim() || name.length > 80 || /[\r\n]/.test(name)
     || typeof email !== 'string' || email.length > 150 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     || typeof summary !== 'string' || !summary.trim() || summary.length > 1000
@@ -56,11 +60,12 @@ export async function onRequest({ request, env }) {
     try {
       const guide = applyPatch(main.guide, patch);
       validateGuide(guide);
+      await validateUploads(main.guide, guide, images);
       content = JSON.stringify(guide, null, 2) + '\n';
-    } catch { return reply(422, 'Invalid guide data. Check names, grades, coordinates, photos and HTTPS links.'); }
+    } catch { return reply(422, 'Check guide fields, HTTPS links and attached WebP files.'); }
     const hash = await digest([base, content]);
     if (content === JSON.stringify(main.guide, null, 2) + '\n') return reply(409, 'These changes are already published.');
-    const number = await propose(token, main, content, hash, name + (email ? ' (' + email + ')' : ''), summary);
+    const number = await propose(token, main, content, hash, name + (email ? ' (' + email + ')' : ''), summary, images);
     return reply(200, 'Submitted for review.', { url: 'https://github.com/' + repository + '/pull/' + number });
   } catch {
     return reply(502, 'Submission service unavailable. Your draft is saved. Retry or download a patch.');

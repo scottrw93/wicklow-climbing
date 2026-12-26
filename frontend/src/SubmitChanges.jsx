@@ -1,3 +1,4 @@
+import { collectPhotos } from './draftPhotos.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { makePatch, maxBytes } from './patch.js';
 
@@ -48,9 +49,11 @@ export default function SubmitChanges({ draft, prepare, checking, setChecking, s
     try {
       const { latest, merged } = await prepare(draft);
       const patch = await makePatch(latest, merged);
-      const body = JSON.stringify({ patch, challenge, name: fields.get('name').trim(),
-        email: fields.get('email').trim(), summary: fields.get('summary').trim() });
-      if (new Blob([body]).size > maxBytes) throw new Error('Please split edits into smaller submissions under 256 KiB.');
+      const payload = { patch, challenge, name: fields.get('name').trim(),
+        email: fields.get('email').trim(), summary: fields.get('summary').trim() };
+      if (new Blob([JSON.stringify(payload)]).size > maxBytes) throw new Error('Please split edits into smaller submissions under 256 KiB.');
+      const images = await collectPhotos(latest, merged);
+      const body = JSON.stringify({ ...payload, images });
       const response = await fetch('/api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(45000),
       });

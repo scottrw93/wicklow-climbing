@@ -1,3 +1,4 @@
+import GuideImage from './GuideImage.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ClimbPhoto } from './ClimbPhotos.jsx';
 import './gallery.css';
@@ -5,7 +6,7 @@ import './gallery.css';
 function Picture({ photo, lazy = false }) {
   const [failed, setFailed] = useState(false);
   return failed ? <span className="gallery-missing">Photo unavailable</span>
-    : <img alt={photo.alt || photo.caption || ''} src={photo.src} loading={lazy ? 'lazy' : 'eager'}
+    : <GuideImage alt={photo.alt || photo.caption || ''} src={photo.src} loading={lazy ? 'lazy' : 'eager'}
       draggable="false" onError={() => setFailed(true)} />;
 }
 

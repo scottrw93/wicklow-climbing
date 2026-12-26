@@ -34,11 +34,15 @@ Editing is available in desktop windows at least 721 pixels wide with a mouse or
 2. Complete the Turnstile check and select **Create pull request**. Follow the returned GitHub link to track review. No contributor account is required. The branch and all submitted information are public.
 3. After merge and deployment, verify the published guide and discard your local draft. If another edit conflicts, reconcile it against the latest guide before submitting.
 
-**Download or submit manually** offers a patch, a full JSON download, and a GitHub editor link. The editor option requires signing into GitHub and pasting the updated file into a branch. A patch contains only edits and a digest identifying the base guide. To preview a downloaded patch against a matching checkout, run `node frontend/scripts/preview-patch.mjs /path/to/patch.json > /tmp/guide-preview.json`. Inspect the diff before replacing the catalogue.
+**Download or submit manually** offers a patch, a full JSON download, and a GitHub editor link. The editor option requires signing into GitHub and pasting the updated file into a branch. A patch contains edits, a digest identifying the base guide and any newly uploaded WebPs. The full JSON download only contains photo paths. The manual GitHub editor is available for drafts without new uploads. To preview a downloaded patch against a matching checkout, run `node frontend/scripts/preview-patch.mjs /path/to/patch.json /tmp/guide-files > /tmp/guide-preview.json`. Inspect the diff and any photos extracted to /tmp/guide-files/photos/uploads before copying them into frontend/public.
 
 ### Photos and topos
 
-Put web-ready JPEG, PNG, WebP or AVIF images in `frontend/public/photos/`. Rebuild the frontend to serve the new files, then use **Add photo** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTPS image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
+In desktop edit mode, open a crag, sector, boulder or climb and choose **Add photos**. Select files or drop them into the form. Enter alt text and choose **Save changes**. The browser resizes each JPEG, PNG or WebP (up to 30 MiB, 64 megapixels) to at most 2400 pixels on its longest edge, strips metadata and encodes a WebP up to 768 KiB. Compressed photos stay in IndexedDB while you edit and after submission. Discarding the draft clears them. Each draft can include four unique new files.
+
+**Submit changes** includes the photos and guide in a single public GitHub PR. Only share photos you have permission to publish. The original filenames and source files stay on your device. Reusing the same photo across entries only uploads it once.
+
+For files already in `frontend/public/photos/`, use **Add by URL or path** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTPS image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
 
 For a gallery photo, select **Edit topos** first. Use **Draw topo** to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in your browser draft.
 
@@ -114,7 +118,7 @@ The public site serves static files except for `/api/submit`. Wrangler bundles `
 1. Run `node frontend/scripts/setup-github.mjs`, open the printed loopback address while signed in as the repository owner, and register the private GitHub App. Install it only on `scottrw93/wicklow-climbing`. The app needs Contents and Pull requests write access. Keep the resulting `~/.wicklow-guide-app.json` private.
 2. Provide `PAGES_TOKEN` with Cloudflare Pages Edit and `TURNSTILE_TOKEN` with Turnstile Edit. These default to local files `~/.cloudeflare` and `~/.cloudflare-dns` respectively. For a `cfk_` Global API Key, the setup script uses `CLOUDFLARE_EMAIL` or the Git author email. Set `CLOUDFLARE_ACCOUNT_ID` if the Pages token cannot read the dreap.rocks zone.
 3. Run `node frontend/scripts/setup-submissions.mjs` to verify access. Add `--apply` to create or reuse the managed widget and set production bindings. The function uses `APP_ID` and `TURNSTILE_SITE_KEY` plus encrypted `APP_KEY` (base64 PKCS#8 DER) and `TURNSTILE_SECRET`. Keep secrets out of preview builds and Vite.
-4. Run `cd frontend && node --test` and deploy main. Verify a small submission and review its diff. The app creates a branch and PR with changes limited to `frontend/public/wicklow.json`. Check accuracy, links, photo rights and any new files before merging. Submission branches are excluded from automatic deployment.
+4. Run `cd frontend && node --test` and deploy main. Verify a small submission and review its diff. The app creates a branch and PR with changes limited to `frontend/public/wicklow.json` and referenced WebPs under `frontend/public/photos/uploads/`. Check accuracy, links, photo rights and any new files before merging. Submission branches are excluded from automatic deployment.
 
 ### Deployment settings
 

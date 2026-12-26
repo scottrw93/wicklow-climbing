@@ -1,3 +1,4 @@
+import GuideImage from './GuideImage.jsx';
 import EntryTools from './EntryTools.jsx';
 import DraftMenu, { useDraft } from './DraftMenu.jsx';
 import { editDetails, editOutline } from './guideDraft.js';
@@ -38,7 +39,7 @@ function AreaPhoto({ area }) {
   const src = photos.find(photo => !isTopoPhoto(photo) && !group.climbs?.some(item => item.photos?.some(p => p.src === photo.src)))?.src
     ?? group.climbs?.[0]?.photos?.[0]?.src ?? photos[0]?.src;
   return <span className="area-photo" aria-hidden="true">
-    {src && <img src={src} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
+    {src && <GuideImage src={src} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />}
   </span>;
 }
 
@@ -51,7 +52,7 @@ function FacePicker({ photos, current, sharedLines, choose }) {
       const range = consecutive ? `${numbers[0]}–${numbers.at(-1)}` : numbers.join(', ');
       const label = photo.caption?.split(', ').at(-1) || photo.alt || `View ${index + 1}`;
       return <button key={photo.src} type="button" aria-pressed={current === photo} onClick={() => choose(photo.src)}>
-        <img src={photo.src} alt="" />
+        <GuideImage src={photo.src} alt="" />
         <span>{label[0].toUpperCase() + label.slice(1)}{range && <small>Routes {range}</small>}</span>
       </button>;
     })}

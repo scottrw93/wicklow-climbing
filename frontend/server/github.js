@@ -42,11 +42,15 @@ export async function readMain(token) {
   return { sha, tree: commit.tree.sha, guide };
 }
 
-export async function propose(token, main, content, hash, author, summary) {
+export async function propose(token, main, content, hash, author, summary, images = []) {
   const branch = 'guide-submissions/' + hash.slice(0, 32);
   const title = 'Guide update ' + hash.slice(0, 8);
+  const photos = await Promise.all(images.map(async ({ src, data }) => {
+    const blob = await github(token, repo + '/git/blobs', { content: data, encoding: 'base64' });
+    return { path: 'frontend/public' + src, mode: '100644', type: 'blob', sha: blob.sha };
+  }));
   const tree = await github(token, repo + '/git/trees', {
-    base_tree: main.tree, tree: [{ path: file, mode: '100644', type: 'blob', content }],
+    base_tree: main.tree, tree: [{ path: file, mode: '100644', type: 'blob', content }, ...photos],
   });
   const commit = await github(token, repo + '/git/commits', {
     message: title, tree: tree.sha, parents: [main.sha],

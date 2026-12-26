@@ -1,3 +1,5 @@
+import { clearPhotos, collectPhotos } from './draftPhotos.js';
+import { maxPhotos, newUploads } from './uploads.js';
 import React, { useMemo, useRef, useState } from 'react';
 import { draftKey, reviewDraft } from './guideDraft.js';
 import './draft.css';
@@ -40,6 +42,8 @@ export function useDraft(published) {
   }
   function save(guide) {
     const base = draft?.base ?? published;
+    if (newUploads(base, guide).length > maxPhotos)
+      throw new Error('A draft can include four new photos. Remove a photo or submit the current draft first.');
     if (JSON.stringify(guide) === JSON.stringify(draft?.guide ?? published)) return;
     store(JSON.stringify(base) === JSON.stringify(guide) ? null : { base, guide });
     history.current = [...history.current.slice(-9), draft];
@@ -51,6 +55,7 @@ export function useDraft(published) {
   function discard() {
     store(null);
     history.current = [];
+    clearPhotos().catch(() => {});
   }
   return { editing, setEditing, draft, save, discard, undo: history.current.length ? undo : null,
     guide: editing && draft ? draft.guide : published };
@@ -62,6 +67,7 @@ export default function DraftMenu({ editor }) {
   const [message, setMessage] = useState('');
   const [checking, setChecking] = useState(false);
   const [ready, setReady] = useState(null);
+  const uploads = useMemo(() => draft ? newUploads(draft.base, draft.guide) : [], [draft]);
   const changes = useMemo(() => draft ? reviewDraft(draft).changes : [], [draft]);
   function toggle() {
     setEditing(!editing);
@@ -82,8 +88,16 @@ export default function DraftMenu({ editor }) {
     } catch { setMessage('Clipboard unavailable. Download the JSON and copy its contents manually.'); }
   }
   async function download(patch = false) {
+    let data = ready ?? json(draft.guide);
+    if (patch) {
+      try {
+        const edits = await makePatch(draft.base, draft.guide);
+        if (uploads.length) edits.images = await collectPhotos(draft.base, draft.guide);
+        data = json(edits);
+      } catch (error) { setMessage(error.message); return; }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([patch ? json(await makePatch(draft.base, draft.guide)) : ready ?? json(draft.guide)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
     a.download = patch ? 'wicklow.patch.json' : 'wicklow.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -111,6 +125,7 @@ export default function DraftMenu({ editor }) {
       {draft && <>
         <h3>Saved changes</h3>
         <ul>{changes.map((label, i) => <li key={i}>{label}</li>)}</ul>
+        {uploads.length > 0 && <p>{uploads.length} new {uploads.length === 1 ? 'photo' : 'photos'} will be public on GitHub when you submit. Only share photos you have permission to publish.</p>}
         {submitting ? <SubmitChanges draft={draft} prepare={prepare} checking={checking} setChecking={setChecking} setMessage={setMessage} />
           : <button disabled={checking} onClick={() => { setSubmitting(true); setMessage(''); }}>Submit changes</button>}
         <div role="status">{message}</div>
@@ -118,7 +133,8 @@ export default function DraftMenu({ editor }) {
           <summary>Download or submit manually</summary>
           <button onClick={() => download(true)}>Download patch</button>
           <button onClick={() => download()}>Download JSON</button>
-          <button disabled={checking} onClick={manual}>Prepare GitHub editor</button>
+          {uploads.length ? <p>The patch includes the images. JSON alone contains only their paths.</p>
+            : <button disabled={checking} onClick={manual}>Prepare GitHub editor</button>}
         {ready && <ol>
           <li><button onClick={copy}>Copy updated JSON</button></li>
           <li><a target="_blank" rel="noopener noreferrer" href={'https://github.com/' + repository + '/edit/main/' + file}>Open GitHub editor ↗</a>. Sign in and fork if prompted. Replace the entire file with the copied JSON.</li>
