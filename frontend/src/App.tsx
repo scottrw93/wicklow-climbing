@@ -221,7 +221,7 @@ export default function App() {
       </button>
     </nav>
   );
-  const onSaveTopo = canEdit ? saveTopo : undefined;
+  const onSaveTopo = canEdit && climb ? saveTopo : undefined;
   const topos = (
     <ClimbPhotos
       key={String(canEdit)}

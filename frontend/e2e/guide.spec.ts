@@ -151,3 +151,40 @@ test('guide checks only appear during desktop editing and open the correct map p
   await button('View published guide').click();
   await expect(button('Guide checks')).toHaveCount(0);
 });
+
+test('draw the first line on an existing shared topo photo', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Editing is desktop only');
+  const data = structuredClone(guide);
+  const routes = data.crags
+    .find((c) => c.id === 'luggala')!
+    .sectors.find((s) => s.id === 'north-gully')!.climbs;
+  for (const route of routes) {
+    for (const photo of route.photos ?? []) {
+      delete photo.topo;
+      photo.isTopo = true;
+    }
+  }
+  await page.route('**/wicklow.json', (route) => route.fulfill({ json: data }));
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  const url = '/#luggala/north-gully/';
+  await page.goto(url + routes[0].id);
+  await expect(page.locator('#entry-topo img').last()).toBeVisible();
+  await expect(button('Draw line')).toHaveCount(0);
+  await button('Edit').click();
+  await button('Start editing').click();
+  await button('Draw line').click();
+  const area = page.locator('#entry-topo .topo-hit-area');
+  await area.click({ position: { x: 90, y: 180 } });
+  await expect(button('Save topo')).toBeDisabled();
+  await area.click({ position: { x: 110, y: 50 } });
+  await button('Save topo').click();
+  await expect(button('Edit line')).toBeVisible();
+  await page.reload();
+  await button('Draft').click();
+  await button('Resume editing').click();
+  await button('Edit line').click();
+  await expect(page.locator('#entry-topo .topo-handle')).toHaveCount(2);
+  await button('Cancel').click();
+  await page.goto(url + routes[1].id);
+  await expect(button('Draw line')).toBeVisible();
+});

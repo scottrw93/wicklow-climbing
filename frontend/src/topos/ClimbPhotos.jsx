@@ -306,7 +306,7 @@ export function ClimbPhoto({
             )}
           </div>
           {!onBack && !isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
-          {size && onSave && (onBack || photo.topo?.points?.length > 0) && (
+          {size && onSave && (
             <div className="topo-actions">
               {onBack ? (
                 <button type="button" disabled={saving} onClick={onBack}>
@@ -321,7 +321,7 @@ export function ClimbPhoto({
                     setDraft(editing ? null : (photo.topo?.points ?? []));
                   }}
                 >
-                  {editing ? 'Cancel' : 'Edit line'}
+                  {editing ? 'Cancel' : photo.topo?.points?.length ? 'Edit line' : 'Draw line'}
                 </button>
               )}
               {editing && photo.topo && (
