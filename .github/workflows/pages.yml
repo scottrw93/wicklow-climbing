@@ -45,3 +45,51 @@ jobs:
           npx --no-install wrangler pages deploy ../build/pages \
             --project-name=wicklow-climbing --branch="$GITHUB_REF_NAME" \
             --commit-hash="$GITHUB_SHA"
+
+  guide-preview:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.base_ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'guide-submissions/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      # Run only trusted base code. Read the proposed merge as data, never check it out.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Validate proposed guide and build static review site
+        working-directory: frontend
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/$PR/merge"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          node scripts/guide-preview.mjs "$BASE_SHA" "$GITHUB_SHA" "$PR"
+          VITE_GUIDE_PREVIEW="$PR" npm run build:pages
+      - name: Deploy isolated preview without Pages Functions
+        working-directory: build
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          ../frontend/node_modules/.bin/wrangler pages deploy guide-preview \
+            --project-name=wicklow-climbing --branch="guide-pr-$PR" \
+            --commit-hash="$GITHUB_SHA" --commit-message="Review guide PR $PR" --commit-dirty=true
+      - name: Add or refresh the PR preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "$PR" --edit-last --create-if-none --body-file build/preview-comment.md

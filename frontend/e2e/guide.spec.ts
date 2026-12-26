@@ -123,3 +123,31 @@ test('North Gully gallery stays on the sector when navigating to a topo-only cli
   await expect(page.locator('h1')).toContainText('The Selfish Giant');
   await expect(gallery).toHaveCount(0);
 });
+
+test('guide checks only appear during desktop editing and open the correct map pin', async ({
+  page,
+}, info) => {
+  const data = structuredClone(guide);
+  const target = data.crags.find((c) => c.id === scalp.id)!.sectors.find((s) => s.id === sector.id)!;
+  const rock = target.rocks![0];
+  delete rock.latitude;
+  delete rock.longitude;
+  await page.route('**/wicklow.json', (route) => route.fulfill({ json: data }));
+  await page.goto('/');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await expect(page.locator('.crag-cards')).toBeVisible();
+  await expect(button('Guide checks')).toHaveCount(0);
+  if (info.project.name === 'mobile') return;
+  await button('Edit').click();
+  await button('Start editing').click();
+  await button('Guide checks').click();
+  const panel = page.getByRole('dialog', { name: 'Guide checks' });
+  await panel.getByText('Missing coordinates').click();
+  await panel.getByLabel('Filter by crag').selectOption(scalp.id);
+  await panel.getByLabel('Search findings').fill(rock.name);
+  await panel.locator('.quality-results button').filter({ hasText: rock.name }).first().click();
+  await expect(page.locator('.map-editor-panel strong')).toHaveText(rock.name);
+  await button('Editing').click();
+  await button('View published guide').click();
+  await expect(button('Guide checks')).toHaveCount(0);
+});

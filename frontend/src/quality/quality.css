@@ -1,0 +1,126 @@
+.quality[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(890px, 94vw);
+  height: min(790px, 92dvh);
+}
+.quality-filters,
+.quality-count {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.quality-filters :is(input, select) {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+  padding: 9px 12px;
+}
+.quality-filters select {
+  width: 35%;
+}
+.quality-filters input {
+  flex: 1;
+  min-width: 0;
+}
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 14px 0;
+}
+.quality .quality-grid button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: #f5f6ef;
+}
+.quality-grid strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.quality .quality-grid button[aria-pressed='true'] {
+  background: #204937;
+  color: white;
+  border-color: #204937;
+}
+.quality .quality-grid button:hover {
+  border-color: #64816a;
+}
+.quality-count {
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 32px;
+}
+.quality .quality-count button {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  padding: 4px;
+}
+.quality-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  border-block: 1px solid var(--line);
+  margin-top: 5px;
+}
+.quality .quality-results button {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 85px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-weight: 400;
+  padding: 12px 8px;
+  overflow-wrap: anywhere;
+}
+.quality .quality-results button:is(:hover, :focus-visible) {
+  background: #eff4e8;
+  outline-offset: -3px;
+}
+.quality-results small,
+.quality-results strong {
+  display: block;
+}
+.quality-results b {
+  text-align: right;
+  font-size: 13px;
+  color: #2e6549;
+}
+.quality-results small,
+.quality-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quality-note {
+  margin: 12px 0 0;
+}
+.review-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1c3229;
+  background: #f8d781;
+  padding: 6px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .topbar:has(.review-link) .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .topbar:has(.review-link) .brand-icon {
+    display: inline-block;
+  }
+}

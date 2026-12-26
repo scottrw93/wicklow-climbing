@@ -1,3 +1,4 @@
+import type { Finding } from './quality/checkGuide.ts';
 import type { Guide, Crag, Sector, Climb, Boulder, Photo, Point } from './guide/types.ts';
 import GuideList from './guide/GuideList.jsx';
 import EntryHeader from './guide/EntryHeader.jsx';
@@ -42,7 +43,7 @@ export default function App() {
   const editor = useDraft(published);
   const desktop = useMedia('(min-width: 721px)');
   const hasPointer = useMedia('(hover: hover) and (pointer: fine)');
-  const desktopEditor = desktop && hasPointer;
+  const desktopEditor = desktop && hasPointer && !import.meta.env.VITE_GUIDE_PREVIEW;
   const canEdit = desktopEditor && editor.editing;
   const guide: Guide | null = canEdit ? editor.guide : published;
   const [search, setSearch] = useState('');
@@ -133,6 +134,21 @@ export default function App() {
     if (path.split('/').length === 3) setShowClimbMap(true);
     if (path.split('/').length === 2) setSectorView('map');
     setMapTool({ path, mode: 'location' });
+  }
+
+  function openFinding(issue: Finding) {
+    resetFilters();
+    const [sectorPath, rockId] = issue.path.split('/rock/');
+    const pin = canEdit && issue.check === 'coordinates';
+    const href = '#' + (pin ? sectorPath : issue.path);
+    if (pin) {
+      setSectorView('map');
+      setMapTool({ path: sectorPath, mode: 'location', rockId });
+    } else if (canEdit && issue.check === 'topo') {
+      if (location.hash === href) setTool({ kind: 'draw' });
+      else pendingDraw.current = href;
+    }
+    navigate(href);
   }
 
   function goAfterEdit(href: string, place = false, draw = false) {
@@ -239,6 +255,7 @@ export default function App() {
   return (
     <>
       <TopBar
+        openFinding={openFinding}
         page={page}
         editor={desktopEditor && published ? editor : null}
         picker={picker}

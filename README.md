@@ -44,7 +44,7 @@ npm run test:e2e
 
 `npm run check` checks TypeScript, ESLint, Prettier and unit tests. Use `npm run format` to apply formatting. The guide JSON and photos are excluded. The browser suite starts a temporary preview of the Pages build on port 4178. Rebuild after changing source files.
 
-GitHub Actions runs the checks and browser tests on pull requests and before deployments. Pull request runs skip the Cloudflare deployment step.
+GitHub Actions runs the checks and browser tests on pull requests and before deployments. Pull request runs skip production deployment. Eligible guide submissions get a separate read-only preview.
 
 ## Edit the guide
 
@@ -64,6 +64,12 @@ Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button
 On a bouldering sector, select **Add boulder** to group existing climbs by name and optionally set a map pin. To set coordinates, use **Save & place on map** or click the pin beside a boulder name. Click the map, then select **Save location**. You can also choose a single-boulder sector under **Source** to move its climbs, photos and coordinates into this sector. Drag a climb’s six-dot handle onto a boulder to move it, or onto **+ Add boulder** to create a boulder with that climb selected. Moving a climb preserves its photo and line. Add climbs from the boulder heading to reuse its topo photo. Ungrouping keeps the climbs and their lines in the sector.
 
 **Save changes** stores a draft in this browser’s local storage, including a copy of the original guide. Select **Review** to see edited fields or switch back to the published guide. After a reload, choose **Draft → Resume editing**. Download a backup before clearing site data or changing devices. Each origin has its own draft.
+
+### Guide checks
+
+On desktop select **Edit → Start editing → Guide checks**. Filter by crag, category or text. Selecting a finding opens its entry, pin picker or topo drawing tool. Reopen checks after a correction to review the current draft. These are suggestions and do not block submissions.
+
+Checks cover missing crag, sector and boulder pins, missing climb lines, incomplete descriptions and starts, unassigned problems and empty boulders, duplicate image references within an entry, byte-identical local photo files and unexpected sector numbering. Multiple climbs can share a topo. The photo index is generated at build time.
 
 ### Propose changes
 
@@ -145,6 +151,18 @@ Pushes outside `guide-submissions/**` trigger
 [GitHub Actions](.github/workflows/pages.yml). Push `main` to update the public site.
 Other eligible branches receive public preview URLs. Only push material suitable for publication.
 A new push supersedes an unfinished deployment on the same branch.
+
+### Review guide submissions
+
+For same-repository PRs from `guide-submissions/*` into `main`, the guide-preview job builds the trusted base app with the proposed merged JSON and validated WebP uploads. It posts a link to a public read-only Pages deployment with links to changed entries. New pushes refresh that PR’s preview. No submission endpoint, offline pack or draft controls are included. Treat preview URLs as public even after a PR closes.
+
+The job uses the existing Cloudflare secrets and the workflow token for comments. To reproduce a preview locally, use a checkout with the base images, then run these commands from `frontend` with full commit IDs available locally.
+
+```sh
+node scripts/guide-preview.mjs "$BASE_SHA" "$MERGE_SHA" "$PR"
+VITE_GUIDE_PREVIEW="$PR" npm run build:pages
+npx vite preview --outDir ../build/guide-preview --port 4179
+```
 
 ### Preview locally
 
