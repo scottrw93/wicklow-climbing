@@ -3,18 +3,21 @@ on:
   push:
     branches: ['**', '!guide-submissions/**']
   pull_request:
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # Merged PRs use refs/heads/main. Keep cleanup separate from production
+  # and let an in-flight preview finish before listing its deployments.
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event.action != 'closed' }}
 
 jobs:
   deploy:
-    if: ${{ !startsWith(github.ref_name, 'guide-submissions/') }}
+    if: ${{ github.event.action != 'closed' && !startsWith(github.ref_name, 'guide-submissions/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -49,6 +52,7 @@ jobs:
   guide-preview:
     if: >-
       github.event_name == 'pull_request' &&
+      github.event.action != 'closed' &&
       github.base_ref == 'main' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.head_ref, 'guide-submissions/')
@@ -93,3 +97,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh pr comment "$PR" --edit-last --create-if-none --body-file build/preview-comment.md
+
+  cleanup-guide-preview:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.base_ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'guide-submissions/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Check that the PR has not reopened
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .state)
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+      - name: Delete this guide preview
+        if: steps.pr.outputs.state == 'closed'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node frontend/scripts/cleanup-preview.mjs "$PR"

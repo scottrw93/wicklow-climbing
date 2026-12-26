@@ -154,7 +154,7 @@ A new push supersedes an unfinished deployment on the same branch.
 
 ### Review guide submissions
 
-For same-repository PRs from `guide-submissions/*` into `main`, the guide-preview job builds the trusted base app with the proposed merged JSON and validated WebP uploads. It posts a link to a public read-only Pages deployment with links to changed entries. New pushes refresh that PR’s preview. No submission endpoint, offline pack or draft controls are included. Treat preview URLs as public even after a PR closes.
+For same-repository PRs from `guide-submissions/*` into `main`, the guide-preview job builds the trusted base app with the proposed merged JSON and validated WebP uploads. It posts a link to a public read-only Pages deployment with links to changed entries. New pushes refresh that PR’s preview. No submission endpoint, offline pack or draft controls are included. Closing or merging the PR queues cleanup of all Cloudflare preview deployments for that PR. Reopening it builds a new preview. If cleanup fails, rerun the cleanup job while the PR is closed. Ordinary branch previews are unaffected.
 
 The job uses the existing Cloudflare secrets and the workflow token for comments. To reproduce a preview locally, use a checkout with the base images, then run these commands from `frontend` with full commit IDs available locally.
 
