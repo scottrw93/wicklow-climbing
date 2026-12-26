@@ -78,10 +78,10 @@ body:has(.picker[open]) { overflow: hidden; }
   .sector-name { display: block; padding: 0 0 12px 10px; font-size: 15px; font-weight: 700; }
   .sector-name:hover { text-decoration: underline; }
   .sector-routes > div { position: relative; max-height: max(240px, calc(100dvh - 260px)); overflow: auto; }
-  .sector-routes > div > a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 10px; border-radius: 9px; font-size: 14px; font-weight: 550; }
+  .sector-routes .route-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 10px; border-radius: 9px; font-size: 14px; font-weight: 550; }
   .sector-routes small { font-size: 12px; font-weight: 650; color: var(--muted); white-space: nowrap; }
-  .sector-routes > div > a:hover { background: #e7ecdc; }
-  .sector-routes > div > a[aria-current] { background: #234438; color: white; }
+  .sector-routes .route-list a:hover { background: #e7ecdc; }
+  .sector-routes .route-list a[aria-current] { background: #234438; color: white; }
   .sector-routes [aria-current] small { color: #e4edbb; }
   .climb-focus .route-layout > #entry-topo .photo-section-heading h2 { display: none; }
   .climb-focus .route-layout > #entry-topo > figure { margin-top: 0; }

@@ -1,3 +1,4 @@
+import OrderList from './OrderList.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { warmPhotos } from './ClimbPhotos.jsx';
 
@@ -198,13 +199,13 @@ export function ClimbNavigation({ crag, sector, climb, openPicker }) {
   </nav>;
 }
 
-export function SectorRoutes({ crag, sector, climb }) {
+export function SectorRoutes({ crag, sector, climb, onOrder }) {
   const panel = useRef(null);
   useLayoutEffect(() => {
     const current = panel.current.querySelector('[aria-current]');
     if (!current) return;
-    const list = current.parentNode;
-    const top = current.offsetTop;
+    const list = panel.current.querySelector('.route-list');
+    const top = current.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
     if (top < list.scrollTop || top + current.offsetHeight > list.scrollTop + list.clientHeight) {
       list.scrollTop = top - (list.clientHeight - current.offsetHeight) / 2;
     }
@@ -212,10 +213,10 @@ export function SectorRoutes({ crag, sector, climb }) {
 
   return <nav ref={panel} className="sector-routes" aria-label="Sector climbs">
     <a className="sector-name" href={linkTo(crag.id, sector.id)}>{sector.name}</a>
-    <div>{sector.climbs.map(item =>
+    <OrderList items={sector.climbs} onOrder={onOrder} className="route-list" label="Climb order">{sector.climbs.map(item =>
       <a key={item.id} href={linkTo(crag.id, sector.id, item.id)} aria-current={item === climb ? 'page' : undefined}>
         <span>{item.name}</span><small>{item.grade}</small>
       </a>
-    )}</div>
+    )}</OrderList>
   </nav>;
 }

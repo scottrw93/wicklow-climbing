@@ -187,3 +187,12 @@ export function entryPhotos(entry, sharedLines) {
   }
   return { topos, gallery: [...gallery.values()], editable };
 }
+
+export function faceLabel(photo, index, lines) {
+  const numbers = (lines ?? []).map(line => line.routeNumber)
+    .filter(Number.isInteger).sort((a, b) => a - b);
+  const consecutive = numbers.length > 1 && numbers.at(-1) - numbers[0] === numbers.length - 1;
+  const range = consecutive ? `${numbers[0]}–${numbers.at(-1)}` : numbers.join(', ');
+  const label = photo.caption?.split(', ').at(-1) || photo.alt || `View ${index + 1}`;
+  return { label: label[0].toUpperCase() + label.slice(1), range };
+}

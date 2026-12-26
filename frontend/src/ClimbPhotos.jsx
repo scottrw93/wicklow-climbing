@@ -142,12 +142,12 @@ function TopoViewer({ photo, size, lines, onRoute, onClose }) {
   );
 }
 
-export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, onSave, fitOnScreen, routeNumber, relatedLines = [] }) {
+export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, onSave, onBack, fitOnScreen, routeNumber, relatedLines = [] }) {
   const frame = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState(() => imageSize(previews.get(photo.src)));
   const [failed, setFailed] = useState(false);
-  const [draft, setDraft] = useState(null);
+  const [draft, setDraft] = useState(() => onBack ? photo.topo?.points ?? [] : null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   // The image and canvas stay mounted across routes. Drawing state belongs
@@ -202,14 +202,13 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
     setDraft([...draft, pointAt(event)]);
   }
 
-  async function save(remove = false) {
-    if (remove && !confirm('Remove this topo line from the draft?')) return;
+  async function save() {
     setSaving(true);
     setMessage('');
     try {
-      await onSave(photo.src, remove ? null : draft);
+      await onSave(photo.src, draft);
       setDraft(null);
-      setMessage(remove ? 'Line removed.' : savedMessage);
+      setMessage(savedMessage);
     } catch (error) {
       setMessage(error.message || 'Could not save the topo. Try again.');
     } finally {
@@ -243,15 +242,13 @@ export function ClimbPhoto({ entryKey, photo, onRoute, onPreview, previewRoute, 
                 onDoubleClick={() => setDraft(draft.filter((_, index) => index !== i))} />)}
             </div>}
           </div>
-          {!isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
-          {size && onSave && <div className="topo-actions">
+          {!onBack && !isTopo && photo.caption && <figcaption>{photo.caption}</figcaption>}
+          {size && onSave && (onBack || photo.topo?.points?.length > 0) && <div className="topo-actions">
+            {onBack ? <button type="button" disabled={saving} onClick={onBack}>Change photo</button> :
             <button type="button" disabled={saving} onClick={() => { setMessage(''); setDraft(editing ? null : photo.topo?.points ?? []); }}>
-              {editing ? 'Cancel' : photo.topo ? 'Edit line' : 'Draw topo'}
-            </button>
-            {editing && photo.topo && <>
-              <button type="button" onClick={() => setDraft([])}>Redraw</button>
-              <button type="button" onClick={() => save(true)}>Remove line</button>
-            </>}
+              {editing ? 'Cancel' : 'Edit line'}
+            </button>}
+            {editing && photo.topo && <button type="button" disabled={saving} onClick={() => setDraft([])}>Redraw</button>}
             {editing && <button type="button" disabled={saving || !draft.length}
               onClick={() => setDraft(draft.slice(0, -1))}>Undo point</button>}
             {editing && <button type="button" disabled={saving || draft.length < 2} onClick={() => save()}>

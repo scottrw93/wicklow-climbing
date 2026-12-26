@@ -2,7 +2,7 @@ const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const draftKey = 'wicklow.draft.v1';
 
 function link(value) {
-  const path = value.trim();
+  const path = (value ?? '').trim();
   if (!path || /^\/(?![\/\\])/.test(path)) return path;
   if (/^https?:\/\//i.test(path) && URL.canParse(path)) return path;
   throw new Error('Use an HTTP(S) URL or a path starting with /.');
@@ -21,7 +21,7 @@ export function editDetails(entry, changes) {
   if (next.topoNumber != null && (!Number.isInteger(next.topoNumber) || next.topoNumber < 1))
     throw new Error('Use a positive whole number for the topo.');
   if (changes.details) next.details = changes.details.map(row => {
-    const label = row.label.trim(), text = row.text.trim(), url = link(row.url);
+    const label = row.label.trim(), text = (row.text ?? '').trim(), url = link(row.url);
     if (!label || !(text || url)) throw new Error('Each detail needs a label and text or a link.');
     return url ? { label, text, url } : { label, text };
   });
@@ -150,4 +150,35 @@ export function newEntry(kind, fields, siblings) {
   }
   if (fields.description?.trim()) entry.description = fields.description.trim();
   return entry;
+}
+
+// A shared face has one photo per entry. Only the selected route owns its line.
+export function attachTopo(entry, photo, points) {
+  const photos = entry.photos ?? [];
+  const existing = photos.find(item => item.src === photo.src);
+  if (!points && !existing) return entry;
+  if (points && (points.length < 2 || points.length > 512)) throw new Error('Use 2 to 512 points.');
+  const { src, alt, isTopo } = photo;
+  const item = existing ? { ...existing } : { src, alt, ...(isTopo ? { isTopo } : {}) };
+  if (points) item.topo = { draft: true, points };
+  else delete item.topo;
+  return { ...entry, photos: existing ? photos.map(p => p === existing ? item : p) : [...photos, item] };
+}
+
+export function attachRouteTopo(sector, climbId, photo, points) {
+  const route = sector.climbs.find(item => item.id === climbId);
+  if (!route) throw new Error('Choose a climb in this sector.');
+  const updated = attachTopo(route, photo, points);
+  const next = { ...sector, climbs: sector.climbs.map(item => item === route ? updated : item) };
+  if (points && !sector.photos?.some(item => item.src === photo.src)) {
+    next.photos = [...(sector.photos ?? []), { src: photo.src, alt: photo.alt }];
+  }
+  return next;
+}
+
+export function moveItem(items, from, to) {
+  const ordered = [...items];
+  const [item] = ordered.splice(from, 1);
+  ordered.splice(to, 0, item);
+  return ordered;
 }

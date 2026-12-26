@@ -20,11 +20,14 @@ Entries are nested as **region → crag → sector**, with boulders, cliffs and 
 
 Crag and sector coordinates place pins. A sector without confirmed coordinates can omit them and remain browsable in the list. Each climb records its grade system, difficulty, discipline, rock feature, start and line. The current guide uses French sport grades at Luggala and UK trad grades at Lough Dan. Climbs can also have coordinates. The regional map fits the crags in the catalogue.
 
-Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Open an entry and select **Edit crag details**, **Edit sector details**, **Edit boulder details**, or **Edit climb details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
+Editing is available in desktop windows at least 721 pixels wide with a mouse or trackpad. Select **Edit → Start editing** on the website or locally. Click a name, grade or any field with a pencil to edit it in place. Select **Add detail** for extra notes and links. Photo captions and alt text are editable under **Photo details**. Boulders and cliffs are listed on sector pages and have their own map labels. The editor supports names, descriptions, labelled information such as access or approach links, photo references and captions, and route fields such as grade, start, line, length and topo number.
+
+Save with Ctrl+Enter or ⌘+Enter, or press Escape to cancel. Use the add button beside each section heading. The bin beside an entry or photo removes it from your draft after confirmation. Photos shared from a sector are managed on that sector’s page. **Save & add another** keeps the same parent for batch entry.
 
 1. On the home page, choose **+ Add crag**. Inside a crag, choose **+ Add sector**. Inside a sector, choose **+ Add climb** or **+ Add boulder**. Creating a climb from a boulder links it automatically. Set **Boulder or cliff** to change the link.
 2. After creation, click the map or paste a latitude and longitude pair into either coordinate field. Select **Save location**. Close the location editor to skip placement. Use **Add parking** on a crag map to place the parking pin.
-3. **Organise** changes list order, moves entries to another parent or removes them. Moving to a different parent changes the share link. Renaming preserves it. **Review → Undo last save** can step back through up to ten saves in this tab before reload.
+3. Drag the six-dot handles to reorder crags, sectors, boulders, climbs, notes and photos. To use the keyboard, focus a handle and press ↑ or ↓. Clear search filters first. Reordering preserves links and explicit topo numbers. The list next to a climb’s topo also supports reordering.
+4. **Organise** changes list order, moves entries to another parent or removes them. Moving to a different parent changes the share link. Renaming preserves it. **Review → Undo last save** can step back through up to ten saves in this tab before reload.
 
 **Save changes** stores a draft in this browser’s local storage, including a copy of the original guide. Select **Review** to see edited fields or switch back to the published guide. After a reload, choose **Draft → Resume editing**. Download a backup before clearing site data or changing devices. Each origin has its own draft.
 
@@ -44,9 +47,11 @@ In desktop edit mode, open a crag, sector, boulder or climb and choose **Add pho
 
 For files already in `frontend/public/photos/`, use **Add by URL or path** with a path such as `/photos/st-kevins-slab.jpeg` or an HTTPS image URL. Add alt text and an optional caption. Select **Photo has printed topo markings** for an annotated image to give it a full-size topo link. Saved drawn lines follow the photo’s path or URL.
 
-For a gallery photo, select **Edit topos** first. Use **Draw topo** to place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in your browser draft.
+When adding a climb, select a face or choose to upload a photo, then use **Create & draw topo**. This is the only time you can add a new line. The sector and climb share the image and the climb owns the line.
 
-Choose **Edit line** to drag saved points, double-click a point to delete it, redraw the line or remove it. In the details editor, choose **Reuse a photo** to share an existing image without copying another route’s line. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines appear automatically. Select a route line, start number or finish marker on a shared topo to open that climb. Tap the current route or empty rock to enlarge the photo.
+Place points from the start to the finish. **Save topo** writes the line as a draft to that photo's `topo` field in your browser draft.
+
+Choose **Edit line** to drag saved points, double-click a point to delete it or redraw the line. In the details editor, choose **Reuse a photo** to share an existing image without copying another route’s line. Each point is `[x, y]` measured from the top left as a fraction of the image size. Saved lines appear automatically. Select a route line, start number or finish marker on a shared topo to open that climb. Tap the current route or empty rock to enlarge the photo.
 
 ## Install the web app
 

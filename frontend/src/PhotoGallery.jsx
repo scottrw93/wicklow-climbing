@@ -1,6 +1,5 @@
 import GuideImage from './GuideImage.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ClimbPhoto } from './ClimbPhotos.jsx';
 import './gallery.css';
 
 function Picture({ photo, lazy = false }) {
@@ -79,19 +78,15 @@ function Lightbox({ name, photos, initial, close }) {
   </dialog>;
 }
 
-export default function PhotoGallery({ name, photos, editable, onSave }) {
+export default function PhotoGallery({ name, photos, editor }) {
   const [opened, setOpened] = useState(null);
-  const [drawing, setDrawing] = useState(false);
-  if (!photos.length) return null;
+  if (!photos.length && !editor) return null;
   return <section className="gallery" aria-label="Photos">
     <div className="gallery-header">
       <h2>Photos</h2>
-      {onSave && editable.length > 0 && <button type="button" onClick={() => setDrawing(!drawing)}>
-        {drawing ? 'Back to gallery' : 'Edit topos'}
-      </button>}
+      {editor}
     </div>
-    {drawing && editable.length ? editable.map(photo => <ClimbPhoto key={photo.src} photo={photo} onSave={onSave} />)
-      : <div className="gallery-grid" data-count={Math.min(3, photos.length)}>
+    {photos.length > 0 && <div className="gallery-grid" data-count={Math.min(3, photos.length)}>
         {photos.slice(0, 3).map((photo, i) => <button type="button" key={photo.src}
           aria-label={`Open photo ${i + 1} of ${photos.length}: ${photo.alt || photo.caption || name}`}
           aria-haspopup="dialog" onClick={() => setOpened(i)}>
