@@ -29,6 +29,7 @@
         {
           "id": "north-gully",
           "name": "North Gully",
+          "approachMinutes": 40,
           "latitude": 53.1083056,
           "longitude": -6.2754722,
           "details": [

@@ -125,3 +125,28 @@ test('submissions require a single grade matching the climb type and system', ()
   climb.gradeSystem = 'Font';
   assert.throws(() => validateGuide(guide));
 });
+
+test('approach paths and walking times round-trip on crags and sectors', async () => {
+  const guide = structuredClone(base);
+  const area = guide.crags[0];
+  const path = { type: 'LineString', coordinates: [[-6.3, 53.1], [-6.29, 53.12]] };
+  for (const entry of [area, area.sectors[0]]) {
+    entry.approachPath = path;
+    entry.approachMinutes = 35;
+  }
+  const restored = applyPatch(base, await makePatch(base, guide));
+  assert.deepEqual(restored, guide);
+  validateGuide(restored);
+  for (const time of [0, -1, 2.5, '40', 1441]) {
+    area.approachMinutes = time;
+    assert.throws(() => validateGuide(guide));
+  }
+  delete area.approachMinutes;
+  for (const coordinates of [[], [[0,0]], [[0,0],[0,0]], [[1,1],[2,91]], [[1,1],['2',3]]]) {
+    area.approachPath = { type: 'LineString', coordinates };
+    assert.throws(() => validateGuide(guide));
+  }
+  delete area.approachPath;
+  area.sectors[0].climbs[0].approachPath = path;
+  assert.throws(() => validateGuide(guide));
+});

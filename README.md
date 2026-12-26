@@ -85,6 +85,14 @@ Click or tap the map to place the pin, or enter latitude and longitude in decima
 
 Climb pins are clickable and use `topoNumber` when available, or the climb’s position in its sector. Each pin uses the saved climb coordinates. When no climbs have individual coordinates, the sector pin stays visible at high zoom. Use the numbered topo to locate each start.
 
+### Walking approaches
+
+Open a crag or sector in desktop edit mode. Under **Approach**, enter the estimated one-way walking time in minutes. Use the existing approach notes for directions and access information.
+
+Choose **Draw path**. Click the starting point or choose **Start at parking** when available. Click each turn in order. Use **Undo** or **Redraw** to correct the path, then click the destination or use the saved destination pin. **Save path** adds a GeoJSON LineString to the draft. The displayed distance follows the drawn line and ignores elevation. Walking times are entered separately.
+
+Each crag and sector can have its own path. Readers can use **Show path** to open and fit the map. Only add routes you have verified.
+
 ### Draw map outlines
 
 Open a crag or sector in edit mode. Open the map. Then select **Edit map outlines**.

@@ -233,3 +233,13 @@ h2 { font-size: 16px; margin: 0; font-weight: 750; }
   .reader .route-layout #entry-topo .topo-image-selection { margin-bottom: 10px; }
   .reader .climb-detail > .route-layout .topo-stage { touch-action: auto; }
 }
+
+.approach {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin: 12px 0 16px; padding: 9px 12px; border-radius: 10px;
+  background: #edf2e6; color: #234438; font-size: 13px;
+}
+.approach .section-add { margin-left: auto; background: var(--surface); }
+.approach .quick-text { margin: 0; }
+.approach form { flex-basis: 100%; }
+.approach .quick-text > button { padding: 4px; }

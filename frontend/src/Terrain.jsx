@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AttributionControl, GeolocateControl, Map as MapLibreMap, Marker, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import MapOutlineEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
+import MapShapeEditor, { outlineFeatures, outlineLayers, useOutlineLayers } from './MapOutlines.jsx';
 import MapLocationEditor from './MapLocationEditor.jsx';
 import { climbNumber, coordinatesLink, hasCoordinates } from './climbMarkers.js';
 import { climbZoom, sectorZoom } from './mapZoom.js';
@@ -66,7 +66,7 @@ function addMarker(map, item, category, selected, onSelect, number, offset = 0) 
     .addTo(map);
 }
 
-export default function Terrain({ allCrags, groups, crag, sector, climb, onHideMap, onCrag, onSector, onClimb, onSaveOutline, onSaveLocation, onSaveParking, openEditor, setEditor }) {
+export default function Terrain({ allCrags, groups, crag, sector, climb, onHideMap, onCrag, onSector, onClimb, onSaveOutline, onSaveApproach, pathFocus, onSaveLocation, onSaveParking, openEditor, setEditor }) {
   const element = useRef(null);
   const map = useRef(null);
   const pendingFit = useRef(false);
@@ -81,7 +81,10 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onHideM
     ? `${sectorScope}/parking/${coordinates(crag.parking)}` : sectorScope;
   const editorScope = climb ? `${fitScope}/${climb.id}` : fitScope;
   const editingArea = openEditor === 'outline' ? sector ?? crag : null;
-  const outlines = useMemo(() => outlineFeatures(groups, editingArea), [groups, editingArea]);
+  const path = (sector ?? crag)?.approachPath;
+  const drawingPath = openEditor === 'approach';
+  const outlines = useMemo(() => outlineFeatures(groups, editingArea, drawingPath ? null : path),
+    [groups, editingArea, drawingPath, path]);
   const locationLabel = climb ? 'climb' : sector ? 'sector' : 'crag';
 
   useEffect(() => {
@@ -150,7 +153,8 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onHideM
       const boundary = (sector ?? crag)?.outline?.coordinates?.[0];
       const mapped = boundary?.length ? [...boundary]
         : sectorPoints.length ? sectorPoints : points.filter(hasCoordinates).map(coordinates);
-      if (!sector && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
+      if (path) mapped.push(...path.coordinates);
+      if ((!sector || drawingPath) && hasCoordinates(crag?.parking)) mapped.push(coordinates(crag.parking));
       if (mapped.every(([longitude, latitude]) => longitude === mapped[0][0] && latitude === mapped[0][1])) {
         const hasClimbDetail = sector?.climbs.some(hasCoordinates);
         const zoom = !mapped.length ? 10 : hasClimbDetail ? climbZoom + 1 : crag ? 15 : 10;
@@ -169,7 +173,11 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onHideM
       fittedScope.current = fitScope;
       fit.current();
     }
-  }, [allCrags, crag, sector, fitScope]);
+  }, [allCrags, crag, sector, fitScope, drawingPath, path]);
+
+  useEffect(() => {
+    if (pathFocus) fit.current?.();
+  }, [pathFocus]);
 
   useOutlineLayers(map.current, 'guide-outlines', outlines, outlineLayers);
 
@@ -266,7 +274,9 @@ export default function Terrain({ allCrags, groups, crag, sector, climb, onHideM
           onClick={() => toggleEditor('location')}>
           {openEditor === 'location' ? 'Close location editor' : `${hasCoordinates(entry) ? 'Edit' : 'Add'} ${locationLabel} location`}
         </button>}
-        {openEditor === 'outline' && onSaveOutline && <MapOutlineEditor key={editorScope} map={map.current}
+        {drawingPath && onSaveApproach && <MapShapeEditor key={'approach-' + editorScope} map={map.current}
+          approach crag={crag} sector={sector} onSave={onSaveApproach} close={() => setEditor(null)} ready={status === 'ready'} />}
+        {openEditor === 'outline' && onSaveOutline && <MapShapeEditor key={editorScope} map={map.current}
           crag={crag} sector={sector} onSave={onSaveOutline} ready={status === 'ready'} />}
         {openEditor === 'location' && onSaveLocation && <MapLocationEditor key={editorScope}
           map={map.current} entry={entry} onSave={onSaveLocation} />}

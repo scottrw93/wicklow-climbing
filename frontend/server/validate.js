@@ -1,3 +1,4 @@
+import { validMinutes, validPath } from '../src/approach.js';
 import { gradeSystems, validGrade } from '../src/grades.js';
 
 function check(ok) {
@@ -36,7 +37,7 @@ function points(list, geo) {
   if (geo) check(list[0][0] === list.at(-1)[0] && list[0][1] === list.at(-1)[1]);
 }
 const extra = {
-  crags: 'parking sectors', sectors: 'rocks climbs', rocks: '',
+  crags: 'parking sectors approachMinutes approachPath', sectors: 'rocks climbs approachMinutes approachPath', rocks: '',
   climbs: 'type grade gradeSystem feature lengthMetres topoNumber start line rockId',
 };
 function entries(list, kind, parent) {
@@ -55,6 +56,11 @@ function entries(list, kind, parent) {
       fields(item.parking, 'latitude longitude note');
       coords(item.parking);
       if ('note' in item.parking) text(item.parking.note, 1000, false);
+    }
+    if ('approachMinutes' in item) check(validMinutes(item.approachMinutes));
+    if ('approachPath' in item) {
+      fields(item.approachPath, 'type coordinates');
+      check(validPath(item.approachPath));
     }
     if ('outline' in item) {
       fields(item.outline, 'type coordinates');

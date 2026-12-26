@@ -1,3 +1,4 @@
+import Approach from './Approach.jsx';
 import { GradeEditor } from './GradeFields.jsx';
 import CreateDialog from './CreateEntry.jsx';
 import { QuickText } from './QuickEdit.jsx';
@@ -107,6 +108,7 @@ function App() {
   const pendingDraw = useRef(null);
   const [tool, setTool] = useState(null);
   useEffect(() => { if (!canEdit) setTool(null); }, [canEdit]);
+  const [pathFocus, setPathFocus] = useState(0);
   const [mapTool, setMapTool] = useState(null);
   useEffect(() => { if (!canEdit) setMapTool(null); }, [canEdit]);
   const [showClimbMap, setShowClimbMap] = useState(false);
@@ -280,6 +282,12 @@ function App() {
     : guideDetails} />;
   const { topos: topoPhotos, gallery, editable } = entryPhotos(detailEntry, sharedLines);
   const sectorPage = Boolean(sector && !climb && topoPhotos.length);
+  function showApproach(draw) {
+    if (sectorPage) setSectorView('map');
+    else if (!desktop) openMap();
+    setPathFocus(n => n + 1);
+    if (draw) setMapTool({ path: selectionPath, mode: 'approach' });
+  }
   const mobileView = sectorPage ? (sectorView === 'map' ? 'map' : 'list') : guideView;
   useGuidePosition(selectionPath, mobileView, detailEntry?.name, status === 'ready');
   // Returning from a climb should bring back its side of a multi-photo sector.
@@ -387,6 +395,8 @@ function App() {
             || (sector ? `Climbs in ${sector.name}.` : !crag && status === 'ready' ? `${plural(crags.length, 'crag')} · ${plural(crags.flatMap(area => area.sectors).length, 'sector')} · ${plural(allClimbs.length, 'climb')}` : '')}</p>}
 
           {canEdit && detailEntry && !climb && <QuickText key={'text-' + selectionPath} entry={detailEntry} label="Description" field="description" save={saveEntry} />}
+          {crag && !climb && <Approach key={'approach-' + selectionPath} entry={detailEntry} save={canEdit ? saveEntry : null}
+            showPath={() => showApproach(false)} drawPath={() => showApproach(true)} />}
           {guide?.isDemo && <div className="demo"><strong>Demo guide</strong><span>Contains sample climbs and locations.</span></div>}
           {climb ? (
             <article className="climb-detail">
@@ -507,6 +517,10 @@ function App() {
               openEditor={canEdit && mapTool?.path === selectionPath ? mapTool.mode : null}
               setEditor={mode => setMapTool(mode ? { path: selectionPath, mode } : null)}
               onSaveParking={canEdit && crag && !sector ? saveParking : undefined}
+              pathFocus={pathFocus}
+              onSaveApproach={canEdit && crag && !climb ? shape => saveEntry({
+                approachPath: shape.remove ? null : { type: 'LineString', coordinates: shape.points }
+              }) : undefined}
               onSaveOutline={canEdit && crag && !climb ? saveOutline : undefined}
               onSaveLocation={canEdit && crag ? saveLocation : undefined} />
           </Suspense>}

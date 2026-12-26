@@ -1,3 +1,4 @@
+import { validMinutes, validPath } from './approach.js';
 import { gradeSystems, validGrade } from './grades.js';
 
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -23,6 +24,9 @@ export function editDetails(entry, changes) {
   for (const key of ['name', 'feature']) {
     if (key in changes && !next[key]) throw new Error('Fill in all required fields.');
   }
+  if (next.approachMinutes != null && !validMinutes(next.approachMinutes))
+    throw new Error('Enter a walking time of 1 to 1440 whole minutes.');
+  if (next.approachPath && !validPath(next.approachPath)) throw new Error('Draw a path with 2 to 512 points.');
   if (next.lengthMetres != null && !(next.lengthMetres > 0)) throw new Error('Length must be positive.');
   if (next.topoNumber != null && (!Number.isInteger(next.topoNumber) || next.topoNumber < 1))
     throw new Error('Use a positive whole number for the topo.');
