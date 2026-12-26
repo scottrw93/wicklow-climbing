@@ -349,1362 +349,6 @@
       ]
     },
     {
-      "id": "lough-dan",
-      "name": "Lough Dan",
-      "description": "Coarse-grained granite buttresses on the south-facing slopes of Knocknacloghoge, above the Inchavore floodplain at the northern end of Lough Dan.",
-      "latitude": 53.080688,
-      "longitude": -6.298098,
-      "details": [
-        {
-          "label": "Crag layout",
-          "text": "The Main Buttress has west, south and east faces. The Denizens of Old slab sits west of the main buttress above the floodplain."
-        },
-        {
-          "label": "Approach",
-          "text": "There are three approaches. Both the southern and western approaches cross the Inchavore River. The old southern ford has changed. Check current access and river conditions before choosing an approach."
-        },
-        {
-          "label": "Climbing style",
-          "text": "The west and south faces offer short, steep routes. The east face is less steep, with traverses and thinner climbing."
-        }
-      ],
-      "sectors": [
-        {
-          "id": "main-buttress-west",
-          "name": "Main Buttress West Face",
-          "description": "Steep granite, with grooves and cracks rising through the left and right sections of the west face.",
-          "details": [],
-          "photos": [
-            {
-              "src": "/photos/lough-dan/hat-trick-clean.webp",
-              "alt": "Annotated topo of Lough Dan, Main Buttress west face, left side",
-              "caption": "Main Buttress west face, left side",
-              "isTopo": true
-            },
-            {
-              "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-              "alt": "Annotated topo of Lough Dan, Main Buttress west face, right side",
-              "caption": "Main Buttress west face, right side",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "chuckling-pig",
-              "name": "Chuckling Pig",
-              "grade": "VS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 20,
-              "topoNumber": 1,
-              "start": "Start below the broken groove about 5 m right of the holly.",
-              "line": "Climb the broken groove until you can break right onto the slab below the tree. Pass the tree and continue towards the corner, then take the overhanging wall on the right to finish.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/hat-trick-clean.webp",
-                  "alt": "Rock face at the start of Chuckling Pig, Lough Dan",
-                  "caption": "Chuckling Pig",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.0564,
-                        0.6866
-                      ],
-                      [
-                        0.1369,
-                        0.4854
-                      ],
-                      [
-                        0.1498,
-                        0.2678
-                      ],
-                      [
-                        0.2276,
-                        0.0319
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "S. R. Young and D. Walsh, 5 May 1974."
-                }
-              ]
-            },
-            {
-              "id": "the-circus-animals-desertion",
-              "name": "The Circus Animals’ Desertion",
-              "grade": "E3 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 12,
-              "topoNumber": 2,
-              "start": "Start below the overhanging groove to the right of the slanting ramp.",
-              "line": "Take the left-slanting ramp just far enough to swing into the hanging groove. Follow the groove directly. Its continuous overhang makes this short line strenuous.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/hat-trick-clean.webp",
-                  "alt": "Rock face at the start of The Circus Animals’ Desertion, Lough Dan",
-                  "caption": "The Circus Animals’ Desertion",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4974,
-                        0.7634
-                      ],
-                      [
-                        0.5311,
-                        0.6976
-                      ],
-                      [
-                        0.5026,
-                        0.6445
-                      ],
-                      [
-                        0.4948,
-                        0.4434
-                      ],
-                      [
-                        0.6064,
-                        0.3574
-                      ],
-                      [
-                        0.2328,
-                        0.0264
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "C. Ó Cofaigh and J. Lyons, 2 September 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "exiles",
-              "name": "Exiles",
-              "grade": "E4 6b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 12,
-              "topoNumber": 3,
-              "start": "Share the start of The Circus Animals’ Desertion.",
-              "line": "Follow The Circus Animals’ Desertion to the bulge. Leave the shared groove on the right and climb the overhanging crack to reach the easier upper rock.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/hat-trick-clean.webp",
-                  "alt": "Rock face at the start of Exiles, Lough Dan",
-                  "caption": "Exiles",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5,
-                        0.7725
-                      ],
-                      [
-                        0.5363,
-                        0.6939
-                      ],
-                      [
-                        0.5052,
-                        0.6573
-                      ],
-                      [
-                        0.5882,
-                        0.5055
-                      ],
-                      [
-                        0.6271,
-                        0.4818
-                      ],
-                      [
-                        0.6712,
-                        0.3903
-                      ],
-                      [
-                        0.2406,
-                        0.0245
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "H. Hebblethwaite, summer 1994."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "hat-trick",
-              "name": "Hat Trick",
-              "grade": "S 4a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 26,
-              "topoNumber": 4,
-              "start": "Start on the left side of the slab just right of The Circus Animals’ Desertion.",
-              "line": "Start on the left of the slab, where a large crack is visible near its right edge. Traverse across the slab to gain the arête, then follow the slab above, moving left around the heather patch before finishing on better holds.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/hat-trick-clean.webp",
-                  "alt": "Rock face at the start of Hat Trick, Lough Dan",
-                  "caption": "Hat Trick",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5104,
-                        0.7872
-                      ],
-                      [
-                        0.6064,
-                        0.7451
-                      ],
-                      [
-                        0.8165,
-                        0.7415
-                      ],
-                      [
-                        0.9047,
-                        0.7195
-                      ],
-                      [
-                        0.9384,
-                        0.6573
-                      ],
-                      [
-                        0.2354,
-                        0.0282
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "S. R. Young and D. Walsh, 5 May 1974."
-                }
-              ]
-            },
-            {
-              "id": "excitable-boy",
-              "name": "Excitable Boy",
-              "grade": "E4 6a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 5,
-              "start": "Start below the block-filled overhanging gully left of Little Oak Crack.",
-              "line": "The route takes the flake crack through the bulging granite wall left of Little Oak Crack. From the gully with jammed blocks, traverse right along the diagonal crack to a rest at its junction with the crack running up and left. Layback the upper crack through the bulge to the larger finishing holds.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-                  "alt": "Rock face at the start of Excitable Boy, Lough Dan",
-                  "caption": "Excitable Boy",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.0729,
-                        0.5805
-                      ],
-                      [
-                        0.1393,
-                        0.2915
-                      ],
-                      [
-                        0.1185,
-                        0.1544
-                      ],
-                      [
-                        0.0925,
-                        0.0831
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and J. Dugdale, 22 August 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "little-oak-crack",
-              "name": "Little Oak Crack",
-              "grade": "E1 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 6,
-              "start": "Start beneath the undercut crack with a small tree on the left side of the white wall.",
-              "line": "Pull into the undercut crack and gain the niche. Climb past the smaller overhang and tree, using the rest to the left before taking the crack on the right to finish.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-                  "alt": "Rock face at the start of Little Oak Crack, Lough Dan",
-                  "caption": "Little Oak Crack",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.1719,
-                        0.9535
-                      ],
-                      [
-                        0.263,
-                        0.6664
-                      ],
-                      [
-                        0.2266,
-                        0.5092
-                      ],
-                      [
-                        0.2357,
-                        0.4232
-                      ],
-                      [
-                        0.2201,
-                        0.3135
-                      ],
-                      [
-                        0.3073,
-                        0.052
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and D. Wall, 6 August 1989, first recorded ascent. Earlier climbers are uncertain."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "little-oak-direct",
-              "name": "Little Oak Direct",
-              "grade": "E4 6b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 7,
-              "start": "Share the lower crack of Little Oak Crack.",
-              "line": "Follow Little Oak Crack through the lower section. Continue directly through the steep upper bulge right of the normal finishing crack.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-                  "alt": "Rock face at the start of Little Oak Direct, Lough Dan",
-                  "caption": "Little Oak Direct",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.1745,
-                        0.9389
-                      ],
-                      [
-                        0.263,
-                        0.6609
-                      ],
-                      [
-                        0.2214,
-                        0.5128
-                      ],
-                      [
-                        0.2357,
-                        0.4122
-                      ],
-                      [
-                        0.3477,
-                        0.2861
-                      ],
-                      [
-                        0.3984,
-                        0.1306
-                      ],
-                      [
-                        0.375,
-                        0.041
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "R. Browner, summer 1996."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "surfs-up",
-              "name": "Surfs Up",
-              "grade": "E4 6a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 8,
-              "start": "Start below the white wall, just left of the cave and a few metres right of Little Oak Crack.",
-              "line": "Climb the white wall to the broad flat hold. Move right to the flake, then step back left into the hanging groove. Finish up the groove to the tree on the right.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
-                  "alt": "Rock face at the start of Surfs Up, Lough Dan",
-                  "caption": "Surfs Up",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4115,
-                        0.9901
-                      ],
-                      [
-                        0.3997,
-                        0.6774
-                      ],
-                      [
-                        0.569,
-                        0.4561
-                      ],
-                      [
-                        0.4531,
-                        0.4031
-                      ],
-                      [
-                        0.4635,
-                        0.0867
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and H. Hebblethwaite, 26 August 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★★"
-                }
-              ]
-            }
-          ],
-          "latitude": 53.080665,
-          "longitude": -6.298093
-        },
-        {
-          "id": "main-buttress-south",
-          "name": "Main Buttress South Face",
-          "description": "The steep south-facing wall, with short cracks, grooves and arêtes.",
-          "details": [],
-          "photos": [
-            {
-              "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-              "alt": "Annotated topo of Lough Dan, Main Buttress south face",
-              "caption": "Main Buttress south face",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "squall",
-              "name": "Squall",
-              "grade": "E1 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 1,
-              "start": "Start from the top of the large block below the hanging groove on the south face.",
-              "line": "Set off from the large block and move left onto the exposed arête. Pull into the hanging groove above and follow it, on easier ground, to the holly-tree stance.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-                  "alt": "Rock face at Squall on Lough Dan’s Main Buttress South Face",
-                  "caption": "Squall",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.2378,
-                        0.8479
-                      ],
-                      [
-                        0.1261,
-                        0.7735
-                      ],
-                      [
-                        0.1212,
-                        0.41
-                      ],
-                      [
-                        0.1601,
-                        0.2404
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "T. Burke and J. Stark, 26 August 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★"
-                }
-              ]
-            },
-            {
-              "id": "jet-stream",
-              "name": "Jet Stream",
-              "grade": "E1 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 2,
-              "start": "Share Squall’s start on the large block.",
-              "line": "Start as for Squall above the large block. Gain the hanging groove directly and follow the arête above it to the finish.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-                  "alt": "Rock face at Jet Stream on Lough Dan’s Main Buttress South Face",
-                  "caption": "Jet Stream",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.2947,
-                        0.8326
-                      ],
-                      [
-                        0.2327,
-                        0.5179
-                      ],
-                      [
-                        0.185,
-                        0.4686
-                      ],
-                      [
-                        0.1563,
-                        0.3886
-                      ],
-                      [
-                        0.1778,
-                        0.3155
-                      ],
-                      [
-                        0.2184,
-                        0.2899
-                      ],
-                      [
-                        0.2279,
-                        0.1998
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Price and H. Hebblethwaite, 1985."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★"
-                }
-              ]
-            },
-            {
-              "id": "lightning-crack",
-              "name": "Lightning Crack",
-              "grade": "E2 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 3,
-              "start": "Start on the block ledge about 2 m right of Squall, below the zig-zag finger crack.",
-              "line": "Follow the zig-zag finger crack, trending slightly left to the sloping ledge and better holds. Link the short cracks above to reach the arête and holly tree.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-                  "alt": "Rock face at Lightning Crack on Lough Dan’s Main Buttress South Face",
-                  "caption": "Lightning Crack",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5382,
-                        0.8361
-                      ],
-                      [
-                        0.5263,
-                        0.5758
-                      ],
-                      [
-                        0.4356,
-                        0.5349
-                      ],
-                      [
-                        0.4308,
-                        0.4499
-                      ],
-                      [
-                        0.2828,
-                        0.2253
-                      ],
-                      [
-                        0.2947,
-                        0.1947
-                      ],
-                      [
-                        0.2613,
-                        0.164
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "H. Hebblethwaite and J. Price, 1985."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "archaos",
-              "name": "Archaos",
-              "grade": "E6 6b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 18,
-              "topoNumber": 4,
-              "start": "Share the start of Lightning Crack.",
-              "line": "Follow Lightning Crack to the jug a couple of metres up, then move right and climb to the rest in the dark break shared with Storm Cloud. Traverse right to a sidepull and gain the overhanging groove. Follow the crux groove into the steep upper finish. Finish at the tree or climb the slab directly.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-                  "alt": "Rock face at Archaos on Lough Dan’s Main Buttress South Face",
-                  "caption": "Archaos",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.531,
-                        0.8241
-                      ],
-                      [
-                        0.5239,
-                        0.5638
-                      ],
-                      [
-                        0.6408,
-                        0.4703
-                      ],
-                      [
-                        0.9081,
-                        0.3257
-                      ],
-                      [
-                        0.9248,
-                        0.2491
-                      ],
-                      [
-                        0.7745,
-                        0.1368
-                      ],
-                      [
-                        0.784,
-                        0.0007
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and J. Dugdale, 31 August 1990, recorded as a redpoint."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★★"
-                }
-              ]
-            },
-            {
-              "id": "storm-cloud",
-              "name": "Storm Cloud",
-              "grade": "E3 6a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 16,
-              "topoNumber": 5,
-              "start": "Start a few metres right of Lightning Crack at the diagonal flake system.",
-              "line": "Follow the flake fault diagonally left to the horizontal undercut shared with Archaos. Pass the small bulge and take the wide crack leaning left, finishing just right of Lightning Crack at the holly tree.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
-                  "alt": "Rock face at Storm Cloud on Lough Dan’s Main Buttress South Face",
-                  "caption": "Storm Cloud",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.9487,
-                        0.6744
-                      ],
-                      [
-                        0.7148,
-                        0.4141
-                      ],
-                      [
-                        0.4928,
-                        0.3597
-                      ],
-                      [
-                        0.3473,
-                        0.1385
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "T. Burke, 27 August 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            }
-          ],
-          "latitude": 53.080507,
-          "longitude": -6.297982
-        },
-        {
-          "id": "main-buttress-east",
-          "name": "Main Buttress East Face",
-          "description": "The more slabby east face, where several routes cross or branch from the same features.",
-          "details": [],
-          "photos": [
-            {
-              "src": "/photos/lough-dan/main-buttress-east-clean.webp",
-              "alt": "Annotated topo of Lough Dan, Main Buttress east face",
-              "caption": "Main Buttress east face",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "sidewinder",
-              "name": "Sidewinder",
-              "grade": "E1 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 35,
-              "topoNumber": 1,
-              "start": "Start on the grassy patch at the lowest point of the east face.",
-              "line": "Climb the middle of the east face to the horizontal crack around 5 m up. Traverse right with a slight rise to the white streak above the turf ledge, then continue to the hidden stance. Follow the rightward crack before taking the upper wall directly.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
-                  "alt": "Rock face at Sidewinder on Lough Dan’s Main Buttress East Face",
-                  "caption": "Sidewinder",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.1801,
-                        0.9938
-                      ],
-                      [
-                        0.2041,
-                        0.9291
-                      ],
-                      [
-                        0.1514,
-                        0.7861
-                      ],
-                      [
-                        0.1478,
-                        0.5734
-                      ],
-                      [
-                        0.2089,
-                        0.3607
-                      ],
-                      [
-                        0.4976,
-                        0.039
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and J. Armstrong, October 1984."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "deception",
-              "name": "Deception",
-              "grade": "E2 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 30,
-              "topoNumber": 2,
-              "start": "Share Sidewinder’s start and follow it to the horizontal break.",
-              "line": "From the shared horizontal break, move diagonally right to the turf ledge and its white streak. Climb the streak straight to the undercut joint below the arête. Traverse right to the hidden ledge, then climb the crack and flake and bear left to the arête.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
-                  "alt": "Rock face at Deception on Lough Dan’s Main Buttress East Face",
-                  "caption": "Deception",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3383,
-                        0.9512
-                      ],
-                      [
-                        0.3107,
-                        0.6483
-                      ],
-                      [
-                        0.2604,
-                        0.4338
-                      ],
-                      [
-                        0.2173,
-                        0.3539
-                      ],
-                      [
-                        0.5036,
-                        0.0356
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "D. O’Sullivan and J. Armstrong, October 1984."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★★"
-                }
-              ]
-            },
-            {
-              "id": "duplicity",
-              "name": "Duplicity",
-              "grade": "E2 5c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 35,
-              "topoNumber": 3,
-              "start": "Follow Sidewinder from its start to the horizontal crack.",
-              "line": "P1 · 20 m. Follow Sidewinder to the horizontal break and climb straight to the undercut joints. Step left onto the arête and follow it to a belay.\n\nP2 · 15 m. Continue to the top near the right edge of the slab.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
-                  "alt": "Rock face at Duplicity on Lough Dan’s Main Buttress East Face",
-                  "caption": "Duplicity",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3371,
-                        0.975
-                      ],
-                      [
-                        0.3107,
-                        0.6432
-                      ],
-                      [
-                        0.4329,
-                        0.4968
-                      ],
-                      [
-                        0.494,
-                        0.4662
-                      ],
-                      [
-                        0.5803,
-                        0.2432
-                      ],
-                      [
-                        0.6677,
-                        0.0713
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "T. Burke and J. Lyons, 26 August 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5c, 4a."
-                }
-              ]
-            },
-            {
-              "id": "tomahawk",
-              "name": "Tomahawk",
-              "grade": "E1 5b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 35,
-              "topoNumber": 4,
-              "start": "Start at the short corner immediately right of Sidewinder.",
-              "line": "P1 · 20 m. Move up and a little right to the peaty ledge, then go left through the bulge on thin holds. Return right to the white streak and take the arête to the belay.\n\nP2 · 15 m. Climb the right edge of the slab to the top.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
-                  "alt": "Rock face at Tomahawk on Lough Dan’s Main Buttress East Face",
-                  "caption": "Tomahawk",
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.4557,
-                        0.8508
-                      ],
-                      [
-                        0.4593,
-                        0.6738
-                      ],
-                      [
-                        0.3946,
-                        0.553
-                      ],
-                      [
-                        0.4125,
-                        0.5223
-                      ],
-                      [
-                        0.3083,
-                        0.2568
-                      ],
-                      [
-                        0.4988,
-                        0.0424
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and C. Ó Cofaigh, 2 September 1990."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★"
-                },
-                {
-                  "label": "Pitch grades",
-                  "text": "5b, 4a."
-                }
-              ]
-            }
-          ],
-          "latitude": 53.080658,
-          "longitude": -6.29786
-        },
-        {
-          "id": "denizens-of-old-slab",
-          "name": "Denizens of Old Slab",
-          "description": "A triangular slab behind the farmstead ruins, west of the Main Buttress.",
-          "details": [],
-          "photos": [
-            {
-              "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-              "alt": "Rock face at Denizens of Old Slab, Lough Dan",
-              "caption": "Denizens of Old Slab",
-              "isTopo": true
-            }
-          ],
-          "climbs": [
-            {
-              "id": "dragonfly",
-              "name": "Dragonfly",
-              "grade": "VS 4c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 1,
-              "start": "Start below the right-rising diagonal crack on the left of the slab.",
-              "line": "Use the diagonal crack that rises right across the slab to the horizontal break. Either follow the crack leading left from the break, or finish straight up the upper slab.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Dragonfly, Lough Dan",
-                  "caption": "Dragonfly",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.2292,
-                        0.447
-                      ],
-                      [
-                        0.3556,
-                        0.2957
-                      ],
-                      [
-                        0.3255,
-                        0.226
-                      ],
-                      [
-                        0.3255,
-                        0.1359
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and D. Wall, 18 July 2004."
-                }
-              ]
-            },
-            {
-              "id": "heather-bee",
-              "name": "Heather Bee",
-              "grade": "HS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 15,
-              "topoNumber": 2,
-              "start": "Start below the quartz edge on the left half of the slab.",
-              "line": "Follow the quartz edge as it angles up and right to the side of the slab. A direct start one or two metres farther right rejoins the route at the mid-height ledge.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Heather Bee, Lough Dan",
-                  "caption": "Heather Bee",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.3748,
-                        0.6238
-                      ],
-                      [
-                        0.4266,
-                        0.3994
-                      ],
-                      [
-                        0.4181,
-                        0.158
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons, 22 May 1994."
-                }
-              ]
-            },
-            {
-              "id": "oasis",
-              "name": "Oasis",
-              "grade": "HS 4b",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 17,
-              "topoNumber": 3,
-              "start": "Start a few metres right of the quartz edge, at the centre of the slab.",
-              "line": "Take the centre of the slab on a direct line. Start several metres right of the diagonal quartz edge and finish just to its right.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Oasis, Lough Dan",
-                  "caption": "Oasis",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.5542,
-                        0.7292
-                      ],
-                      [
-                        0.4531,
-                        0.1665
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons, 22 May 1994."
-                }
-              ]
-            },
-            {
-              "id": "bluebell-farewell",
-              "name": "Bluebell Farewell",
-              "grade": "S 4a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 22,
-              "topoNumber": 4,
-              "start": "Start just left of the niche on the right side of the slab.",
-              "line": "Start just left of the niche and follow the crack on a rising traverse left across the slab. Towards the top, step above the crack and finish straight up.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Bluebell Farewell, Lough Dan",
-                  "caption": "Bluebell Farewell",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8118,
-                        0.8176
-                      ],
-                      [
-                        0.2496,
-                        0.141
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and D. Wall, 18 July 2004, first recorded ascent."
-                }
-              ]
-            },
-            {
-              "id": "denizens-of-old",
-              "name": "Denizens of Old",
-              "grade": "VS 4c",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 18,
-              "topoNumber": 5,
-              "start": "Start in the niche on the right side of the slab.",
-              "line": "Leave the niche to the left and climb to the pair of quartz seams. Take the left seam into the bulge, then gain the angled crack beneath the final edge and follow it to the top.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Denizens of Old, Lough Dan",
-                  "caption": "Denizens of Old",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8202,
-                        0.8312
-                      ],
-                      [
-                        0.6553,
-                        0.5745
-                      ],
-                      [
-                        0.5072,
-                        0.2056
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons, 8 March 1992."
-                }
-              ]
-            },
-            {
-              "id": "new-kid-on-the-block",
-              "name": "New Kid on the Block",
-              "grade": "HVS 5a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 18,
-              "start": "Share the Denizens of Old start up to the paired quartz seams.",
-              "line": "Leave the Denizens of Old line at the paired quartz seams and climb beside the right one to the horizontal break. The upper section takes the bare slab and arête from the break.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at New Kid on the Block, Lough Dan",
-                  "caption": "New Kid on the Block",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8226,
-                        0.8329
-                      ],
-                      [
-                        0.6577,
-                        0.5779
-                      ],
-                      [
-                        0.7046,
-                        0.5711
-                      ],
-                      [
-                        0.6131,
-                        0.3076
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "G. Galligan and S. O’Hanlon, 9 July 2017."
-                }
-              ],
-              "topoNumber": 6
-            },
-            {
-              "id": "dancing-with-excitement",
-              "name": "Dancing With Excitement",
-              "grade": "HVS 5a",
-              "gradeSystem": "UK trad",
-              "type": "Trad",
-              "lengthMetres": 20,
-              "topoNumber": 7,
-              "start": "Start on the small foothold to the right of the niche.",
-              "line": "From the foothold beside the niche, go diagonally up and left along the slanting edge to the right quartz seam. The crux goes back out right along the edge to the arête, which you follow to the top.",
-              "photos": [
-                {
-                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
-                  "alt": "Rock face at Dancing With Excitement, Lough Dan",
-                  "caption": "Dancing With Excitement",
-                  "isTopo": true,
-                  "topo": {
-                    "draft": true,
-                    "points": [
-                      [
-                        0.8238,
-                        0.8295
-                      ],
-                      [
-                        0.8346,
-                        0.7394
-                      ],
-                      [
-                        0.7227,
-                        0.5422
-                      ],
-                      [
-                        0.7624,
-                        0.5048
-                      ],
-                      [
-                        0.5289,
-                        0.2039
-                      ]
-                    ]
-                  }
-                }
-              ],
-              "details": [
-                {
-                  "label": "First ascent",
-                  "text": "J. Lyons and D. Wall, 18 July 2004."
-                },
-                {
-                  "label": "Route rating",
-                  "text": "★"
-                }
-              ]
-            }
-          ],
-          "latitude": 53.0800244,
-          "longitude": -6.3011585
-        }
-      ]
-    },
-    {
       "id": "the-scalp",
       "name": "The Scalp",
       "description": "Granite bouldering on the wooded slopes of the pass between Kilternan and Enniskerry. Short walls, slabs and traverses sit close together on both sides of the road.",
@@ -1728,9 +372,6 @@
         {
           "id": "warm-up-boulder",
           "name": "Warm-up Boulder",
-          "latitude": 53.218684,
-          "longitude": -6.180143,
-          "locationPrecision": "approximate",
           "photos": [
             {
               "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
@@ -1753,9 +394,10 @@
             {
               "id": "warm-up-traverse",
               "name": "Warm-up Traverse",
-              "type": "Boulder",
               "grade": "4",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 1,
               "start": "Begin on the left.",
               "line": "Traverse to the centre and finish there.",
               "photos": [
@@ -1785,15 +427,15 @@
                   }
                 }
               ],
-              "topoNumber": 1,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "cream-eggs",
               "name": "Cream Eggs",
-              "type": "Boulder",
               "grade": "6A",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 2,
               "line": "Avoid the arête.",
               "photos": [
                 {
@@ -1814,15 +456,15 @@
                   }
                 }
               ],
-              "topoNumber": 2,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "je-mange-une-orange",
               "name": "Je mange une orange",
-              "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 3,
               "start": "Begin at the right arête.",
               "line": "Cross to the far left to finish, avoiding the crescent-shaped feature.",
               "photos": [
@@ -1852,15 +494,15 @@
                   }
                 }
               ],
-              "topoNumber": 3,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "chris-arete",
               "name": "Chris' Arete",
-              "type": "Boulder",
               "grade": "5",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 4,
               "photos": [
                 {
                   "src": "/photos/the-scalp/warm-up-boulder-51325.jpg",
@@ -1880,15 +522,15 @@
                   }
                 }
               ],
-              "topoNumber": 4,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "lautre-orange",
               "name": "L'autre orange",
-              "type": "Boulder",
               "grade": "6B+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 5,
               "start": "Match the top on the left.",
               "line": "Traverse right into Cream Eggs without the horizontal crescent or right arête.",
               "photos": [
@@ -1914,15 +556,15 @@
                   }
                 }
               ],
-              "topoNumber": 5,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "unknown",
               "name": "Unknown",
-              "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 6,
               "start": "On the right, take the crack with the left hand and reach around the corner with the right.",
               "line": "Use the undercling and pocket to reach the pointed jug and mantle.",
               "photos": [
@@ -1956,15 +598,15 @@
                   }
                 }
               ],
-              "topoNumber": 6,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "no-jump-start",
               "name": "No jump start",
-              "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 7,
               "start": "Left hand on the rounded sloper, right pinching the bulge with three fingers.",
               "line": "Stand on the small right foothold and reach for the chalked crimp.",
               "photos": [
@@ -1990,15 +632,15 @@
                   }
                 }
               ],
-              "topoNumber": 7,
               "rockId": "warm-up-boulder"
             },
             {
               "id": "big-if-true",
               "name": "Big If True",
-              "type": "Boulder",
               "grade": "4",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 8,
               "photos": [
                 {
                   "src": "/photos/the-scalp/warm-up-boulder-64870.jpg",
@@ -2038,7 +680,6 @@
                   }
                 }
               ],
-              "topoNumber": 8,
               "rockId": "warm-up-boulder"
             },
             {
@@ -2168,6 +809,9 @@
               "rockId": "gillyweed"
             }
           ],
+          "latitude": 53.218684,
+          "longitude": -6.180143,
+          "locationPrecision": "approximate",
           "rocks": [
             {
               "id": "warm-up-boulder",
@@ -2195,9 +839,6 @@
         {
           "id": "ldf",
           "name": "LDF",
-          "latitude": 53.218381,
-          "longitude": -6.180271,
-          "locationPrecision": "approximate",
           "photos": [
             {
               "src": "/photos/the-scalp/ldf-54025.jpg",
@@ -2212,9 +853,10 @@
             {
               "id": "ldf",
               "name": "LDF",
-              "type": "Boulder",
               "grade": "6C+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 1,
               "start": "Sit on the lowest edge.",
               "photos": [
                 {
@@ -2259,15 +901,15 @@
                   }
                 }
               ],
-              "topoNumber": 1,
               "rockId": "ldf"
             },
             {
               "id": "manhole",
               "name": "Manhole",
-              "type": "Boulder",
               "grade": "6B+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 2,
               "photos": [
                 {
                   "src": "/photos/the-scalp/ldf-54025.jpg",
@@ -2287,15 +929,15 @@
                   }
                 }
               ],
-              "topoNumber": 2,
               "rockId": "ldf"
             },
             {
               "id": "moonshot",
               "name": "Moonshot",
-              "type": "Boulder",
               "grade": "7B+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 3,
               "start": "Place your feet on the lower block.",
               "line": "Reach right to a crimp, throw to the sidepull and slap for the top. Winter seepage can affect this line.",
               "photos": [
@@ -2321,15 +963,15 @@
                   }
                 }
               ],
-              "topoNumber": 3,
               "rockId": "ldf"
             },
             {
               "id": "ahabs",
               "name": "Ahab's",
-              "type": "Boulder",
               "grade": "7B+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 4,
               "photos": [
                 {
                   "src": "/photos/the-scalp/ahabs-261584.jpg",
@@ -2361,15 +1003,15 @@
                   }
                 }
               ],
-              "topoNumber": 4,
               "rockId": "ahabs"
             },
             {
               "id": "traverse-dahab",
               "name": "Traverse d'Ahab",
-              "type": "Boulder",
               "grade": "5+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 5,
               "start": "Stand on the left below the high jug.",
               "line": "Follow the lip right to its far end and mantle.",
               "photos": [
@@ -2407,7 +1049,6 @@
                   }
                 }
               ],
-              "topoNumber": 5,
               "rockId": "ahabs"
             },
             {
@@ -2449,6 +1090,9 @@
               "rockId": "ahabs"
             }
           ],
+          "latitude": 53.218381,
+          "longitude": -6.180271,
+          "locationPrecision": "approximate",
           "rocks": [
             {
               "id": "ldf",
@@ -2469,9 +1113,6 @@
         {
           "id": "dark-angle",
           "name": "Dark Angle",
-          "latitude": 53.218036,
-          "longitude": -6.179933,
-          "locationPrecision": "approximate",
           "photos": [
             {
               "src": "/photos/the-scalp/dark-angle-51326.jpg",
@@ -2498,9 +1139,10 @@
             {
               "id": "dark-angle-ss",
               "name": "Dark Angle (ss)",
-              "type": "Boulder",
               "grade": "7A",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 1,
               "start": "Sit start.",
               "photos": [
                 {
@@ -2533,15 +1175,15 @@
                   }
                 }
               ],
-              "topoNumber": 1,
               "rockId": "dark-angle"
             },
             {
               "id": "dark-angle-stand",
               "name": "Dark Angle (Stand)",
-              "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 2,
               "start": "Standing start.",
               "photos": [
                 {
@@ -2570,15 +1212,15 @@
                   }
                 }
               ],
-              "topoNumber": 2,
               "rockId": "dark-angle"
             },
             {
               "id": "dark-angel-stand-start",
               "name": "Dark Angel (stand start)",
-              "type": "Boulder",
               "grade": "6A",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 3,
               "start": "Standing start.",
               "photos": [
                 {
@@ -2611,15 +1253,15 @@
                   }
                 }
               ],
-              "topoNumber": 3,
               "rockId": "dark-angle"
             },
             {
               "id": "right-angle",
               "name": "Right Angle",
-              "type": "Boulder",
               "grade": "6A",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 4,
               "start": "Sit right of Dark Angle, pinching the arête with the right hand and holding the rounded edge with the left.",
               "line": "Climb straight up.",
               "photos": [
@@ -2649,7 +1291,6 @@
                   }
                 }
               ],
-              "topoNumber": 4,
               "rockId": "dark-angle"
             },
             {
@@ -2840,6 +1481,9 @@
               "rockId": "slabby-bulge"
             }
           ],
+          "latitude": 53.218036,
+          "longitude": -6.179933,
+          "locationPrecision": "approximate",
           "rocks": [
             {
               "id": "dark-angle",
@@ -2862,9 +1506,6 @@
         {
           "id": "shady-bitch",
           "name": "Shady Bitch",
-          "latitude": 53.218189,
-          "longitude": -6.179123,
-          "locationPrecision": "approximate",
           "photos": [
             {
               "src": "/photos/the-scalp/shady-bitch-51327.jpg",
@@ -2883,9 +1524,10 @@
             {
               "id": "shady-bitch",
               "name": "Shady Bitch",
-              "type": "Boulder",
               "grade": "7A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 1,
               "photos": [
                 {
                   "src": "/photos/the-scalp/shady-bitch-51327.jpg",
@@ -2933,15 +1575,15 @@
                     ]
                   }
                 }
-              ],
-              "topoNumber": 1
+              ]
             },
             {
               "id": "baby-dragon",
               "name": "Baby Dragon",
-              "type": "Boulder",
               "grade": "6B",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 2,
               "photos": [
                 {
                   "src": "/photos/the-scalp/shady-bitch-51327.jpg",
@@ -2960,15 +1602,15 @@
                     ]
                   }
                 }
-              ],
-              "topoNumber": 2
+              ]
             },
             {
               "id": "problem-4",
               "name": "Problem 4",
-              "type": "Boulder",
               "grade": "6C",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 3,
               "start": "Sit on the right below the underclings.",
               "photos": [
                 {
@@ -3004,15 +1646,15 @@
                     ]
                   }
                 }
-              ],
-              "topoNumber": 3
+              ]
             },
             {
               "id": "heeling-potion",
               "name": "Heeling Potion",
-              "type": "Boulder",
               "grade": "6A+",
               "gradeSystem": "Font",
+              "type": "Boulder",
+              "topoNumber": 4,
               "start": "Sit at the large sidepull.",
               "line": "Climb up and follow the arête to the right.",
               "photos": [
@@ -3049,10 +1691,12 @@
                     ]
                   }
                 }
-              ],
-              "topoNumber": 4
+              ]
             }
-          ]
+          ],
+          "latitude": 53.218189,
+          "longitude": -6.179123,
+          "locationPrecision": "approximate"
         },
         {
           "id": "holly-tree-roof",
@@ -6373,6 +5017,1362 @@
               "locationPrecision": "approximate"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "lough-dan",
+      "name": "Lough Dan",
+      "description": "Coarse-grained granite buttresses on the south-facing slopes of Knocknacloghoge, above the Inchavore floodplain at the northern end of Lough Dan.",
+      "latitude": 53.080688,
+      "longitude": -6.298098,
+      "details": [
+        {
+          "label": "Crag layout",
+          "text": "The Main Buttress has west, south and east faces. The Denizens of Old slab sits west of the main buttress above the floodplain."
+        },
+        {
+          "label": "Approach",
+          "text": "There are three approaches. Both the southern and western approaches cross the Inchavore River. The old southern ford has changed. Check current access and river conditions before choosing an approach."
+        },
+        {
+          "label": "Climbing style",
+          "text": "The west and south faces offer short, steep routes. The east face is less steep, with traverses and thinner climbing."
+        }
+      ],
+      "sectors": [
+        {
+          "id": "main-buttress-west",
+          "name": "Main Buttress West Face",
+          "latitude": 53.080665,
+          "longitude": -6.298093,
+          "photos": [
+            {
+              "src": "/photos/lough-dan/hat-trick-clean.webp",
+              "alt": "Annotated topo of Lough Dan, Main Buttress west face, left side",
+              "caption": "Main Buttress west face, left side",
+              "isTopo": true
+            },
+            {
+              "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
+              "alt": "Annotated topo of Lough Dan, Main Buttress west face, right side",
+              "caption": "Main Buttress west face, right side",
+              "isTopo": true
+            }
+          ],
+          "climbs": [
+            {
+              "id": "chuckling-pig",
+              "name": "Chuckling Pig",
+              "type": "Trad",
+              "grade": "VS 4b",
+              "gradeSystem": "UK trad",
+              "start": "Start below the broken groove about 5 m right of the holly.",
+              "line": "Climb the broken groove until you can break right onto the slab below the tree. Pass the tree and continue towards the corner, then take the overhanging wall on the right to finish.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/hat-trick-clean.webp",
+                  "alt": "Rock face at the start of Chuckling Pig, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.0564,
+                        0.6866
+                      ],
+                      [
+                        0.1369,
+                        0.4854
+                      ],
+                      [
+                        0.1498,
+                        0.2678
+                      ],
+                      [
+                        0.2276,
+                        0.0319
+                      ]
+                    ]
+                  },
+                  "caption": "Chuckling Pig"
+                }
+              ],
+              "topoNumber": 1,
+              "lengthMetres": 20,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "S. R. Young and D. Walsh, 5 May 1974."
+                }
+              ]
+            },
+            {
+              "id": "the-circus-animals-desertion",
+              "name": "The Circus Animals’ Desertion",
+              "type": "Trad",
+              "grade": "E3 5c",
+              "gradeSystem": "UK trad",
+              "line": "Take the left-slanting ramp just far enough to swing into the hanging groove. Follow the groove directly. Its continuous overhang makes this short line strenuous.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/hat-trick-clean.webp",
+                  "alt": "Rock face at the start of The Circus Animals’ Desertion, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4974,
+                        0.7634
+                      ],
+                      [
+                        0.5311,
+                        0.6976
+                      ],
+                      [
+                        0.5026,
+                        0.6445
+                      ],
+                      [
+                        0.4948,
+                        0.4434
+                      ],
+                      [
+                        0.6064,
+                        0.3574
+                      ],
+                      [
+                        0.2328,
+                        0.0264
+                      ]
+                    ]
+                  },
+                  "caption": "The Circus Animals’ Desertion"
+                }
+              ],
+              "topoNumber": 2,
+              "lengthMetres": 12,
+              "start": "Start below the overhanging groove to the right of the slanting ramp.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "C. Ó Cofaigh and J. Lyons, 2 September 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "exiles",
+              "name": "Exiles",
+              "type": "Trad",
+              "grade": "E4 6b",
+              "gradeSystem": "UK trad",
+              "start": "Share the start of The Circus Animals’ Desertion.",
+              "line": "Follow The Circus Animals’ Desertion to the bulge. Leave the shared groove on the right and climb the overhanging crack to reach the easier upper rock.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/hat-trick-clean.webp",
+                  "alt": "Rock face at the start of Exiles, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5,
+                        0.7725
+                      ],
+                      [
+                        0.5363,
+                        0.6939
+                      ],
+                      [
+                        0.5052,
+                        0.6573
+                      ],
+                      [
+                        0.5882,
+                        0.5055
+                      ],
+                      [
+                        0.6271,
+                        0.4818
+                      ],
+                      [
+                        0.6712,
+                        0.3903
+                      ],
+                      [
+                        0.2406,
+                        0.0245
+                      ]
+                    ]
+                  },
+                  "caption": "Exiles"
+                }
+              ],
+              "topoNumber": 3,
+              "lengthMetres": 12,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "H. Hebblethwaite, summer 1994."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "hat-trick",
+              "name": "Hat Trick",
+              "type": "Trad",
+              "grade": "S 4a",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/hat-trick-clean.webp",
+                  "alt": "Rock face at the start of Hat Trick, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5104,
+                        0.7872
+                      ],
+                      [
+                        0.6064,
+                        0.7451
+                      ],
+                      [
+                        0.8165,
+                        0.7415
+                      ],
+                      [
+                        0.9047,
+                        0.7195
+                      ],
+                      [
+                        0.9384,
+                        0.6573
+                      ],
+                      [
+                        0.2354,
+                        0.0282
+                      ]
+                    ]
+                  },
+                  "caption": "Hat Trick"
+                }
+              ],
+              "topoNumber": 4,
+              "lengthMetres": 26,
+              "start": "Start on the left side of the slab just right of The Circus Animals’ Desertion.",
+              "line": "Start on the left of the slab, where a large crack is visible near its right edge. Traverse across the slab to gain the arête, then follow the slab above, moving left around the heather patch before finishing on better holds.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "S. R. Young and D. Walsh, 5 May 1974."
+                }
+              ]
+            },
+            {
+              "id": "excitable-boy",
+              "name": "Excitable Boy",
+              "type": "Trad",
+              "grade": "E4 6a",
+              "gradeSystem": "UK trad",
+              "start": "Start below the block-filled overhanging gully left of Little Oak Crack.",
+              "line": "The route takes the flake crack through the bulging granite wall left of Little Oak Crack. From the gully with jammed blocks, traverse right along the diagonal crack to a rest at its junction with the crack running up and left. Layback the upper crack through the bulge to the larger finishing holds.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
+                  "alt": "Rock face at the start of Excitable Boy, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.0729,
+                        0.5805
+                      ],
+                      [
+                        0.1393,
+                        0.2915
+                      ],
+                      [
+                        0.1185,
+                        0.1544
+                      ],
+                      [
+                        0.0925,
+                        0.0831
+                      ]
+                    ]
+                  },
+                  "caption": "Excitable Boy"
+                }
+              ],
+              "topoNumber": 5,
+              "lengthMetres": 15,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "D. O’Sullivan and J. Dugdale, 22 August 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "little-oak-crack",
+              "name": "Little Oak Crack",
+              "type": "Trad",
+              "grade": "E1 5b",
+              "gradeSystem": "UK trad",
+              "start": "Start beneath the undercut crack with a small tree on the left side of the white wall.",
+              "line": "Pull into the undercut crack and gain the niche. Climb past the smaller overhang and tree, using the rest to the left before taking the crack on the right to finish.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
+                  "alt": "Rock face at the start of Little Oak Crack, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.1719,
+                        0.9535
+                      ],
+                      [
+                        0.263,
+                        0.6664
+                      ],
+                      [
+                        0.2266,
+                        0.5092
+                      ],
+                      [
+                        0.2357,
+                        0.4232
+                      ],
+                      [
+                        0.2201,
+                        0.3135
+                      ],
+                      [
+                        0.3073,
+                        0.052
+                      ]
+                    ]
+                  },
+                  "caption": "Little Oak Crack"
+                }
+              ],
+              "topoNumber": 6,
+              "lengthMetres": 15,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons and D. Wall, 6 August 1989, first recorded ascent. Earlier climbers are uncertain."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "little-oak-direct",
+              "name": "Little Oak Direct",
+              "type": "Trad",
+              "grade": "E4 6b",
+              "gradeSystem": "UK trad",
+              "start": "Share the lower crack of Little Oak Crack.",
+              "line": "Follow Little Oak Crack through the lower section. Continue directly through the steep upper bulge right of the normal finishing crack.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
+                  "alt": "Rock face at the start of Little Oak Direct, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.1745,
+                        0.9389
+                      ],
+                      [
+                        0.263,
+                        0.6609
+                      ],
+                      [
+                        0.2214,
+                        0.5128
+                      ],
+                      [
+                        0.2357,
+                        0.4122
+                      ],
+                      [
+                        0.3477,
+                        0.2861
+                      ],
+                      [
+                        0.3984,
+                        0.1306
+                      ],
+                      [
+                        0.375,
+                        0.041
+                      ]
+                    ]
+                  },
+                  "caption": "Little Oak Direct"
+                }
+              ],
+              "topoNumber": 7,
+              "lengthMetres": 15,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "R. Browner, summer 1996."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "surfs-up",
+              "name": "Surfs Up",
+              "type": "Trad",
+              "grade": "E4 6a",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-west-right-clean.webp",
+                  "alt": "Rock face at the start of Surfs Up, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4115,
+                        0.9901
+                      ],
+                      [
+                        0.3997,
+                        0.6774
+                      ],
+                      [
+                        0.569,
+                        0.4561
+                      ],
+                      [
+                        0.4531,
+                        0.4031
+                      ],
+                      [
+                        0.4635,
+                        0.0867
+                      ]
+                    ]
+                  },
+                  "caption": "Surfs Up"
+                }
+              ],
+              "topoNumber": 8,
+              "lengthMetres": 15,
+              "start": "Start below the white wall, just left of the cave and a few metres right of Little Oak Crack.",
+              "line": "Climb the white wall to the broad flat hold. Move right to the flake, then step back left into the hanging groove. Finish up the groove to the tree on the right.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "D. O’Sullivan and H. Hebblethwaite, 26 August 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★★"
+                }
+              ]
+            }
+          ],
+          "description": "Steep granite, with grooves and cracks rising through the left and right sections of the west face.",
+          "details": []
+        },
+        {
+          "id": "main-buttress-south",
+          "name": "Main Buttress South Face",
+          "latitude": 53.080507,
+          "longitude": -6.297982,
+          "photos": [
+            {
+              "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+              "alt": "Annotated topo of Lough Dan, Main Buttress south face",
+              "caption": "Main Buttress south face",
+              "isTopo": true
+            }
+          ],
+          "climbs": [
+            {
+              "id": "squall",
+              "name": "Squall",
+              "type": "Trad",
+              "grade": "E1 5b",
+              "gradeSystem": "UK trad",
+              "start": "Start from the top of the large block below the hanging groove on the south face.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+                  "alt": "Rock face at Squall on Lough Dan’s Main Buttress South Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.2378,
+                        0.8479
+                      ],
+                      [
+                        0.1261,
+                        0.7735
+                      ],
+                      [
+                        0.1212,
+                        0.41
+                      ],
+                      [
+                        0.1601,
+                        0.2404
+                      ]
+                    ]
+                  },
+                  "caption": "Squall"
+                }
+              ],
+              "topoNumber": 1,
+              "lengthMetres": 15,
+              "line": "Set off from the large block and move left onto the exposed arête. Pull into the hanging groove above and follow it, on easier ground, to the holly-tree stance.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "T. Burke and J. Stark, 26 August 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★"
+                }
+              ]
+            },
+            {
+              "id": "jet-stream",
+              "name": "Jet Stream",
+              "type": "Trad",
+              "grade": "E1 5b",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+                  "alt": "Rock face at Jet Stream on Lough Dan’s Main Buttress South Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.2947,
+                        0.8326
+                      ],
+                      [
+                        0.2327,
+                        0.5179
+                      ],
+                      [
+                        0.185,
+                        0.4686
+                      ],
+                      [
+                        0.1563,
+                        0.3886
+                      ],
+                      [
+                        0.1778,
+                        0.3155
+                      ],
+                      [
+                        0.2184,
+                        0.2899
+                      ],
+                      [
+                        0.2279,
+                        0.1998
+                      ]
+                    ]
+                  },
+                  "caption": "Jet Stream"
+                }
+              ],
+              "topoNumber": 2,
+              "lengthMetres": 15,
+              "start": "Share Squall’s start on the large block.",
+              "line": "Start as for Squall above the large block. Gain the hanging groove directly and follow the arête above it to the finish.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Price and H. Hebblethwaite, 1985."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★"
+                }
+              ]
+            },
+            {
+              "id": "lightning-crack",
+              "name": "Lightning Crack",
+              "type": "Trad",
+              "grade": "E2 5c",
+              "gradeSystem": "UK trad",
+              "start": "Start on the block ledge about 2 m right of Squall, below the zig-zag finger crack.",
+              "line": "Follow the zig-zag finger crack, trending slightly left to the sloping ledge and better holds. Link the short cracks above to reach the arête and holly tree.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+                  "alt": "Rock face at Lightning Crack on Lough Dan’s Main Buttress South Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5382,
+                        0.8361
+                      ],
+                      [
+                        0.5263,
+                        0.5758
+                      ],
+                      [
+                        0.4356,
+                        0.5349
+                      ],
+                      [
+                        0.4308,
+                        0.4499
+                      ],
+                      [
+                        0.2828,
+                        0.2253
+                      ],
+                      [
+                        0.2947,
+                        0.1947
+                      ],
+                      [
+                        0.2613,
+                        0.164
+                      ]
+                    ]
+                  },
+                  "caption": "Lightning Crack"
+                }
+              ],
+              "topoNumber": 3,
+              "lengthMetres": 15,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "H. Hebblethwaite and J. Price, 1985."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "archaos",
+              "name": "Archaos",
+              "type": "Trad",
+              "grade": "E6 6b",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+                  "alt": "Rock face at Archaos on Lough Dan’s Main Buttress South Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.531,
+                        0.8241
+                      ],
+                      [
+                        0.5239,
+                        0.5638
+                      ],
+                      [
+                        0.6408,
+                        0.4703
+                      ],
+                      [
+                        0.9081,
+                        0.3257
+                      ],
+                      [
+                        0.9248,
+                        0.2491
+                      ],
+                      [
+                        0.7745,
+                        0.1368
+                      ],
+                      [
+                        0.784,
+                        0.0007
+                      ]
+                    ]
+                  },
+                  "caption": "Archaos"
+                }
+              ],
+              "topoNumber": 4,
+              "lengthMetres": 18,
+              "start": "Share the start of Lightning Crack.",
+              "line": "Follow Lightning Crack to the jug a couple of metres up, then move right and climb to the rest in the dark break shared with Storm Cloud. Traverse right to a sidepull and gain the overhanging groove. Follow the crux groove into the steep upper finish. Finish at the tree or climb the slab directly.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "D. O’Sullivan and J. Dugdale, 31 August 1990, recorded as a redpoint."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★★"
+                }
+              ]
+            },
+            {
+              "id": "storm-cloud",
+              "name": "Storm Cloud",
+              "type": "Trad",
+              "grade": "E3 6a",
+              "gradeSystem": "UK trad",
+              "start": "Start a few metres right of Lightning Crack at the diagonal flake system.",
+              "line": "Follow the flake fault diagonally left to the horizontal undercut shared with Archaos. Pass the small bulge and take the wide crack leaning left, finishing just right of Lightning Crack at the holly tree.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-south-clean.webp",
+                  "alt": "Rock face at Storm Cloud on Lough Dan’s Main Buttress South Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.9487,
+                        0.6744
+                      ],
+                      [
+                        0.7148,
+                        0.4141
+                      ],
+                      [
+                        0.4928,
+                        0.3597
+                      ],
+                      [
+                        0.3473,
+                        0.1385
+                      ]
+                    ]
+                  },
+                  "caption": "Storm Cloud"
+                }
+              ],
+              "topoNumber": 5,
+              "lengthMetres": 16,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "T. Burke, 27 August 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            }
+          ],
+          "description": "The steep south-facing wall, with short cracks, grooves and arêtes.",
+          "details": []
+        },
+        {
+          "id": "main-buttress-east",
+          "name": "Main Buttress East Face",
+          "latitude": 53.080658,
+          "longitude": -6.29786,
+          "photos": [
+            {
+              "src": "/photos/lough-dan/main-buttress-east-clean.webp",
+              "alt": "Annotated topo of Lough Dan, Main Buttress east face",
+              "caption": "Main Buttress east face",
+              "isTopo": true
+            }
+          ],
+          "climbs": [
+            {
+              "id": "sidewinder",
+              "name": "Sidewinder",
+              "type": "Trad",
+              "grade": "E1 5c",
+              "gradeSystem": "UK trad",
+              "start": "Start on the grassy patch at the lowest point of the east face.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
+                  "alt": "Rock face at Sidewinder on Lough Dan’s Main Buttress East Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.1801,
+                        0.9938
+                      ],
+                      [
+                        0.2041,
+                        0.9291
+                      ],
+                      [
+                        0.1514,
+                        0.7861
+                      ],
+                      [
+                        0.1478,
+                        0.5734
+                      ],
+                      [
+                        0.2089,
+                        0.3607
+                      ],
+                      [
+                        0.4976,
+                        0.039
+                      ]
+                    ]
+                  },
+                  "caption": "Sidewinder"
+                }
+              ],
+              "topoNumber": 1,
+              "lengthMetres": 35,
+              "line": "Climb the middle of the east face to the horizontal crack around 5 m up. Traverse right with a slight rise to the white streak above the turf ledge, then continue to the hidden stance. Follow the rightward crack before taking the upper wall directly.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "D. O’Sullivan and J. Armstrong, October 1984."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "deception",
+              "name": "Deception",
+              "type": "Trad",
+              "grade": "E2 5c",
+              "gradeSystem": "UK trad",
+              "start": "Share Sidewinder’s start and follow it to the horizontal break.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
+                  "alt": "Rock face at Deception on Lough Dan’s Main Buttress East Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3383,
+                        0.9512
+                      ],
+                      [
+                        0.3107,
+                        0.6483
+                      ],
+                      [
+                        0.2604,
+                        0.4338
+                      ],
+                      [
+                        0.2173,
+                        0.3539
+                      ],
+                      [
+                        0.5036,
+                        0.0356
+                      ]
+                    ]
+                  },
+                  "caption": "Deception"
+                }
+              ],
+              "topoNumber": 2,
+              "lengthMetres": 30,
+              "line": "From the shared horizontal break, move diagonally right to the turf ledge and its white streak. Climb the streak straight to the undercut joint below the arête. Traverse right to the hidden ledge, then climb the crack and flake and bear left to the arête.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "D. O’Sullivan and J. Armstrong, October 1984."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★★"
+                }
+              ]
+            },
+            {
+              "id": "duplicity",
+              "name": "Duplicity",
+              "type": "Trad",
+              "grade": "E2 5c",
+              "gradeSystem": "UK trad",
+              "start": "Follow Sidewinder from its start to the horizontal crack.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
+                  "alt": "Rock face at Duplicity on Lough Dan’s Main Buttress East Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3371,
+                        0.975
+                      ],
+                      [
+                        0.3107,
+                        0.6432
+                      ],
+                      [
+                        0.4329,
+                        0.4968
+                      ],
+                      [
+                        0.494,
+                        0.4662
+                      ],
+                      [
+                        0.5803,
+                        0.2432
+                      ],
+                      [
+                        0.6677,
+                        0.0713
+                      ]
+                    ]
+                  },
+                  "caption": "Duplicity"
+                }
+              ],
+              "topoNumber": 3,
+              "lengthMetres": 35,
+              "line": "P1 · 20 m. Follow Sidewinder to the horizontal break and climb straight to the undercut joints. Step left onto the arête and follow it to a belay.\n\nP2 · 15 m. Continue to the top near the right edge of the slab.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "T. Burke and J. Lyons, 26 August 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★"
+                },
+                {
+                  "label": "Pitch grades",
+                  "text": "5c, 4a."
+                }
+              ]
+            },
+            {
+              "id": "tomahawk",
+              "name": "Tomahawk",
+              "type": "Trad",
+              "grade": "E1 5b",
+              "gradeSystem": "UK trad",
+              "start": "Start at the short corner immediately right of Sidewinder.",
+              "line": "P1 · 20 m. Move up and a little right to the peaty ledge, then go left through the bulge on thin holds. Return right to the white streak and take the arête to the belay.\n\nP2 · 15 m. Climb the right edge of the slab to the top.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/main-buttress-east-clean.webp",
+                  "alt": "Rock face at Tomahawk on Lough Dan’s Main Buttress East Face",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.4557,
+                        0.8508
+                      ],
+                      [
+                        0.4593,
+                        0.6738
+                      ],
+                      [
+                        0.3946,
+                        0.553
+                      ],
+                      [
+                        0.4125,
+                        0.5223
+                      ],
+                      [
+                        0.3083,
+                        0.2568
+                      ],
+                      [
+                        0.4988,
+                        0.0424
+                      ]
+                    ]
+                  },
+                  "caption": "Tomahawk"
+                }
+              ],
+              "topoNumber": 4,
+              "lengthMetres": 35,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons and C. Ó Cofaigh, 2 September 1990."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★"
+                },
+                {
+                  "label": "Pitch grades",
+                  "text": "5b, 4a."
+                }
+              ]
+            }
+          ],
+          "description": "The more slabby east face, where several routes cross or branch from the same features.",
+          "details": []
+        },
+        {
+          "id": "denizens-of-old-slab",
+          "name": "Denizens of Old Slab",
+          "latitude": 53.0800244,
+          "longitude": -6.3011585,
+          "photos": [
+            {
+              "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+              "alt": "Rock face at Denizens of Old Slab, Lough Dan",
+              "caption": "Denizens of Old Slab",
+              "isTopo": true
+            }
+          ],
+          "climbs": [
+            {
+              "id": "dragonfly",
+              "name": "Dragonfly",
+              "type": "Trad",
+              "grade": "VS 4c",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Dragonfly, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.2292,
+                        0.447
+                      ],
+                      [
+                        0.3556,
+                        0.2957
+                      ],
+                      [
+                        0.3255,
+                        0.226
+                      ],
+                      [
+                        0.3255,
+                        0.1359
+                      ]
+                    ]
+                  },
+                  "caption": "Dragonfly",
+                  "isTopo": true
+                }
+              ],
+              "topoNumber": 1,
+              "lengthMetres": 15,
+              "start": "Start below the right-rising diagonal crack on the left of the slab.",
+              "line": "Use the diagonal crack that rises right across the slab to the horizontal break. Either follow the crack leading left from the break, or finish straight up the upper slab.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons and D. Wall, 18 July 2004."
+                }
+              ]
+            },
+            {
+              "id": "heather-bee",
+              "name": "Heather Bee",
+              "type": "Trad",
+              "grade": "HS 4b",
+              "gradeSystem": "UK trad",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Heather Bee, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.3748,
+                        0.6238
+                      ],
+                      [
+                        0.4266,
+                        0.3994
+                      ],
+                      [
+                        0.4181,
+                        0.158
+                      ]
+                    ]
+                  },
+                  "caption": "Heather Bee",
+                  "isTopo": true
+                }
+              ],
+              "topoNumber": 2,
+              "lengthMetres": 15,
+              "start": "Start below the quartz edge on the left half of the slab.",
+              "line": "Follow the quartz edge as it angles up and right to the side of the slab. A direct start one or two metres farther right rejoins the route at the mid-height ledge.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons, 22 May 1994."
+                }
+              ]
+            },
+            {
+              "id": "oasis",
+              "name": "Oasis",
+              "type": "Trad",
+              "grade": "HS 4b",
+              "gradeSystem": "UK trad",
+              "start": "Start a few metres right of the quartz edge, at the centre of the slab.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Oasis, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.5542,
+                        0.7292
+                      ],
+                      [
+                        0.4531,
+                        0.1665
+                      ]
+                    ]
+                  },
+                  "caption": "Oasis",
+                  "isTopo": true
+                }
+              ],
+              "topoNumber": 3,
+              "lengthMetres": 17,
+              "line": "Take the centre of the slab on a direct line. Start several metres right of the diagonal quartz edge and finish just to its right.",
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons, 22 May 1994."
+                }
+              ]
+            },
+            {
+              "id": "bluebell-farewell",
+              "name": "Bluebell Farewell",
+              "type": "Trad",
+              "grade": "S 4a",
+              "gradeSystem": "UK trad",
+              "start": "Start just left of the niche on the right side of the slab.",
+              "line": "Start just left of the niche and follow the crack on a rising traverse left across the slab. Towards the top, step above the crack and finish straight up.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Bluebell Farewell, Lough Dan",
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8118,
+                        0.8176
+                      ],
+                      [
+                        0.2496,
+                        0.141
+                      ]
+                    ]
+                  },
+                  "caption": "Bluebell Farewell",
+                  "isTopo": true
+                }
+              ],
+              "topoNumber": 4,
+              "lengthMetres": 22,
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons and D. Wall, 18 July 2004, first recorded ascent."
+                }
+              ]
+            },
+            {
+              "id": "denizens-of-old",
+              "name": "Denizens of Old",
+              "grade": "VS 4c",
+              "gradeSystem": "UK trad",
+              "type": "Trad",
+              "lengthMetres": 18,
+              "topoNumber": 5,
+              "start": "Start in the niche on the right side of the slab.",
+              "line": "Leave the niche to the left and climb to the pair of quartz seams. Take the left seam into the bulge, then gain the angled crack beneath the final edge and follow it to the top.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Denizens of Old, Lough Dan",
+                  "caption": "Denizens of Old",
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8202,
+                        0.8312
+                      ],
+                      [
+                        0.6553,
+                        0.5745
+                      ],
+                      [
+                        0.5072,
+                        0.2056
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons, 8 March 1992."
+                }
+              ]
+            },
+            {
+              "id": "new-kid-on-the-block",
+              "name": "New Kid on the Block",
+              "grade": "HVS 5a",
+              "gradeSystem": "UK trad",
+              "type": "Trad",
+              "lengthMetres": 18,
+              "start": "Share the Denizens of Old start up to the paired quartz seams.",
+              "line": "Leave the Denizens of Old line at the paired quartz seams and climb beside the right one to the horizontal break. The upper section takes the bare slab and arête from the break.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at New Kid on the Block, Lough Dan",
+                  "caption": "New Kid on the Block",
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8226,
+                        0.8329
+                      ],
+                      [
+                        0.6577,
+                        0.5779
+                      ],
+                      [
+                        0.7046,
+                        0.5711
+                      ],
+                      [
+                        0.6131,
+                        0.3076
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "G. Galligan and S. O’Hanlon, 9 July 2017."
+                }
+              ],
+              "topoNumber": 6
+            },
+            {
+              "id": "dancing-with-excitement",
+              "name": "Dancing With Excitement",
+              "grade": "HVS 5a",
+              "gradeSystem": "UK trad",
+              "type": "Trad",
+              "lengthMetres": 20,
+              "topoNumber": 7,
+              "start": "Start on the small foothold to the right of the niche.",
+              "line": "From the foothold beside the niche, go diagonally up and left along the slanting edge to the right quartz seam. The crux goes back out right along the edge to the arête, which you follow to the top.",
+              "photos": [
+                {
+                  "src": "/photos/lough-dan/denizens-of-old-clean.webp",
+                  "alt": "Rock face at Dancing With Excitement, Lough Dan",
+                  "caption": "Dancing With Excitement",
+                  "isTopo": true,
+                  "topo": {
+                    "draft": true,
+                    "points": [
+                      [
+                        0.8238,
+                        0.8295
+                      ],
+                      [
+                        0.8346,
+                        0.7394
+                      ],
+                      [
+                        0.7227,
+                        0.5422
+                      ],
+                      [
+                        0.7624,
+                        0.5048
+                      ],
+                      [
+                        0.5289,
+                        0.2039
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "details": [
+                {
+                  "label": "First ascent",
+                  "text": "J. Lyons and D. Wall, 18 July 2004."
+                },
+                {
+                  "label": "Route rating",
+                  "text": "★"
+                }
+              ]
+            }
+          ],
+          "description": "A triangular slab behind the farmstead ruins, west of the Main Buttress.",
+          "details": []
         }
       ]
     }
