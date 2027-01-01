@@ -123,10 +123,35 @@ function entries(list, kind, parent) {
     }
   }
 }
-export function validateGuide(guide) {
-  fields(guide, 'id name country isDemo crags');
-  check(guide.id === 'wicklow' && guide.isDemo === false);
+export function validateBook(book) {
+  fields(book, 'title edition introduction website coverPhoto backPhoto');
+  for (const [key, limit] of Object.entries({ title: 60, edition: 24, introduction: 4000 }))
+    if (key in book) text(book[key], limit);
+  for (const key of ['coverPhoto', 'backPhoto'])
+    if (key in book) {
+      link(book[key], true);
+      check(book[key].startsWith('/photos/'));
+    }
+  if ('website' in book) {
+    link(book.website);
+    const url = new URL(book.website);
+    check(!url.search && !url.hash && !/[?#]/.test(book.website));
+  }
+}
+
+// Printing accepts a portable catalogue. The public editor and submission
+// endpoint still require this installation's own guide ID.
+export function validateCatalogue(guide) {
+  fields(guide, 'id name country isDemo crags book');
+  text(guide.id, 140);
+  check(/^[a-z0-9][a-z0-9-]*$/.test(guide.id));
+  if ('book' in guide) validateBook(guide.book);
   text(guide.name);
   text(guide.country);
   entries(guide.crags, 'crags', guide);
+}
+
+export function validateGuide(guide) {
+  validateCatalogue(guide);
+  check(guide.id === 'wicklow' && guide.isDemo === false);
 }

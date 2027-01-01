@@ -781,3 +781,46 @@ body:has(.editor-dialog[open]) {
   background: #234438;
   color: white;
 }
+
+.book-toggle {
+  border: 0;
+  background: #e6edda;
+  color: var(--ink);
+  padding: 7px 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.book-settings label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.book-settings :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #bdc9bf;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+.book-photo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.book-photo label {
+  flex: 1;
+}
+.book-photo img {
+  width: 80px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.book-photo + .book-photo img {
+  aspect-ratio: 95/80;
+}

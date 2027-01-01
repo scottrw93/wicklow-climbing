@@ -3,6 +3,12 @@
   "name": "Wicklow",
   "country": "Ireland",
   "isDemo": false,
+  "book": {
+    "edition": "Field proof / 01",
+    "website": "https://wicklow.dreap.rocks/",
+    "coverPhoto": "/photos/luggala/north-gully-roof.webp",
+    "backPhoto": "/photos/luggala/north-gully-lough-tay.webp"
+  },
   "crags": [
     {
       "id": "luggala",

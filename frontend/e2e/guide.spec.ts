@@ -193,3 +193,25 @@ test('draw the first line on an existing shared topo photo', async ({ page }, in
   await button('Resume editing').click();
   await expect(button('Draw line')).toBeVisible();
 });
+
+test('desktop book settings persist in the guide draft', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Desktop editor only');
+  await page.goto('/');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await expect(button('Book settings')).toHaveCount(0);
+  await button('Edit').click();
+  await button('Start editing').click();
+  await button('Book settings').click();
+  await page.getByLabel('Book title').fill('Guide proof');
+  await page.getByLabel('Website for QR codes').fill('https://example.org/#bad');
+  await button('Save book settings').click();
+  await expect(page.getByRole('alert')).toContainText('HTTPS');
+  await page.getByLabel('Website for QR codes').fill('https://example.org/');
+  await page.getByRole('combobox', { name: 'Front cover' }).selectOption({ index: 1 });
+  await button('Save book settings').click();
+  await page.reload();
+  await button('Book settings').click();
+  await expect(page.getByLabel('Book title')).toHaveValue('Guide proof');
+  await expect(page.getByLabel('Website for QR codes')).toHaveValue('https://example.org/');
+  await expect(page.getByAltText('Front preview')).toBeVisible();
+});

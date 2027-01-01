@@ -1,3 +1,4 @@
+import BookSettings from '../editing/BookSettings.jsx';
 import { GradeEditor } from '../editing/GradeFields.jsx';
 import { QuickText } from '../editing/QuickEdit.jsx';
 import Approach from './Approach.jsx';
@@ -91,6 +92,7 @@ export default function EntryHeader({
           </h1>
         )}
       </div>
+      {canEdit && guide && !detailEntry && <BookSettings guide={guide} save={saveRegion} />}
       {children}
       {!climb && !(canEdit && detailEntry) && (
         <p className="intro">

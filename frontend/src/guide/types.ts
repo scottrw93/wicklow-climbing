@@ -52,7 +52,16 @@ export interface Crag extends Area {
   parking?: Parking;
   sectors: Sector[];
 }
+export interface BookSettings {
+  title?: string;
+  edition?: string;
+  website?: string;
+  introduction?: string;
+  coverPhoto?: string;
+  backPhoto?: string;
+}
 export interface Guide {
+  book?: BookSettings;
   id: string;
   name: string;
   country: string;

@@ -4,6 +4,10 @@ A static React climbing guide for County Wicklow. Browse crags and sectors on an
 
 The catalogue covers Luggala, Lough Dan and The Scalp. Guide pins are approximate unless a source pin is provided.
 
+## Printed guide
+
+The [Wicklow book generator](book/README.md) builds an A6 guide and double-sided A4 print sheets from the guide JSON, photos and OpenStreetMap extract.
+
 ## Run locally
 
 Use Node.js 24 and npm. The start script installs dependencies as needed and runs Vite.

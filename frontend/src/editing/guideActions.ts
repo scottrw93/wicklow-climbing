@@ -59,7 +59,7 @@ export function guideActions(
     else if (field === 'climbs' && sector) saveSector({ ...sector, climbs: numberClimbs(items) });
     else throw new Error('Choose a parent before reordering.');
   }
-  function saveRegion(fields: Partial<Pick<Guide, 'country' | 'name'>>) {
+  function saveRegion(fields: Partial<Pick<Guide, 'country' | 'name' | 'book'>>) {
     save({ ...currentGuide(), ...fields });
   }
   function saveEntry(changes: Changes) {

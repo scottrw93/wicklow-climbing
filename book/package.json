@@ -1,0 +1,19 @@
+{
+  "name": "wicklow-book",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "book": "node generate.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@expo-google-fonts/lora": "0.4.2",
+    "@expo-google-fonts/source-sans-3": "0.4.2",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0"
+  }
+}
