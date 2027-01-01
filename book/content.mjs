@@ -11,7 +11,7 @@ export function escape(text) {
     )
     .replace(/\s+/g, ' ');
 }
-export function overlay(routes, width, height) {
+export function overlay(routes, width, height, badges = false) {
   const lines = routes.map((c) => ({ routeNumber: c.topoNumber, points: c.photos[0].topo.points }));
   const xy = ([x, y]) => `(${(x * width).toFixed(3)},${(y * height).toFixed(3)})`;
   // White dashes and a light shadow keep the rock visible in print.
@@ -28,6 +28,8 @@ export function overlay(routes, width, height) {
         Math.hypot(cx - startX, cy - startY) > 3.4
           ? tex`\draw[white,line width=.24mm] (${startX},${startY})--(${cx},${cy});`
           : '';
+      if (badges)
+        return tex`${leader}\node[anchor=center,circle,minimum size=4.4mm,fill=ink,draw=white,line width=.42pt,text=white] at (${cx},${cy}) {\bfseries\sizeat{9}{10}${routeNumber}};`;
       return tex`${leader}\node[anchor=center,text=white,rounded corners=.5mm,inner sep=.35mm,fill=black,fill opacity=.38,text opacity=1] at (${cx},${cy}) {\bfseries\sizeat{8.4}{9}\printnumber{${routeNumber}}};`;
     },
   );

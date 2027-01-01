@@ -4,19 +4,39 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join, dirname, delimiter, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
-import { impose } from './paper.mjs';
+import { impose, reader } from './paper.mjs';
 import { buildBook } from './book.mjs';
 import { validateCatalogue } from '../frontend/server/validate.js';
 
 const strings = ['guide', 'crag', 'out', 'map', 'public'];
-const { values } = parseArgs({ options: Object.fromEntries(strings.map((k) => [k, { type: 'string' }])) });
+const { values } = parseArgs({
+  options: {
+    ...Object.fromEntries(strings.map((k) => [k, { type: 'string' }])),
+    'routes-only': { type: 'boolean' },
+    'exclude-crag': { type: 'string', multiple: true },
+  },
+});
 const root = fileURLToPath(new URL('../', import.meta.url));
 const input = resolve(values.guide ?? join(root, 'frontend/public/wicklow.json'));
 const guide = JSON.parse(await readFile(input, 'utf8'));
 validateCatalogue(guide);
 if (values.crag) guide.crags = guide.crags.filter((c) => c.id === values.crag);
+const routesOnly = values['routes-only'];
+const excluded = values['exclude-crag'] ?? [];
+for (const id of excluded) if (!guide.crags.some((c) => c.id === id)) throw Error('Unknown crag: ' + id);
+guide.crags = guide.crags.filter((c) => !excluded.includes(c.id));
+if (routesOnly) {
+  for (const c of guide.crags) {
+    for (const s of c.sectors) {
+      s.climbs = s.climbs.filter((r) => ['Trad', 'Sport'].includes(r.type));
+      s.rocks = s.rocks?.filter((b) => s.climbs.some((r) => r.rockId === b.id));
+    }
+    c.sectors = c.sectors.filter((s) => s.climbs.length);
+  }
+  guide.crags = guide.crags.filter((c) => c.sectors.length);
+}
 if (!guide.crags.length) throw Error('Choose a guide or crag containing at least one crag.');
-const name = values.crag ?? guide.id;
+const name = (values.crag ?? guide.id) + (routesOnly ? '-routes' : excluded.length ? '-selection' : '');
 const dir = resolve(values.out ?? join(root, 'build/book'));
 const publicRoot = await realpath(resolve(values.public ?? dirname(input)));
 const out = (file) => join(dir, file);
@@ -75,7 +95,7 @@ function compile(stem, passes = 3) {
   }
 }
 const layout = await readFile(join(root, 'book/layout.tex'), 'utf8');
-const { book, index, sectors, chapters } = await buildBook({
+const { book, index, sectors, chapters, links } = await buildBook({
   guide,
   layout,
   out,
@@ -83,6 +103,7 @@ const { book, index, sectors, chapters } = await buildBook({
   image,
   features,
   name,
+  routesOnly,
   subset: !!values.crag,
 });
 await writeFile(out(name + '.tex'), layout + book.join('\n') + '\n\\end{document}\n');
@@ -90,7 +111,9 @@ compile(name);
 const log = await readFile(out(name + '.log'), 'utf8');
 if (/Overfull|Missing character/.test(log))
   throw Error('Inspect ' + name + '.log for text overflow or missing glyphs.');
-await writeFile(out(name + '-a4.pdf'), await impose(await readFile(out(name + '.pdf'))));
+const pages = await readFile(out(name + '.pdf'));
+await writeFile(out(name + '-a4.pdf'), await impose(pages));
+if (routesOnly) await writeFile(out(name + '-reader.pdf'), await reader(pages, links));
 const climbs = guide.crags.flatMap((c) => c.sectors.flatMap((s) => s.climbs));
 const report = {
   pages: book.length,
@@ -110,6 +133,8 @@ console.log(
     name +
     '.pdf and ' +
     name +
-    '-a4.pdf to ' +
+    '-a4.pdf' +
+    (routesOnly ? ' and ' + name + '-reader.pdf' : '') +
+    ' to ' +
     dir,
 );

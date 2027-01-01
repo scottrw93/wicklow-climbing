@@ -72,9 +72,8 @@ test('Wicklow covers every sector, topo and route with working page references',
     assert.ok(normalize(text[row.page - 1]).includes(normalize(row.name)), row.name + ' on page ' + row.page);
   const pdf = await PDFDocument.load(await readFile(file('wicklow-a4.pdf')));
   assert.equal(pdf.getPageCount(), proof.pages / 4);
-  assert.match(text[0], /Wicklow Climbing/);
+  assert.equal(normalize(text[0]), 'WICKLOWCLIMBING');
   assert.doesNotMatch(text[0], /Luggala|North Gully|MIN WALK/);
-  assert.ok(normalize(text[0]).includes(routes.length + 'CLIMBS'));
   // Compare only the shared photograph inside the two distinct cover layouts.
   const cover = (name) =>
     execFileSync('pdftoppm', [
@@ -84,7 +83,7 @@ test('Wicklow covers every sector, topo and route with working page references',
       '-x',
       '16',
       '-y',
-      '153',
+      '110',
       '-W',
       '280',
       '-H',
@@ -172,4 +171,52 @@ test('a different area builds without Wicklow assets or IDs', async (t) => {
   const report = JSON.parse(await readFile(dir + '/coast-proof.json'));
   assert.deepEqual(report.withoutTopo, ['Tide']);
   assert.equal(report.sectors[0].url, 'https://example.org/guide/#headland/beach');
+});
+
+test('route edition pairs topos and descriptions and links both indexes to the spreads', async () => {
+  const report = JSON.parse(await readFile(file('wicklow-routes-proof.json')));
+  const guide = JSON.parse(await readFile(new URL('../frontend/public/wicklow.json', import.meta.url)));
+  const routes = guide.crags
+    .filter((c) => c.id !== 'the-scalp')
+    .flatMap((c) =>
+      c.sectors.flatMap((s) =>
+        s.climbs
+          .filter((r) => ['Trad', 'Sport'].includes(r.type))
+          .map((r) => [c.id + '/' + s.id + '/' + r.id, r]),
+      ),
+    );
+  const source = new Map(routes);
+  const text = execFileSync('pdftotext', ['-layout', file('wicklow-routes.pdf'), '-'], {
+    encoding: 'utf8',
+  }).split('\f');
+  const normalize = (s) => s.normalize('NFKC').replace(/[\s’'\-]/gu, '');
+  assert.equal(report.index.length, source.size);
+  assert.doesNotMatch(text.join(''), /The Scalp|Bouldering|Route starts/i);
+  for (const { id, page } of report.index) {
+    const route = source.get(id);
+    assert.equal(page % 2, 1);
+    assert.ok(normalize(text[page - 1]).includes(normalize(route.name)), id);
+    if (route.line) assert.ok(normalize(text[page - 1]).includes(normalize(route.line)), id);
+    assert.ok(!text[page - 2].includes('Route starts'));
+  }
+  const doc = await PDFDocument.load(await readFile(file('wicklow-routes-reader.pdf')));
+  assert.equal(doc.getPageCount(), report.pages / 2 + 1);
+  const { PDFName } = await import('pdf-lib');
+  const pages = doc.getPages();
+  const destinations = pages
+    .slice(Math.floor(Math.max(...report.index.map((r) => r.page)) / 2) + 1)
+    .flatMap((p) =>
+      p.node
+        .Annots()
+        .asArray()
+        .map((ref) => doc.context.lookup(ref).get(PDFName.of('Dest')).get(0).toString()),
+    );
+  const expected = report.index.map((r) => pages[Math.floor(r.page / 2)].ref.toString());
+  assert.deepEqual(
+    destinations.slice(0, expected.length),
+    report.index
+      .toSorted((a, b) => a.name.localeCompare(b.name, 'en'))
+      .map((r) => pages[Math.floor(r.page / 2)].ref.toString()),
+  );
+  assert.deepEqual(destinations.slice(expected.length).sort(), expected.sort());
 });

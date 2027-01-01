@@ -62,12 +62,12 @@ function starts(s) {
     textBlocks(text).map((part) => t`\note{Start · ${ids.join(', ')}}{${e(part)}}`),
   );
 }
-function entries(r, sharedFA) {
+function entries(r, sharedFA, routesOnly) {
   const details = printable(r).filter((d) => !sharedFA || d.label !== 'First ascent'),
     rating = details.find((d) => d.label === 'Route rating')?.text;
   const stars = /^★{1,5}$/.test(rating) ? rating.length : 0;
   const name = e(r.name) + (stars ? ' ' + t`\starbadge{}`.repeat(stars) : '');
-  const body = [r.type !== 'Sport' && r.start, r.line, r.description, r.locationNote]
+  const body = [!routesOnly && r.type !== 'Sport' && r.start, r.line, r.description, r.locationNote]
     .filter(Boolean)
     .join(' ');
   const extra = details
@@ -81,7 +81,7 @@ function entries(r, sharedFA) {
   const last = parts.length - 1;
   return Array.from({ length: last + Math.max(1, metas.length) }, (_, i) => {
     const detail = metas[i - last];
-    return t`\route{${r.topoNumber}}{${name}${i ? ' (cont.)' : ''}}{${r.lengthMetres ? r.lengthMetres + t` m\quad ` : ''}${e(r.grade)}}{${parts[i] ? e(parts[i]) : ''}${detail ? t`\par{\color{black!68}\sizeat{8.3}{9.8}${e(detail)}\par}` : ''}}`;
+    return t`\route{${r.topoNumber}}{${name}${i ? ' (cont.)' : ''}}{${r.lengthMetres ? r.lengthMetres + t` m\quad ` : ''}${e(r.grade)}}{${parts[i] ? e(parts[i]).replace(/(^| )((?:P\d+) · \d+ m\.)/g, (_, space, label) => (space ? '\\par ' : '') + '\\textbf{' + label + '}') : ''}${detail ? t`\par{\color{black!68}\sizeat{8.3}{9.8}${e(detail)}\par}` : ''}}`;
   });
 }
 
@@ -119,7 +119,7 @@ function recordPhoto(photo, width, page, height) {
 }
 
 export async function buildBook(ctx) {
-  const { guide, out, image, name, subset } = ctx;
+  const { guide, out, image, name, subset, routesOnly } = ctx;
   const { crags, book: settings = {} } = guide;
   const sectors = crags.flatMap((c) => c.sectors);
   const routes = sectors.flatMap((s) => s.climbs);
@@ -146,8 +146,8 @@ export async function buildBook(ctx) {
   if (link) await qr(link, out(code));
   const pick = (key, defaultSrc) => (options.includes(settings[key]) ? settings[key] : defaultSrc);
   const photos = {
-    front: await cover(pick('coverPhoto', options[0]), 95, 71.25),
-    back: await cover(pick('backPhoto', pictures.at(-1) ?? options.at(-1)), 95, 80),
+    front: await cover(pick('coverPhoto', options[0]), 105, 148),
+    back: await cover(pick('backPhoto', pictures.at(-1) ?? options.at(-1)), 105, 89),
   };
   const { front, back } = covers(guide, subset, photos, code);
   const region = guide.name;
@@ -164,19 +164,20 @@ export async function buildBook(ctx) {
       );
       const common = s.climbs.length > 1 && ascents.size === 1 && [...ascents][0];
       if (common) items.push(t`\note{First ascents}{${e(common)}}`);
-      for (const r of s.climbs) routeCopy.set(r, entries(r, common));
+      for (const r of s.climbs) routeCopy.set(r, entries(r, common, routesOnly));
       for (const rock of s.rocks ?? []) {
         const paragraphs = notes(rock);
         if (paragraphs.length) items.push(t`\note{${e(rock.name)}}{${paragraphs.join(' ')}}`);
       }
       info.set(s, items);
-      description.set(s, starts(s));
+      description.set(s, routesOnly ? [] : starts(s));
     }
   }
   const height = await measure(
     [...introduction, ...[...info.values(), ...description.values(), ...routeCopy.values()].flat()],
     ctx,
   );
+  const links = [];
   const book = [front],
     index = new Map(),
     chapters = [],
@@ -263,6 +264,13 @@ export async function buildBook(ctx) {
     for (const [si, s] of c.sectors.entries()) {
       const start = next();
       contents.push({ name: s.name, page: start });
+      if (c.sectors.length > 1)
+        links.push({
+          from: reserve + 1 + Math.floor(si / 18),
+          top: 28 + (si % 18) * 5.4,
+          height: 5.4,
+          to: start,
+        });
       directory.push(
         t`\txt{8}{${28 + (si % 18) * 5.4}}{89}{\sizeat{9.4}{10}\makebox[6mm][l]{\bfseries\color{pine}${si + 1}}\fit{58}{${e(s.name)}}\hfill\sizeat{8}{9}${s.latitude == null ? 'No pin' : s.climbs.length + ' climbs'}\quad\bfseries ${start}}`,
       );
@@ -278,6 +286,7 @@ export async function buildBook(ctx) {
           images,
         );
       const views = faces(s);
+      if (routesOnly && views[0]?.[0] && next() % 2) addLog(book, region);
       if (!views.length && start === next())
         add(c.name, 'Sector', title(s.name) + t`\txt{8}{30}{89}{No climbs recorded.}`);
       const url = site ? site + '#' + c.id + '/' + s.id : null;
@@ -293,6 +302,7 @@ export async function buildBook(ctx) {
       };
       sectorPages.push(record);
       await spreads({
+        routesOnly,
         c,
         s,
         views,
@@ -332,7 +342,7 @@ export async function buildBook(ctx) {
       });
   }
   if (index.size !== routes.length) throw Error('Missing route in printed index');
-  if (!subset || routes.length > 8) contents.push(...indexes(book, [...index.values()], region));
+  if (!subset || routes.length > 8) contents.push(...indexes(book, [...index.values()], region, links));
   if (showLinks) {
     contents.push({ chapter: true, name: 'Sector links', page: next() });
     linkPages(book, region, sectorPages);
@@ -342,9 +352,10 @@ export async function buildBook(ctx) {
       region,
       firstContents + i,
       contents.slice(i * perPage, (i + 1) * perPage),
+      links,
     );
 
   pad(book, region);
   book.push(back);
-  return { book, index: [...index.values()], sectors: sectorPages, chapters };
+  return { book, links, index: [...index.values()], sectors: sectorPages, chapters };
 }

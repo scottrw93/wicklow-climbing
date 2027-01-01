@@ -2,14 +2,14 @@ import { escape as e, overlay } from './content.mjs';
 import { coord, leaf } from './sections.mjs';
 const t = String.raw;
 
-function figure(face, x, y, w, h, rows = face.copy) {
+function figure(face, x, y, w, h, rows = face.copy, badges = false) {
   const selected = new Set(rows.map((r) => r.route));
   const draw = face.lines
     .filter((x) => selected.has(x.route))
     .map((x) => ({ topoNumber: x.route.topoNumber, photos: [x.photo] }));
   return t`\begin{scope}[shift={(${x},${y})}]
 \photo{0}{0}{${w}}{${face.photo.file}}
-${overlay(draw, w, h)}
+${overlay(draw, w, h, badges)}
 \end{scope}`;
 }
 function caption(face, x, y, w, short = false) {
@@ -25,10 +25,28 @@ function pair(a, b) {
   return h >= 49 && Math.min(a.aspect, b.aspect) * h >= 28 ? h : null;
 }
 
+// Minimise page turns, then balance the amount of copy on each spread.
+function batches(rows, height) {
+  const plans = [{ cost: 0, groups: [] }];
+  for (let end = 1; end <= rows.length; end++) {
+    let used = 0;
+    for (let start = end - 1; start >= 0; start--) {
+      used += height(rows[start].text);
+      if (used > 116) break;
+      const cost = plans[start].cost + 20000 + (116 - used) ** 2;
+      if (!plans[end] || cost < plans[end].cost)
+        plans[end] = { cost, groups: [...plans[start].groups, rows.slice(start, end)] };
+    }
+    if (!plans[end]) throw Error('Route too long: ' + rows[end - 1].route.name);
+  }
+  return plans.at(-1).groups;
+}
+
 export async function spreads({
   c,
   s,
   views,
+  routesOnly,
   image,
   routeCopy,
   inline,
@@ -75,6 +93,30 @@ export async function spreads({
     const { photo, copy, total, aspect } = face;
     const facePage = next();
     const extra = inline && i === 0 ? size + 2 : 0;
+    if (routesOnly && photo) {
+      for (const rows of batches(copy, height)) {
+        const labels = [...new Set(rows.map((r) => r.route.topoNumber))];
+        const range =
+          labels.length > 1 && labels.every((n, i) => n === labels[0] + i)
+            ? labels[0] + '–' + labels.at(-1)
+            : labels.join(', ');
+        const h = Math.min(95 / aspect, 122 - extra);
+        const w = h * aspect;
+        const note = extra ? t`\block{6}{${extra}}{${blocks.join('\n')}}` : '';
+        const y = 6 + extra + (122 - extra - h) / 2;
+        const footer = t`\txt{8}{131}{89}{\sizeat{9}{10}\color{pine}\bfseries ${e(face.system)}\hfill\normalfont ${face.location}}`;
+        recordPhoto(photo, w, next());
+        add(note + figure(face, (105 - w) / 2, y, w, h, rows, true) + footer);
+        const heading = t`\txt{8}{7}{89}{\color{ink}\fit{68}{\display\sizeat{16}{18}${e(s.name)}}\hfill\color{pine}\fit{18}{\bfseries\sizeat{12}{13}${range}}}`;
+        const space = Math.min(
+          5,
+          (116 - rows.reduce((n, r) => n + height(r.text), 0)) / Math.max(1, rows.length - 1),
+        );
+        record(rows);
+        add(heading + t`\block{19}{118}{${rows.map((r) => r.text).join(t`\vspace{${space}mm}`)}}`);
+      }
+      continue;
+    }
     const pairHeight = !extra && pair(face, faces[i + 1]);
     if (pairHeight) {
       const rows = [];

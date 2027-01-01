@@ -10,15 +10,20 @@ From the repository root, with Node.js 24 and LuaLaTeX (fontspec, geometry and P
 npm ci --prefix book
 npm --prefix book run book
 npm --prefix book run book -- --crag luggala
+npm --prefix book run book -- --routes-only --exclude-crag the-scalp
 npm --prefix book test
 ```
 
-Run both builds before testing. The test command also needs Poppler (`pdftoppm` and `pdftotext`). On this Mac the generator can use the project-local TinyTeX installation in `build/tex/TinyTeX/bin/universal-darwin` if LuaLaTeX is absent from PATH. On another machine install TeX Live or TinyTeX with the listed packages. The web build does not depend on these tools.
+Run all three builds before testing. The test command also needs Poppler (`pdftoppm` and `pdftotext`). On this Mac the generator can use the project-local TinyTeX installation in `build/tex/TinyTeX/bin/universal-darwin` if LuaLaTeX is absent from PATH. On another machine install TeX Live or TinyTeX with the listed packages. The web build does not depend on these tools.
+
+Use `--routes-only` for facing photo and description pages with numbered topo lines and no separate start text, grouped by the space available. It selects sport and trad climbs. Repeat `--exclude-crag` with a crag ID to omit any crag. These filters leave the original JSON and complete edition intact.
 
 Generated files go to `build/book/`. Keep the generated TeX with its fonts, locator PDF and image files. Edit the guide or the source templates instead of the generated files.
 
 | File | Use |
 | --- | --- |
+| wicklow-routes-reader.pdf | Laptop edition. Use single-page view. Click a contents or index row to open the corresponding spread. |
+| wicklow-routes.pdf | A6 route guide. Use the matching -a4.pdf for duplex printing. |
 | wicklow.pdf | Complete A6 guide in reading order. |
 | wicklow-a4.pdf | Print sheets in eight-page sections, one double-sided sheet per section. |
 | wicklow.tex | Full generated LuaLaTeX source. |

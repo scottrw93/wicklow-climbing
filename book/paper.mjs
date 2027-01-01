@@ -119,3 +119,39 @@ export async function impose(bytes) {
     }
   return doc.save();
 }
+
+// A single screen always shows the two pages visible in an open book.
+export async function reader(bytes, links) {
+  const doc = await PDFDocument.create();
+  const original = await PDFDocument.load(bytes);
+  const pages = await doc.embedPages(original.getPages());
+  const { width, height } = pages[0];
+  for (let i = 0; i < pages.length;) {
+    const pair = i > 0 && i < pages.length - 1;
+    const sheet = doc.addPage([pair ? 2 * width : width, height]);
+    sheet.drawPage(pages[i++]);
+    if (pair) {
+      sheet.drawPage(pages[i++], { x: width });
+      sheet.drawLine({
+        start: { x: width, y: 0 },
+        end: { x: width, y: height },
+        color: color('DAE2DE'),
+        thickness: 0.6,
+      });
+    }
+  }
+  // The cover occupies its own screen. Printed pages 2 and 3 share screen index 1.
+  for (const { from, top, height: rowHeight, to } of links) {
+    const sheet = doc.getPage(Math.floor(from / 2));
+    const x = from % 2 ? width : 0;
+    const link = doc.context.obj({
+      Type: 'Annot',
+      Subtype: 'Link',
+      Border: [0, 0, 0],
+      Rect: [x + 7 * mm, height - (top + rowHeight - 0.6) * mm, x + 98 * mm, height - (top - 0.6) * mm],
+      Dest: [doc.getPage(Math.floor(to / 2)).ref, 'Fit'],
+    });
+    sheet.node.addAnnot(doc.context.register(link));
+  }
+  return doc.save();
+}
