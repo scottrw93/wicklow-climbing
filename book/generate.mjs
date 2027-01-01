@@ -6,7 +6,6 @@ import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { impose } from './paper.mjs';
 import { buildBook } from './book.mjs';
-import { escape } from './content.mjs';
 import { validateCatalogue } from '../frontend/server/validate.js';
 
 const strings = ['guide', 'crag', 'out', 'map', 'public'];
@@ -75,14 +74,7 @@ function compile(stem, passes = 3) {
     }
   }
 }
-const edition = guide.book?.edition ?? 'Field proof';
-const layout =
-  (await readFile(join(root, 'book/layout.tex'), 'utf8')) +
-  '\n\\newcommand{\\bookfooter}{' +
-  escape(guide.name.toUpperCase()) +
-  '  /  ' +
-  escape(edition.toUpperCase()) +
-  '}\n';
+const layout = await readFile(join(root, 'book/layout.tex'), 'utf8');
 const { book, index, sectors, chapters } = await buildBook({
   guide,
   layout,

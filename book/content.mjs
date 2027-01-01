@@ -19,15 +19,18 @@ export function overlay(routes, width, height) {
     const path = points.map(xy).join('--');
     return tex`\draw[rounded corners=1.5mm,line cap=round,dash pattern=on 1.15mm off .95mm,black,draw opacity=.36,line width=.68mm,postaction={draw=white,draw opacity=1,line width=.36mm,-{Stealth[length=1.7mm,width=1.4mm]}}] ${path};`;
   });
-  const labels = topoLabels(lines, width, height).map(({ x, y, routeNumber, startX, startY }) => {
-    const cx = Math.max(2, Math.min(x, width - 2)),
-      cy = Math.min(y, height - 1.6);
-    const leader =
-      Math.hypot(cx - startX, cy - startY) > 3.4
-        ? tex`\draw[white,line width=.24mm] (${startX},${startY})--(${cx},${cy});`
-        : '';
-    return tex`${leader}\node[anchor=center,text=white] at (${cx},${cy}) {\bfseries\sizeat{8.4}{9}\printnumber{${routeNumber}}};`;
-  });
+  // Keep numbers legible even when two photos share a page.
+  const labels = topoLabels(lines, width, height, Math.max(80, width) / 300).map(
+    ({ x, y, routeNumber, startX, startY }) => {
+      const cx = Math.max(2, Math.min(x, width - 2)),
+        cy = Math.min(y, height - 1.6);
+      const leader =
+        Math.hypot(cx - startX, cy - startY) > 3.4
+          ? tex`\draw[white,line width=.24mm] (${startX},${startY})--(${cx},${cy});`
+          : '';
+      return tex`${leader}\node[anchor=center,text=white,rounded corners=.5mm,inner sep=.35mm,fill=black,fill opacity=.38,text opacity=1] at (${cx},${cy}) {\bfseries\sizeat{8.4}{9}\printnumber{${routeNumber}}};`;
+    },
+  );
   return [...strokes, ...labels].join('\n');
 }
 

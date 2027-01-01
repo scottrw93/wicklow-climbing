@@ -33,7 +33,7 @@ for (const [name, count, w, h, qrPage] of [
       .raw()
       .toBuffer({ resolveWithObject: true });
     const code = jsQR(new Uint8ClampedArray(data), info.width, info.height);
-    assert.equal(code?.data, 'https://wicklow.dreap.rocks/#luggala');
+    assert.equal(code?.data, 'https://wicklow.dreap.rocks/#luggala/north-gully');
   });
 }
 test('all five route names are opposite the topo', async () => {
@@ -56,9 +56,12 @@ test('Wicklow covers every sector, topo and route with working page references',
   assert.ok(proof.sectors[0].page < proof.sectors[0].topoPage);
   assert.match(text[proof.sectors[0].page - 1], /Notes and starts/);
   for (const [i, chapter] of proof.chapters.entries()) {
+    assert.equal(chapter.page % 2, 0, chapter.name + ' opens on the left');
     const sectors = guide.crags[i].sectors;
     assert.ok(text[chapter.page - 1].includes(sectors.flatMap((s) => s.climbs).length + ' climbs'));
   }
+  assert.ok(proof.sectors.every((s) => s.qrPage > Math.max(...proof.index.map((r) => r.page))));
+  assert.match(text[2], /Sector links/);
   assert.equal(proof.pages % 8, 0);
   const routes = guide.crags.flatMap((c) => c.sectors.flatMap((s) => s.climbs));
   assert.equal(proof.index.length, routes.length);
@@ -95,8 +98,8 @@ test('Wicklow covers every sector, topo and route with working page references',
 test('every printed sector QR opens the intended sector', async () => {
   const proof = JSON.parse(await readFile(file('wicklow-proof.json')));
   for (const s of proof.sectors) {
-    const page = s.topoPage;
-    const crop = ['535', '65'];
+    const page = s.qrPage;
+    const crop = [s.qrX, s.qrY].map((v) => String(Math.floor((v * 180) / 25.4) - 7));
     const png = execFileSync('pdftoppm', [
       '-f',
       String(page),
@@ -109,9 +112,9 @@ test('every printed sector QR opens the intended sector', async () => {
       '-y',
       crop[1],
       '-W',
-      '185',
+      '142',
       '-H',
-      '185',
+      '142',
       file('wicklow.pdf'),
     ]);
     const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

@@ -84,8 +84,7 @@ export function sharedTopoLines(crag, selectedClimb) {
 }
 
 // Lay out shared starts as a row in route order, independent of selection.
-export function topoLabels(lines, width, height) {
-  const unit = width / 300;
+export function topoLabels(lines, width, height, unit = width / 300) {
   const radius = 6.4 * unit;
   const margin = radius + 2.5 * unit;
   const spacing = 2 * margin;

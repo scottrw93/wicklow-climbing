@@ -1,7 +1,19 @@
+import { spreads } from './spreads.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import QRCode from 'qrcode';
-import { escape as e, overlay, stats } from './content.mjs';
-import { leaf, title, coord, contentsPage, indexes, covers, mapPanel, pad } from './sections.mjs';
+import { escape as e, stats } from './content.mjs';
+import {
+  addLog,
+  leaf,
+  linkPages,
+  title,
+  coord,
+  contentsPage,
+  indexes,
+  covers,
+  mapPanel,
+  pad,
+} from './sections.mjs';
 const t = String.raw;
 const qr = (url, path) => QRCode.toFile(path, url, { scale: 12, margin: 4, errorCorrectionLevel: 'M' });
 const linesOf = (r) => r.photos?.filter((p) => p.topo?.points?.length) ?? [];
@@ -21,8 +33,18 @@ function notes(x) {
   if (x.description?.trim()) rows.push(['', x.description]);
   if (x.approachMinutes != null) rows.push(['Walk in', x.approachMinutes + ' min']);
   if (x.parking) rows.push(['Parking', [coord(x.parking), x.parking.note].filter(Boolean).join(' · ')]);
-  if (x.locationNote) rows.push(['Location', x.locationNote]);
-  for (const d of printable(x)) rows.push([d.label, d.text]);
+  if (x.locationNote && !(x.latitude == null && /^Location unconfirmed\.?$/i.test(x.locationNote)))
+    rows.push(['Location', x.locationNote]);
+  for (const d of printable(x)) {
+    if (
+      x.latitude == null &&
+      d.label === 'Location' &&
+      /^(Location unconfirmed|The position of this sector has not been verified)\.?$/i.test(d.text) &&
+      x.climbs?.length
+    )
+      continue;
+    rows.push([d.label, d.text]);
+  }
   return rows.flatMap(([label, text]) =>
     textBlocks(text).map((part, i) =>
       label ? t`\note{${e(label)}${i ? ' (continued)' : ''}}{${e(part)}}` : t`${e(part)}\par\vspace{2.6mm}`,
@@ -59,7 +81,7 @@ function entries(r, sharedFA) {
   const last = parts.length - 1;
   return Array.from({ length: last + Math.max(1, metas.length) }, (_, i) => {
     const detail = metas[i - last];
-    return t`\route{${r.topoNumber}}{${name}${i ? ' (cont.)' : ''}}{${r.lengthMetres ? r.lengthMetres + t` m\quad ` : ''}${e(r.grade)}}{${parts[i] ? e(parts[i]) : ''}${detail ? t`\par{\color{pine}\sizeat{8.25}{9.8}${e(detail)}\par}` : ''}}`;
+    return t`\route{${r.topoNumber}}{${name}${i ? ' (cont.)' : ''}}{${r.lengthMetres ? r.lengthMetres + t` m\quad ` : ''}${e(r.grade)}}{${parts[i] ? e(parts[i]) : ''}${detail ? t`\par{\color{black!68}\sizeat{8.3}{9.8}${e(detail)}\par}` : ''}}`;
   });
 }
 
@@ -118,7 +140,8 @@ export async function buildBook(ctx) {
     return photo.file;
   }
   const site = settings.website?.replace(/\/?$/, '/');
-  const link = site && (subset ? site + '#' + crags[0].id : site);
+  const singleSector = subset && sectors.length === 1;
+  const link = site && (subset ? site + '#' + crags[0].id + (singleSector ? '/' + sectors[0].id : '') : site);
   const code = name + '-back.png';
   if (link) await qr(link, out(code));
   const pick = (key, defaultSrc) => (options.includes(settings[key]) ? settings[key] : defaultSrc);
@@ -173,12 +196,12 @@ export async function buildBook(ctx) {
         copy.push(pending.shift());
       }
       if (!copy.length) throw Error('Note too long in ' + heading);
-      let body = title(heading) + t`\block{27}{108}{${copy.join('\n')}}`;
+      let body = title(heading) + t`\block{22}{111}{${copy.join('\n')}}`;
       if (images.length && used < 78) {
-        const h = Math.min(105 - used, 54);
+        const h = Math.min(110 - used, 60);
         const photo = await image(images.shift(), 89, h);
         recordPhoto(photo, 89, next(), h);
-        body += t`\photo{8}{${30 + used}}{89}{${photo.file}}`;
+        body += t`\photo{8}{${25 + used}}{89}{${photo.file}}`;
       }
       add(left, right, body);
     }
@@ -188,17 +211,25 @@ export async function buildBook(ctx) {
       ...([c, ...c.sectors].find((x) => x.latitude != null) ?? {}),
       number: i + 1,
     }));
-    const map = await mapPanel(ctx, 'region', pins, [], 74, 27);
+    const map = await mapPanel(ctx, 'region', pins, [], 70, 22);
+    const legend =
+      map && crags.length <= 5
+        ? t`\txt{8}{100}{89}{\fit{89}{\bfseries\color{pine}\sizeat{9.5}{11}${crags.map((c, i) => i + 1 + '  ' + e(c.name)).join(t`\qquad `)}}}`
+        : '';
     const caption = t`\block{${map ? 108 : 28}}{${map ? 27 : 100}}{\note{Reading the topos}{The number marks the start. Follow the dashed white line towards the arrow. ${routes.some((r) => linesOf(r).some((p) => p.topo.draft)) ? 'The guide includes draft lines. ' : ''}Verify access, route positions and fixed gear before use.}}`;
-    add(region, guide.country, title(settings.title || region + ' Climbing') + map + caption);
+    add(region, guide.country, title(settings.title || region + ' Climbing') + map + legend + caption);
     await prose(region, guide.country, 'Introduction', introduction);
   }
   const firstContents = next();
+  const showLinks = !!(site && sectors.length && !singleSector);
+  const perPage = 26;
   const contentsCount = subset
     ? 0
-    : Math.ceil((crags.length + sectors.length + (routes.length ? 2 : 0)) / 25);
+    : Math.ceil((crags.length + sectors.length + (routes.length ? 2 : 0) + Number(showLinks)) / perPage);
   book.push(...Array(contentsCount).fill(null));
   for (const [ci, c] of crags.entries()) {
+    // Start each crag on the left so its map faces the directory or access notes.
+    if (!subset && next() % 2) addLog(book, region);
     const chapter = { chapter: true, name: c.name, page: next() };
     chapters.push(chapter);
     contents.push({ ...chapter, name: ci + 1 + '   ' + c.name });
@@ -252,75 +283,29 @@ export async function buildBook(ctx) {
       const url = site ? site + '#' + c.id + '/' + s.id : null;
       const qfile = name + '-sector-' + sectorPages.length + '.png';
       if (url) await qr(url, out(qfile));
-      const record = { name: s.name, url, page: start, topoPage: views.length ? next() : null };
+      const record = {
+        crag: c.name,
+        qr: qfile,
+        name: s.name,
+        url,
+        page: start,
+        topoPage: views.length ? next() : null,
+      };
       sectorPages.push(record);
-      for (const [vi, [src, lines]] of views.entries()) {
-        const photo = src ? await image(src) : null;
-        const rock = s.rocks?.find((x) => x.id === lines[0].route.rockId);
-        const label = rock?.name ?? s.name;
-        const facePage = next();
-        const copy = lines.flatMap(({ route }) => routeCopy.get(route).map((text) => ({ route, text })));
-        const total = copy.reduce((sum, row) => sum + height(row.text), 0);
-        const extra = inline && vi === 0 ? size + 2 : 0;
-        const maxHeight = photo ? Math.min(100 - extra, (89 * photo.height) / photo.width) : 0;
-        const h =
-          97 - extra - total >= Math.min(maxHeight, photo?.height > photo?.width ? 63 : 44)
-            ? Math.min(maxHeight, 97 - extra - total)
-            : maxHeight;
-        function picture(rows, H, offset = 0) {
-          const w = (H * photo.width) / photo.height;
-          const selected = new Set(rows.map((r) => r.route));
-          const draw = lines
-            .filter((x) => selected.has(x.route))
-            .map((x) => ({ topoNumber: x.route.topoNumber, photos: [x.photo] }));
-          return t`\begin{scope}[shift={(${(105 - w) / 2},${31 + offset})}]
-\photo{0}{0}{${w}}{${photo.file}}
-${overlay(draw, w, H)}
-\end{scope}`;
-        }
-        if (photo) recordPhoto(photo, (h * photo.width) / photo.height, facePage);
-        const pending = [...copy];
-        do {
-          const first = next() === facePage;
-          const meta = first || !photo ? coord(rock?.latitude ? rock : s) : 'Topo on page ' + facePage;
-          const heading = t`\txt{8}{14}{69}{\fit{69}{\display\sizeat{15}{16}${e(label)}}}
-\txt{8}{22}{69}{\fit{69}{\sizeat{8.35}{9}\color{pine}${meta}\quad / \quad ${e([...new Set(lines.map((l) => l.route.gradeSystem))].join(' · '))}}}
-${url ? t`\photo{79}{12}{18}{${qfile}}` : ''}`;
-          const preface = first && extra ? t`\block{31}{${extra}}{${blocks.join('\n')}}` : '';
-          let body = first && photo ? picture(copy, h, extra) : '';
-          let y = (body ? 34 + h : 31) + (first ? extra : 0);
-          let used = 0;
-          const batch = [];
-          while (pending.length && used + height(pending[0].text) < 133 - y) {
-            const row = pending.shift();
-            batch.push(row);
-            used += height(row.text);
-            const r = row.route;
-            if (!index.has(r))
-              index.set(r, {
-                id: [c.id, s.id, r.id].join('/'),
-                name: r.name,
-                grade: r.grade,
-                type: r.type,
-                page: next(),
-              });
-          }
-          if (!batch.length && !body) throw Error('Route too long: ' + pending[0].route.name);
-          const inset = Math.min(h, 98 - used);
-          if (!body && photo && inset >= 38 && (inset * photo.width) / photo.height >= 25) {
-            body = picture(batch, inset);
-            y = 34 + inset;
-          }
-          if (batch.length) body += t`\block{${y}}{${135 - y}}{${batch.map((row) => row.text).join('\n')}}`;
-          if (pending.length)
-            body += t`\txt{8}{133}{89}{\sizeat{7.6}{8}\bfseries\color{pine}\hfill Routes continue on page ${next() + 1}}`;
-          add(
-            c.name,
-            s.name + (views.length > 1 ? ' / ' + (vi + 1) + ' of ' + views.length : ''),
-            heading + preface + body,
-          );
-        } while (pending.length);
-      }
+      await spreads({
+        c,
+        s,
+        views,
+        image,
+        routeCopy,
+        inline,
+        blocks,
+        size,
+        book,
+        height,
+        index,
+        recordPhoto,
+      });
     }
     const single =
       c.sectors.length === 1
@@ -348,12 +333,17 @@ ${url ? t`\photo{79}{12}{18}{${qfile}}` : ''}`;
   }
   if (index.size !== routes.length) throw Error('Missing route in printed index');
   if (!subset || routes.length > 8) contents.push(...indexes(book, [...index.values()], region));
+  if (showLinks) {
+    contents.push({ chapter: true, name: 'Sector links', page: next() });
+    linkPages(book, region, sectorPages);
+  }
   for (let i = 0; i < contentsCount; i++)
     book[firstContents - 1 + i] = contentsPage(
       region,
       firstContents + i,
-      contents.slice(i * 25, i * 25 + 25),
+      contents.slice(i * perPage, (i + 1) * perPage),
     );
+
   pad(book, region);
   book.push(back);
   return { book, index: [...index.values()], sectors: sectorPages, chapters };

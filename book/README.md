@@ -1,6 +1,6 @@
 # Climbing guide generator
 
-The generator follows the JSON order, groups routes by photo, measures copy in LuaLaTeX, and builds A6 pages with maps, sector QR codes and indexes. The default edition reads `frontend/public/wicklow.json`. Use `--crag` with any crag ID to build a single chapter.
+The generator follows the JSON order, groups routes by photo, measures copy in LuaLaTeX, and builds A6 pages with maps, indexes and a directory of sector QR codes. Portrait topos can share a page when the route descriptions fit beneath them. For a single-sector chapter, the back cover links straight to that sector. The default edition reads `frontend/public/wicklow.json`. Use `--crag` with any crag ID to build a single chapter.
 
 ## Build
 

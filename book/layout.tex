@@ -8,12 +8,12 @@
 \pagestyle{empty}
 \setlength\parindent{0pt}
 \definecolor{ink}{HTML}{123A31}
-\definecolor{body}{HTML}{203B34}
-\definecolor{pine}{HTML}{116F60}
+\definecolor{body}{HTML}{202623}
+\definecolor{pine}{HTML}{087557}
 \definecolor{lime}{HTML}{E8F289}
 \definecolor{red}{HTML}{C52832}
 \definecolor{gold}{HTML}{FFDC45}
-\definecolor{rulegray}{HTML}{BDD0C3}
+\definecolor{rulegray}{HTML}{C3D0C8}
 \newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
 \newenvironment{leaf}{\noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,anchor=north west,text=body}]
 \begin{scope}[shift={(current page.north west)}]}{\end{scope}\end{tikzpicture}\par\newpage}
@@ -32,15 +32,19 @@
 \newsavebox{\fitbox}
 \newcommand{\fit}[2]{\sbox{\fitbox}{#2}\ifdim\wd\fitbox>#1mm\resizebox{#1mm}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
 \newcommand{\titleline}[2]{\txt{8}{#1}{89}{\fit{89}{\display\sizeat{20}{22}\color{ink}#2}}}
+% The folio sits on the outside edge so the thumb can find a sector quickly.
 \newcommand{\running}[3]{
-\txt{8}{6}{89}{\color{pine}\fit{33}{\tagline{#1}}\hfill\fit{54}{\tagline{#2}}}
-\draw[rulegray,line width=0.45pt] (8,11)--(97,11);
-\draw[rulegray,line width=0.45pt] (8,137)--(97,137);
-\txt{8}{139}{89}{\color{pine}\fit{78}{\tagline{\bookfooter}}\hfill\bfseries\ifnum#3<10 0\fi#3}}
+\ifodd#3
+\txt{8}{139}{89}{\sizeat{8}{9}\color{black!66}\fit{30}{#1}\hfill\color{pine}\fit{46}{\bfseries #2}\quad{\bfseries\color{body}\sizeat{10}{10}#3}}
+\else
+\txt{8}{139}{89}{{\bfseries\sizeat{10}{10}#3}\quad\sizeat{8}{9}\color{pine}\fit{46}{\bfseries #2}\hfill\color{black!66}\fit{30}{#1}}
+\fi}
 \newcommand{\note}[2]{{\bfseries\color{pine}\sizeat{10.5}{12}#1}\par\vspace{0.45mm}#2\par\vspace{1.7mm}}
 \newcommand{\pin}[4]{\node[anchor=center,circle,fill=#3,draw=white,line width=0.65pt,minimum size=5.1mm,text=white] at (#1,#2) {\bfseries\sizeat{9}{10}#4};}
 \newcommand{\route}[4]{\par\noindent\begin{minipage}{89mm}
-\raggedright\sizeat{9.15}{11.1}\noindent\raisebox{-0.9mm}{\tikz\node[circle,inner sep=0pt,fill=red,minimum size=4.8mm,text=white]{\bfseries\sizeat{9}{10}#1};}\hspace{1.4mm}\fit{53}{\display\sizeat{11}{12}#2}\hfill {\color{pine}\bfseries\sizeat{10}{11}#3}\par\vspace{0.9mm}#4\par
-\end{minipage}\par\vspace{2.8mm}}
+\raggedright\sizeat{9.5}{11.5}\noindent
+\makebox[5mm][l]{\bfseries\color{pine}\sizeat{10.5}{11}#1}\fit{55}{\bfseries\sizeat{10.5}{11}#2}\hfill{\color{ink}\bfseries\sizeat{9.8}{11}#3}\par
+\vspace{.48mm}{\color{rulegray}\hrule height .35pt}\vspace{.6mm}#4\par
+\end{minipage}\par\vspace{2.85mm}}
 \newcommand{\starbadge}{\tikz[baseline=-0.3mm]\fill[pine] (90:1.35mm) -- (234:1.35mm) -- (18:1.35mm) -- (162:1.35mm) -- (306:1.35mm) -- cycle;}
 \begin{document}

@@ -3,10 +3,10 @@ import { drawMap, mapBounds } from './paper.mjs';
 import { grades } from '../frontend/src/guide/grades.js';
 const t = String.raw;
 export const leaf = (n, left, right, content) => t`\begin{leaf}
-\running{${e(left.toUpperCase())}}{${e(right.toUpperCase())}}{${n}}
+\running{${e(left)}}{${e(right)}}{${n}}
 ${content}
 \end{leaf}`;
-export const title = (name) => t`\titleline{15}{${e(name)}}`;
+export const title = (name) => t`\titleline{9}{${e(name)}}`;
 export const coord = (x) =>
   x?.latitude == null ? 'Location unverified' : [x.latitude, x.longitude].map((v) => v.toFixed(5)).join(', ');
 function listPage(region, n, heading, rows, subtitle) {
@@ -17,9 +17,9 @@ function listPage(region, n, heading, rows, subtitle) {
     title(heading) +
       rows
         .map(({ name, grade, page }, i) => {
-          const y = 28 + i * 5.7;
+          const y = 25 + i * 6;
           return t`\txt{8}{${y}}{89}{\sizeat{9.25}{10}\fit{61}{${e(name)}}\hfill{\color{pine}\bfseries ${e(grade)}}\quad\makebox[5mm][r]{\bfseries ${page}}}
-\draw[rulegray,line width=0.25pt] (8,${y + 4.4})--(97,${y + 4.4});`;
+${i % 3 === 2 ? t`\draw[rulegray,line width=0.3pt] (8,${y + 4.5})--(97,${y + 4.5});` : ''}`;
         })
         .join('\n'),
   );
@@ -113,33 +113,56 @@ export function indexes(book, index, region) {
 }
 
 export function pad(book, region) {
-  while ((book.length + 1) % 8) {
-    book.push(
-      leaf(
-        book.length + 1,
-        region,
-        'Climbing log',
-        title('Field notes') +
-          t`\txt{8}{26}{89}{\bfseries\color{pine}Date \qquad\qquad Crag and climb \hfill Conditions / notes}` +
-          Array.from(
-            { length: 15 },
-            (_, i) => t`\draw[rulegray,line width=.35pt] (8,${34 + i * 7})--(97,${34 + i * 7});`,
-          ).join('\n'),
-      ),
-    );
-  }
+  while ((book.length + 1) % 8) addLog(book, region);
+}
+
+export function addLog(book, region) {
+  book.push(
+    leaf(
+      book.length + 1,
+      region,
+      'Climbing log',
+      title('Field notes') +
+        t`\txt{8}{26}{89}{\bfseries\color{pine}Date \qquad\qquad Crag and climb \hfill Conditions / notes}` +
+        Array.from(
+          { length: 15 },
+          (_, i) => t`\draw[rulegray,line width=.35pt] (8,${34 + i * 7})--(97,${34 + i * 7});`,
+        ).join('\n'),
+    ),
+  );
 }
 export function contentsPage(region, page, rows) {
+  let y = 21;
+  const gap = Math.min(5.5, (112 - rows.filter((r) => r.chapter).length * 2) / rows.length);
   return leaf(
     page,
     region,
     'Guide',
     title('Contents') +
       rows
-        .map(
-          ({ name, chapter, page }, i) =>
-            t`\txt{8}{${26 + i * 4.32}}{89}{\sizeat{9.5}{10.5}${chapter ? '\\bfseries\\color{pine}' : '\\quad '}\fit{74}{${e(name)}}\hfill ${page}}`,
-        )
+        .map(({ name, chapter, page }) => {
+          if (chapter) y += 2;
+          const top = y;
+          y += gap;
+          return t`\txt{8}{${top}}{89}{${chapter ? '\\bfseries\\color{pine}\\sizeat{10.4}{11}' : '\\hspace{5mm}\\sizeat{9.2}{10}'}\fit{74}{${e(name)}}\hfill ${page}}`;
+        })
         .join('\n'),
   );
+}
+
+export function linkPages(book, region, records) {
+  for (let i = 0; i < records.length; i += 12) {
+    const rows = records.slice(i, i + 12);
+    const blocks = rows.map((r, j) => {
+      const x = 8 + (j % 3) * 30,
+        y = 24 + Math.floor(j / 3) * 28;
+      r.qrPage = book.length + 1;
+      r.qrX = x + 5;
+      r.qrY = y;
+      return t`\photo{${r.qrX}}{${y}}{18}{${r.qr}}
+\node[anchor=north] at (${x + 14},${y + 18.5}) {\fit{28}{\bfseries\sizeat{8.8}{9}${e(r.name)}}};
+\node[anchor=north,text=pine] at (${x + 14},${y + 22.2}) {\fit{28}{\sizeat{7.5}{8}${e(r.crag)} · ${r.page}}};`;
+    });
+    book.push(leaf(book.length + 1, region, 'Online guide', title('Open a sector') + blocks.join('\n')));
+  }
 }
