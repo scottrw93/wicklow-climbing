@@ -1,4 +1,5 @@
-import { sharedLines } from './shared-lines.mjs';
+import { topoCurve } from '../frontend/src/topos/topoCurve.js';
+import { sharedLines } from '../frontend/src/topos/sharedLines.js';
 import { topoLabels } from '../frontend/src/topos/topoGeometry.js';
 
 const tex = String.raw;
@@ -17,9 +18,16 @@ export function overlay(routes, width, height, badges = false) {
   const paths = lines.map(({ points }) => points.map(([x, y]) => [x * width, y * height]));
   const xy = ([x, y]) => `(${x.toFixed(3)},${y.toFixed(3)})`;
   const strokes = sharedLines(paths).map(({ points, arrow }) => {
-    const path = points.map(xy).join('--');
+    const path = topoCurve(points, width)
+      .map((cmd, i) => {
+        if (!i) return xy(cmd);
+        if (cmd.length === 2) return '--' + xy(cmd);
+        return ` .. controls ${xy(cmd)} and ${xy(cmd.slice(2))} .. ${xy(cmd.slice(4))}`;
+      })
+      .join('');
+    if (!path) return '';
     const tip = arrow ? ',-{Stealth[length=1.7mm,width=1.4mm]}' : '';
-    return tex`\draw[rounded corners=1.5mm,line cap=round,dash pattern=on 1.15mm off .95mm,black,draw opacity=.36,line width=.68mm,postaction={draw=white,draw opacity=1,line width=.36mm${tip}}] ${path};`;
+    return tex`\draw[line cap=round,dash pattern=on 1.15mm off .95mm,black,draw opacity=.36,line width=.68mm,postaction={draw=white,draw opacity=1,line width=.36mm${tip}}] ${path};`;
   });
   // Keep numbers legible even when two photos share a page.
   const labels = topoLabels(lines, width, height, Math.max(80, width) / 300).map(

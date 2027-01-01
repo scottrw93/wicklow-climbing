@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   mutedTopoOpacity,
   topoLabels,
+  topoPieces,
   topoStrokes,
   topoRed,
   topoHighlight,
@@ -40,7 +41,7 @@ function imageSize(image) {
   return { width: 900, height: Math.round((900 * image.naturalHeight) / image.naturalWidth) };
 }
 
-function TopoCanvas({ size, lines }) {
+function TopoCanvas({ size, lines, editing = false }) {
   const canvas = useRef(null);
   useLayoutEffect(() => {
     const context = canvas.current.getContext('2d');
@@ -51,8 +52,12 @@ function TopoCanvas({ size, lines }) {
     context.lineJoin = 'round';
     context.lineCap = 'butt';
     const labels = topoLabels(lines, width, height);
-    for (const { points, muted, selected } of lines) {
-      if (points.length < 2) continue;
+    // Paint the selected route last so forks don't cover its highlight.
+    const pieces = topoPieces(lines, width, height, editing).reverse();
+    for (const {
+      points,
+      line: { muted, selected },
+    } of pieces) {
       context.globalAlpha = muted ? mutedTopoOpacity : 1;
       const path = new Path2D(topoPath(points, width, height));
       for (const stroke of topoStrokes(unit, selected)) {
@@ -63,7 +68,10 @@ function TopoCanvas({ size, lines }) {
       }
     }
     context.setLineDash([]);
-    for (const { x, y, radius, muted } of topoFinishes(lines, width, height)) {
+    const ends = pieces
+      .filter((piece) => piece.finish)
+      .map(({ points, line }) => ({ points, muted: line.muted }));
+    for (const { x, y, radius, muted } of topoFinishes(ends, width, height)) {
       context.globalAlpha = muted ? mutedTopoOpacity : 1;
       context.beginPath();
       context.arc(x, y, radius, 0, Math.PI * 2);
@@ -97,7 +105,7 @@ function TopoCanvas({ size, lines }) {
       context.fillText(String(routeNumber), x, y + fontSize * 0.35);
     }
     context.globalAlpha = 1;
-  }, [size, lines]);
+  }, [size, lines, editing]);
 
   return <canvas ref={canvas} width={size.width} height={size.height} aria-hidden="true" />;
 }
@@ -273,7 +281,7 @@ export function ClimbPhoto({
                 setSize(imageSize(event.currentTarget));
               }}
             />
-            {size && <TopoCanvas size={size} lines={displayLines} />}
+            {size && <TopoCanvas size={size} lines={displayLines} editing={editing} />}
             {size && isTopo && !editing && (
               <button
                 className="topo-photo-trigger"

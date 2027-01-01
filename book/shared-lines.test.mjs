@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sharedLines } from './shared-lines.mjs';
+import { sharedLines } from '../frontend/src/topos/sharedLines.js';
 import { overlay } from './content.mjs';
 
 test('a shared start has one stroke up to the fork, even with different point spacing', () => {
@@ -103,4 +103,28 @@ test('identical paths retain both route numbers but only one dash pattern', () =
   const tex = overlay(routes, 90, 120, true);
   assert.equal(tex.match(/dash pattern/g).length, 1);
   assert.equal(tex.match(/circle,minimum size/g).length, 2);
+});
+
+test('the PDF emits cubic controls and preserves the topo endpoints', () => {
+  const tex = overlay(
+    [
+      {
+        topoNumber: 1,
+        photos: [
+          {
+            topo: {
+              points: [
+                [0, 0.8],
+                [0.5, 0.8],
+                [0.5, 0.1],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    100,
+    100,
+  );
+  assert.match(tex, /\(0\.000,80\.000\).*\.\. controls .* and .*\.\..*\(50\.000,10\.000\);/);
 });

@@ -1,38 +1,68 @@
+import { topoCurve } from './topoCurve.js';
+import { sharedLineGroups } from './sharedLines.js';
+
 export const topoRed = '#d51e2e';
 export const topoHighlight = '#87fa41';
 export const mutedTopoOpacity = 0.65;
 
-// Round only the corner of each bend so long straight sections stay on the route.
 function topoSegments(points, width, height) {
-  const vertices = points
-    .map(([x, y]) => [x * width, y * height])
-    .filter(([x, y], i, all) => !i || x !== all[i - 1][0] || y !== all[i - 1][1]);
-  if (vertices.length < 2) return [];
-  const commands = [vertices[0]];
-  for (let i = 1; i < vertices.length - 1; i++) {
-    const [x, y] = vertices[i];
-    const [ax, ay] = vertices[i - 1];
-    const [bx, by] = vertices[i + 1];
-    const before = Math.hypot(ax - x, ay - y);
-    const after = Math.hypot(bx - x, by - y);
-    const trim = Math.min(width * 0.032, before / 2, after / 2);
-    commands.push(
-      [x + ((ax - x) * trim) / before, y + ((ay - y) * trim) / before],
-      [x, y, x + ((bx - x) * trim) / after, y + ((by - y) * trim) / after],
-    );
-  }
-  commands.push(vertices.at(-1));
-  return commands;
+  return topoCurve(
+    points.map(([x, y]) => [x * width, y * height]),
+    width,
+  );
 }
 
 export function topoPath(points, width, height) {
   return topoSegments(points, width, height)
-    .map((segment, i) => (i === 0 ? 'M' : segment.length === 2 ? 'L' : 'Q') + segment.join(','))
+    .map((segment, i) => (i === 0 ? 'M' : segment.length === 2 ? 'L' : 'C') + segment.join(','))
     .join(' ');
 }
 
 export const finishColor = '#ffdf30';
 export const finishOutline = '#382c15';
+
+// Match in the same 95 × 122 mm frame as an A6 topo, regardless of screen or zoom.
+export function topoPieces(lines, width, height, editing = false) {
+  const scale = Math.min(95 / width, 122 / height);
+  const w = width * scale,
+    h = height * scale;
+  // Prefer a long traverse. Break ties in route order so hovering won't
+  // move the reference line when the selected route is painted last.
+  const routes = lines
+    .filter((line) => line.points.length >= 2)
+    .map((line) => {
+      const path = line.points.map(([x, y]) => [x * w, y * h]);
+      let span = 0;
+      for (let i = 1; i < path.length; i++) {
+        const dx = Math.abs(path[i][0] - path[i - 1][0]);
+        const dy = Math.abs(path[i][1] - path[i - 1][1]);
+        if (dx > 3 * dy) span = Math.max(span, Math.floor(dx / 10));
+      }
+      return { line, path, span };
+    })
+    .sort((a, b) => b.span - a.span || a.line.routeNumber - b.line.routeNumber);
+  const groups = sharedLineGroups(
+    routes.map(({ path }) => path),
+    { screen: true },
+  );
+  // Follow the same shared geometry when highlighting, but never snap
+  // the editor's draft away from its draggable points.
+  const result = [];
+  groups.forEach(({ pieces, snapped }, i) => {
+    const { line } = routes[i];
+    if (line.selected) {
+      result.unshift({
+        line,
+        finish: true,
+        points: editing ? line.points : snapped.map(([x, y]) => [x / w, y / h]),
+      });
+    } else {
+      for (const { points, arrow } of pieces)
+        result.push({ line, finish: arrow, points: points.map(([x, y]) => [x / w, y / h]) });
+    }
+  });
+  return result;
+}
 
 export function topoFinishes(lines, width, height) {
   const unit = width / 300;
@@ -127,8 +157,7 @@ export function topoLabels(lines, width, height, unit = width / 300) {
   return labels;
 }
 
-// Use the same rounded bends as the renderer. Four short segments per
-// quadratic keep hit testing close to the visible line even when zoomed.
+// Sample the same cubic curves used by the canvas, including at high zoom.
 function hitSegments(points, width, height) {
   const vertices = [];
   for (const segment of topoSegments(points, width, height)) {
@@ -137,10 +166,12 @@ function hitSegments(points, width, height) {
       continue;
     }
     const [ax, ay] = vertices.at(-1);
-    const [cx, cy, bx, by] = segment;
-    for (let t = 0.25; t <= 1; t += 0.25) {
-      const u = 1 - t;
-      vertices.push([u * u * ax + 2 * u * t * cx + t * t * bx, u * u * ay + 2 * u * t * cy + t * t * by]);
+    const [cx, cy, dx, dy, bx, by] = segment;
+    for (let i = 1; i <= 12; i++) {
+      const t = i / 12,
+        u = 1 - t;
+      const cubic = (a, c, d, b) => u ** 3 * a + 3 * u * u * t * c + 3 * u * t * t * d + t ** 3 * b;
+      vertices.push([cubic(ax, cx, dx, bx), cubic(ay, cy, dy, by)]);
     }
   }
   return vertices;
@@ -151,7 +182,10 @@ export function topoHitTest(lines, width, height) {
   // and a tap on the highlighted line cannot accidentally open a nearby route.
   const routes = lines.filter((line) => line.climbId || line.selected);
   const labels = topoLabels(routes, width, height);
-  const paths = routes.map((line) => ({ line, vertices: hitSegments(line.points, width, height) }));
+  const paths = topoPieces(routes, width, height).map(({ line, points }) => ({
+    line,
+    vertices: hitSegments(points, width, height),
+  }));
   return (x, y, tolerance) => {
     let hit;
     let nearest = Infinity;
